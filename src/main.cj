@@ -5,7 +5,6 @@ import hashlib4cj.toolkit.BitConverter
 main(): Int64 {
     println("test")
     println(BitConverter.GetBytes(r'a'))
-    let k: Int32 = 1323
-    println(BitConverter.GetBytes(k))
+    println(BitConverter.GetBytes(3.00f64))
     return 0
 }
