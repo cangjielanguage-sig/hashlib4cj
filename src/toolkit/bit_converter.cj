@@ -2,7 +2,6 @@ package hashlib4cj.toolkit
 
 import std.binary.*
 import std.io.*
-import std.reflect.TypeInfo
 
 public func convertToBytes(inputData: Any): Array<Byte> {
     return match (inputData) {
@@ -24,8 +23,15 @@ public func convertToBytes(inputData: Any): Array<Byte> {
         case value: Float32 => getBytes(value)
         case value: Float64 => getBytes(value)
 
+        case value: Array<Int8> => ConvertInt8sToBytes(value)
+        case value: Array<Int16> => ConvertInt16sToBytes(value)
+        case value: Array<Int32> => ConvertInt32sToBytes(value)
+        case value: Array<Int64> => ConvertInt64sToBytes(value)
+        case value: Array<UInt8> => ConvertUInt8sToBytes(value)
         case value: Array<UInt16> => ConvertUInt16sToBytes(value)
-
+        case value: Array<UInt32> => ConvertUInt32sToBytes(value)
+        case value: Array<UInt64> => ConvertUInt64sToBytes(value)
+        
         case _ => throw Exception("Unsupported type")
     }
 }
@@ -115,6 +121,38 @@ public func getBytes(value: Float64): Array<Byte> {
     return buffer
 }
 
+public func ConvertInt8sToBytes(inputArray: Array<Int8>): Array<Byte> {
+    let byteArrayStream = ByteArrayStream((Int64(sizeOf<Int8>()) * inputArray.size))
+    for (part in inputArray) {
+        byteArrayStream.write(getBytes(part))
+    }
+    return byteArrayStream.bytes()
+}
+
+public func ConvertInt16sToBytes(inputArray: Array<Int16>): Array<Byte> {
+    let byteArrayStream = ByteArrayStream((Int64(sizeOf<Int16>()) * inputArray.size))
+    for (part in inputArray) {
+        byteArrayStream.write(getBytes(part))
+    }
+    return byteArrayStream.bytes()
+}
+
+public func ConvertInt32sToBytes(inputArray: Array<Int32>): Array<Byte> {
+    let byteArrayStream = ByteArrayStream((Int64(sizeOf<Int32>()) * inputArray.size))
+    for (part in inputArray) {
+        byteArrayStream.write(getBytes(part))
+    }
+    return byteArrayStream.bytes()
+}
+
+public func ConvertInt64sToBytes(inputArray: Array<Int64>): Array<Byte> {
+    let byteArrayStream = ByteArrayStream((Int64(sizeOf<Int64>()) * inputArray.size))
+    for (part in inputArray) {
+        byteArrayStream.write(getBytes(part))
+    }
+    return byteArrayStream.bytes()
+}
+
 //TODO 做法有待确认，使用流性能并非最佳
 public func ConvertUInt8sToBytes(inputArray: Array<UInt8>): Array<Byte> {
     let byteArrayStream = ByteArrayStream((Int64(sizeOf<UInt8>()) * inputArray.size))
@@ -131,8 +169,16 @@ public func ConvertUInt16sToBytes(inputArray: Array<UInt16>): Array<Byte> {
     return byteArrayStream.bytes()
 }
 
-public func ConvertInt8sToBytes(inputArray: Array<Int8>): Array<Byte> {
-    let byteArrayStream = ByteArrayStream((Int64(sizeOf<Int8>()) * inputArray.size))
+public func ConvertUInt32sToBytes(inputArray: Array<UInt32>): Array<Byte> {
+    let byteArrayStream = ByteArrayStream((Int64(sizeOf<UInt32>()) * inputArray.size))
+    for (part in inputArray) {
+        byteArrayStream.write(getBytes(part))
+    }
+    return byteArrayStream.bytes()
+}
+
+public func ConvertUInt64sToBytes(inputArray: Array<UInt64>): Array<Byte> {
+    let byteArrayStream = ByteArrayStream((Int64(sizeOf<UInt64>()) * inputArray.size))
     for (part in inputArray) {
         byteArrayStream.write(getBytes(part))
     }
