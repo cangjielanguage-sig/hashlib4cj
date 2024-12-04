@@ -1,6 +1,6 @@
 package hashlib4cj
 
-import hashlib4cj.toolkit.BitConverter
+import hashlib4cj.toolkit
 
 main(): Int64 {
     println("test")
