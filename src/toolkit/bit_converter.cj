@@ -49,7 +49,7 @@ public class BitConverter {
 
     //HACK 
     public static func GetBytes(value: String): Array<Byte> {
-        let byteArrayStream = ByteArrayStream((Int64(sizeOf<Int16>()) * value.size))
+        let byteArrayStream = ByteArrayStream((Int64(sizeOf<UInt16>()) * value.size))
         for (part in value) {
             byteArrayStream.write(BitConverter.GetBytes(UInt16(part)))
         }
