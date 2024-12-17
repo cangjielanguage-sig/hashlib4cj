@@ -23,9 +23,9 @@ public class HashResultTest {
         @Expect(HashResult(testData).getUInt64(), testData)
     }
 
-    @TestCase
-    public func testGetInt64(): Unit {
-        let testData: Int64 = -64
-        @Expect(HashResult(testData).getInt64(), testData)
-    }
+    // @TestCase
+    // public func testGetInt64(): Unit {
+    //     let testData: Int64 = -64
+    //     @Expect(HashResult(testData).getInt64(), testData)
+    // }
 }

@@ -5,7 +5,7 @@ import hashlib4cj.toolkit.convertToBytes
 import std.binary.*
 
 public class HashResult {
-    private var hash: Array<UInt8>
+    private var hash: Array<Byte>
 
     public init(data: UInt32) {
         hash = convertToBytes(data)
