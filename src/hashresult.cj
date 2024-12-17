@@ -34,4 +34,16 @@ public class HashResult {
     public func getUInt32(): UInt32 {
         return UInt32.readLittleEndian(hash)
     }
+
+    public func getInt32(): Int32 {
+        return Int32.readLittleEndian(hash)
+    }
+
+    public func getUInt64(): UInt64 {
+        return UInt64.readLittleEndian(hash)
+    }
+
+    public func getInt64(): Int64 {
+        return Int64.readLittleEndian(hash)
+    }
 }
