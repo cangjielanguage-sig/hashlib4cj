@@ -3,6 +3,8 @@ package hashlib4cj
 import hashlib4cj.toolkit
 import hashlib4cj.toolkit.convertToBytes
 import std.binary.*
+import encoding.hex.*
+import encoding.base64.*
 
 public class HashResult {
     private var hash: Array<Byte>
@@ -45,5 +47,17 @@ public class HashResult {
 
     public func getInt64(): Int64 {
         return Int64.readLittleEndian(hash)
+    }
+
+    public func toString(): String {
+        return toHexString(hash).toAsciiUpper()
+    }
+
+    public func equals(other: HashResult): Bool {
+        return hash == other.hash
+    }
+
+    public func getHashCode(): Int64 {
+        toBase64String(hash).hashCode()
     }
 }
