@@ -11,7 +11,7 @@ func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
     }
 }
 
-public func convertToBytes(inputData: Object): Array<Byte> {
+public func convertToBytes(inputData: Any): Array<Byte> {
     return match (inputData) {
         case value: Bool => getBytes(value)
         case value: Rune => getBytes(value)
