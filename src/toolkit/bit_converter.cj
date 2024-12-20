@@ -11,7 +11,7 @@ func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
     }
 }
 
-public func convertToBytes(inputData: Any): Array<Byte> {
+public func convertToBytes(inputData: Object): Array<Byte> {
     return match (inputData) {
         case value: Bool => getBytes(value)
         case value: Rune => getBytes(value)
@@ -46,7 +46,11 @@ public func convertToBytes(inputData: Any): Array<Byte> {
 
 //TODO Lambda
 public func getBytes(value: Bool): Array<Byte> {
-    return Array<Byte>(1,repeat:1)
+    var data: Array<Byte> = [0]
+    if (value) {
+        data = [1]
+    }
+    return data
 }
 
 public func getBytes(value: Rune): Array<Byte> {
@@ -192,7 +196,7 @@ public func ConvertUInt64sToBytes(inputArray: Array<UInt64>): Array<Byte> {
 
 // public func convertBytesToHexString(inputArray: Array<Byte>, isGroup: Bool): String {
 //     for (i in 0..inputArray.size) {
-        
+
 //     }
 //     var hex = inputArray.toString().toAsciiUpper()
 //     if (isGroup) {
