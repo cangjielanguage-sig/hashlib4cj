@@ -3,8 +3,8 @@ package hashlib4cj.toolkit
 import std.binary.*
 import std.io.*
 
-//TODO 暂不启用，编辑器红线非常不便
-//@When[debug]
+// TODO 暂不启用，编辑器红线非常不便
+// @When[debug]
 func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
     if (inputData.size * inputSize % outputSize != 0) {
         throw Exception("The input data cannot be sliced into the specified number of bytes.")
@@ -44,7 +44,7 @@ public func convertToBytes(inputData: Any): Array<Byte> {
     }
 }
 
-//TODO Lambda
+// TODO Lambda
 public func getBytes(value: Bool): Array<Byte> {
     var data: Array<Byte> = [0]
     if (value) {
@@ -111,7 +111,7 @@ public func getBytes(value: UInt64): Array<Byte> {
     return buffer
 }
 
-//HACK Float类型不支持sizeOf , 考虑其他方法
+// HACK Float类型不支持sizeOf , 考虑其他方法
 public func getBytes(value: Float16): Array<Byte> {
     let buffer = Array<Byte>(2, repeat: 0)
     value.writeLittleEndian(buffer)
@@ -162,14 +162,14 @@ public func ConvertInt64sToBytes(inputArray: Array<Int64>): Array<Byte> {
     return ByteBuffer.bytes()
 }
 
-//TODO 做法有待确认，使用流性能并非最佳
+// TODO 做法有待确认，使用流性能并非最佳
 public func ConvertUInt8sToBytes(inputArray: Array<UInt8>): Array<Byte> {
     let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt8>()) * inputArray.size))
     ByteBuffer.write(inputArray)
     return ByteBuffer.bytes()
 }
 
-//TODO 使用for循环和getBytes的构建方式存在空间浪费，待考察
+// TODO 使用for循环和getBytes的构建方式存在空间浪费，待考察
 public func ConvertUInt16sToBytes(inputArray: Array<UInt16>): Array<Byte> {
     let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt16>()) * inputArray.size))
     for (part in inputArray) {
