@@ -47,7 +47,7 @@ interface IHash {
 
     func transformBytes(data: Array<Byte>, index: Int64, length: Int64): Unit
 
-    func transformFinal(): Array<Byte>
+    func transformFinal(): HashResult
 
     func transformObject(data: Object): Unit
     func transformByte(data: Byte): Unit
