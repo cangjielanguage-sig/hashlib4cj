@@ -1,18 +1,19 @@
 package hashlib4cj
 
+import std.reflect.*
 internal abstract class Hash <: IHash {
-    private var _name: String
+    private var _blockSize: Int64
     private var _hashSize: Int64
     public static let BUFFER_SIZE: Int64 = 64 * 1024
 
-    public init(name: String, hashSize: Int64) {
-        this._name = name
+    public init(blockSize: Int64, hashSize: Int64) {
+        this._blockSize = blockSize
         this._hashSize = hashSize
     }
 
     public prop name: String {
         get() {
-            _name
+            ""
         }
     }
 
