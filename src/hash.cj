@@ -9,7 +9,7 @@ internal abstract class Hash <: IHash {
 
     public prop name: String {
         get() {
-            ""
+            TypeInfo.of(this).name
         }
     }
 
@@ -21,7 +21,7 @@ internal abstract class Hash <: IHash {
 
     public func computeBytes(data: Array<Byte>): HashResult {
         initialize()
-        transformArray(data)
+        transformBytes(data)
         let result = transformFinal()
         initialize()
         result
