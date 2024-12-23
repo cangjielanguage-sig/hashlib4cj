@@ -27,7 +27,7 @@ public func convertToBytes(inputData: Any): Array<Byte> {
         case value: UInt32 => getBytes(value)
         case value: UInt64 => getBytes(value)
 
-        case value: Float16 => getBytes(value)
+        // case value: Float16 => getBytes(value)
         case value: Float32 => getBytes(value)
         case value: Float64 => getBytes(value)
 
@@ -42,7 +42,7 @@ public func convertToBytes(inputData: Any): Array<Byte> {
         case value: Array<UInt32> => convertUInt32sToBytes(value)
         case value: Array<UInt64> => convertUInt64sToBytes(value)
 
-        case value: Array<Float16> => convertFloat16sToBytes(value)
+        // case value: Array<Float16> => convertFloat16sToBytes(value)
         case value: Array<Float32> => convertFloat32sToBytes(value)
         case value: Array<Float64> => convertFloat64sToBytes(value)
 
@@ -118,12 +118,12 @@ public func getBytes(value: UInt64): Array<Byte> {
     return buffer
 }
 
-// HACK Float16不支持sizeOf , 考虑其他方法
-public func getBytes(value: Float16): Array<Byte> {
-    let buffer = Array<Byte>(2, repeat: 0)
-    value.writeLittleEndian(buffer)
-    return buffer
-}
+// HACK Float16的支持需求不明确，暂不支持
+// public func getBytes(value: Float16): Array<Byte> {
+//     let buffer = Array<Byte>(2, repeat: 0)
+//     value.writeLittleEndian(buffer)
+//     return buffer
+// }
 
 public func getBytes(value: Float32): Array<Byte> {
     let buffer = Array<Byte>(4, repeat: 0)
@@ -209,13 +209,13 @@ public func convertUInt64sToBytes(inputArray: Array<UInt64>): Array<Byte> {
     return ByteBuffer.bytes()
 }
 
-public func convertFloat16sToBytes(inputArray: Array<Float16>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((2 * inputArray.size) * inputArray.size)
-    for (part in inputArray) {
-        ByteBuffer.write(getBytes(part))
-    }
-    return ByteBuffer.bytes()
-}
+// public func convertFloat16sToBytes(inputArray: Array<Float16>): Array<Byte> {
+//     let ByteBuffer = ByteBuffer((2 * inputArray.size) * inputArray.size)
+//     for (part in inputArray) {
+//         ByteBuffer.write(getBytes(part))
+//     }
+//     return ByteBuffer.bytes()
+// }
 
 public func convertFloat32sToBytes(inputArray: Array<Float32>): Array<Byte> {
     let ByteBuffer = ByteBuffer(4 * inputArray.size)

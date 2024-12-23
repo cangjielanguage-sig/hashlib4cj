@@ -97,9 +97,9 @@ internal abstract class Hash <: IHash {
         computeBytes(convertUInt64sToBytes(data))
     }
 
-    public func computeFloat16s(data: Array<Float16>): HashResult { 
-        computeBytes(convertFloat16sToBytes(data))
-    }
+    // public func computeFloat16s(data: Array<Float16>): HashResult { 
+    //     computeBytes(convertFloat16sToBytes(data))
+    // }
 
     public func computeFloat32s(data: Array<Float32>): HashResult { 
         computeBytes(convertFloat32sToBytes(data))
