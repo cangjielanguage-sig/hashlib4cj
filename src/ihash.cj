@@ -2,7 +2,7 @@ package hashlib4cj
 
 import std.io.*
 
-interface IHash {
+public interface IHash {
     prop name: String
     prop blockSize: Int64
     prop hashSize: Int64

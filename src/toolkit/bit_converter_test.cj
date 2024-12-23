@@ -18,6 +18,7 @@ public class BitConverterTest {
         let input: Array<Byte> = [0]
         @Expect(getBytes(true),input)
     }
+    
 
     @TestCase
     public func testUInt64BitConverter(): Unit {
