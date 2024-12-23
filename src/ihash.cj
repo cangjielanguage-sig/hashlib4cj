@@ -11,7 +11,7 @@ public interface IHash {
     func computeByte(data: Byte): HashResult
     func computeBool(data: Bool): HashResult
     func computeRune(data: Rune): HashResult
-    func computeString(data: String): HashResult
+    func computeStringUTF8(data: String): HashResult
 
     func computeInt16(data: Int16): HashResult
     func computeUInt16(data: UInt16): HashResult
