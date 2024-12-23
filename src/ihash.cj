@@ -42,9 +42,7 @@ interface IHash {
     func initialize(): Unit
 
     func transformBytes(data: Array<Byte>): Unit
-
     func transformBytes(data: Array<Byte>, index: Int64): Unit
-
     func transformBytes(data: Array<Byte>, index: Int64, length: Int64): Unit
 
     func transformFinal(): HashResult
@@ -65,7 +63,6 @@ interface IHash {
     func transformFloat32(data: Float32): Unit
     func transformFloat64(data: Float64): Unit
 
-    func transformArray(data: Array<Byte>): Unit
     func transformRunes(data: Array<Rune>): Unit
     func transformInt16s(data: Array<Int16>): Unit
     func transformUInt16s(data: Array<UInt16>): Unit
