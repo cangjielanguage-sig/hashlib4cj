@@ -31,7 +31,7 @@ public func convertToBytes(inputData: Any): Array<Byte> {
         case value: Float32 => getBytes(value)
         case value: Float64 => getBytes(value)
 
-        case value: Array<Rune> => converterRunesToBytes(value)
+        case value: Array<Rune> => convertRunesToBytes(value)
 
         case value: Array<Int8> => convertInt8sToBytes(value)
         case value: Array<Int16> => convertInt16sToBytes(value)
@@ -135,14 +135,6 @@ public func getBytes(value: Float64): Array<Byte> {
     let buffer = Array<Byte>(Int64(sizeOf<Float64>()), repeat: 0)
     value.writeLittleEndian(buffer)
     return buffer
-}
-
-public func converterRunesToBytes(inputArray: Array<Rune>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt32>()) * inputArray.size))
-    for (part in inputArray) {
-        ByteBuffer.write(getBytes(part))
-    }
-    return ByteBuffer.bytes()
 }
 
 public func convertRunesToBytes(inputArray: Array<Rune>): Array<Byte> {
