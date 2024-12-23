@@ -6,7 +6,6 @@ import std.binary.*
 
 @Test
 public class BitConverterTest {
-    // Boolean tests
     @TestCase
     public func testBoolBitConverter_True(): Unit {
         let input: Array<Byte> = [1]
@@ -19,7 +18,6 @@ public class BitConverterTest {
         @Expect(getBytes(false), input)
     }
 
-    // Rune tests
     @TestCase
     public func testRuneBitConverter(): Unit {
         let testData: Rune = '\u{0041}' // Unicode for 'A'
@@ -27,7 +25,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // String tests
     @TestCase
     public func testStringBitConverter(): Unit {
         let testData: String = "Hello"
@@ -35,7 +32,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // Int8 tests
     @TestCase
     public func testInt8BitConverter(): Unit {
         let testData: Int8 = -64
@@ -43,7 +39,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // Int16 tests
     @TestCase
     public func testInt16BitConverter(): Unit {
         let testData: Int16 = -64
@@ -51,7 +46,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // Int32 tests
     @TestCase
     public func testInt32BitConverter(): Unit {
         let testData: Int32 = -64
@@ -59,7 +53,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // Int64 tests
     @TestCase
     public func testInt64BitConverter(): Unit {
         let testData: Int64 = -64
@@ -67,7 +60,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // UInt8 tests
     @TestCase
     public func testUInt8BitConverter(): Unit {
         let testData: UInt8 = 64
@@ -75,7 +67,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // UInt16 tests
     @TestCase
     public func testUInt16BitConverter(): Unit {
         let testData: UInt16 = 64
@@ -83,7 +74,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // UInt32 tests
     @TestCase
     public func testUInt32BitConverter(): Unit {
         let testData: UInt32 = 64
@@ -91,7 +81,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // UInt64 tests
     @TestCase
     public func testUInt64BitConverter(): Unit {
         let testData: UInt64 = 64
@@ -99,8 +88,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-
-    // Float32 tests
     @TestCase
     public func testFloat32BitConverter(): Unit {
         let testData: Float32 = 1.23
@@ -108,7 +95,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // Float64 tests
     @TestCase
     public func testFloat64BitConverter(): Unit {
         let testData: Float64 = 1.23
@@ -116,7 +102,6 @@ public class BitConverterTest {
         @Expect(getBytes(testData), input)
     }
 
-    // Array<Rune> tests
     @TestCase
     public func testRunesArrayBitConverter(): Unit {
         let testData: Array<Rune> = [r'A', r'B', r'C']
@@ -124,7 +109,6 @@ public class BitConverterTest {
         @Expect(convertRunesToBytes(testData), input)
     }
 
-    // Array<Int8> tests
     @TestCase
     public func testInt8ArrayBitConverter(): Unit {
         let testData: Array<Int8> = [-1, -2, -3]
@@ -132,7 +116,6 @@ public class BitConverterTest {
         @Expect(convertInt8sToBytes(testData), input)
     }
 
-    // Array<Int16> tests
     @TestCase
     public func testInt16ArrayBitConverter(): Unit {
         let testData: Array<Int16> = [-1, -2, -3]
@@ -140,7 +123,6 @@ public class BitConverterTest {
         @Expect(convertInt16sToBytes(testData), input)
     }
 
-    // Array<Int32> tests
     @TestCase
     public func testInt32ArrayBitConverter(): Unit {
         let testData: Array<Int32> = [-1, -2, -3]
@@ -148,7 +130,6 @@ public class BitConverterTest {
         @Expect(convertInt32sToBytes(testData), input)
     }
 
-    // Array<Int64> tests
     @TestCase
     public func testInt64ArrayBitConverter(): Unit {
         let testData: Array<Int64> = [-1, -2, -3]
@@ -156,7 +137,6 @@ public class BitConverterTest {
         @Expect(convertInt64sToBytes(testData), input)
     }
 
-    // Array<UInt8> tests
     @TestCase
     public func testUInt8ArrayBitConverter(): Unit {
         let testData: Array<UInt8> = [1, 2, 3]
@@ -164,7 +144,6 @@ public class BitConverterTest {
         @Expect(convertUInt8sToBytes(testData), input)
     }
 
-    // Array<UInt16> tests
     @TestCase
     public func testUInt16ArrayBitConverter(): Unit {
         let testData: Array<UInt16> = [1, 2, 3]
@@ -180,7 +159,6 @@ public class BitConverterTest {
         @Expect(convertUInt32sToBytes(testData), input)
     }
 
-    // Array<UInt64> tests
     @TestCase
     public func testUInt64ArrayBitConverter(): Unit {
         let testData: Array<UInt64> = [1, 2, 3]
