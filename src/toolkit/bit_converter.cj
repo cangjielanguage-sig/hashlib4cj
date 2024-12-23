@@ -126,13 +126,13 @@ public func getBytes(value: Float16): Array<Byte> {
 }
 
 public func getBytes(value: Float32): Array<Byte> {
-    let buffer = Array<Byte>(Int64(sizeOf<Float32>()), repeat: 0)
+    let buffer = Array<Byte>(4, repeat: 0)
     value.writeLittleEndian(buffer)
     return buffer
 }
 
 public func getBytes(value: Float64): Array<Byte> {
-    let buffer = Array<Byte>(Int64(sizeOf<Float64>()), repeat: 0)
+    let buffer = Array<Byte>(8, repeat: 0)
     value.writeLittleEndian(buffer)
     return buffer
 }
@@ -218,7 +218,7 @@ public func convertFloat16sToBytes(inputArray: Array<Float16>): Array<Byte> {
 }
 
 public func convertFloat32sToBytes(inputArray: Array<Float32>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<Float32>()) * inputArray.size) * 4)
+    let ByteBuffer = ByteBuffer(4 * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -226,30 +226,9 @@ public func convertFloat32sToBytes(inputArray: Array<Float32>): Array<Byte> {
 }
 
 public func convertFloat64sToBytes(inputArray: Array<Float64>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<Float64>()) * inputArray.size) * 8)
+    let ByteBuffer = ByteBuffer(8 * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
     return ByteBuffer.bytes()
 }
-
-// public func convertBytesToHexString(inputArray: Array<Byte>, isGroup: Bool): String {
-//     for (i in 0..inputArray.size) {
-
-//     }
-//     var hex = inputArray.toString().toAsciiUpper()
-//     if (isGroup) {
-//         check(inputArray, 1, 4)
-//         let stringArray = inputArray.toString().toAsciiUpper().split("-")
-//         hex = ""
-//         for (i in 0..inputArray.size / 4) {
-//             if (i != 0) {
-//                 hex += "-"
-//             }
-//             hex += stringArray[i * 4] + stringArray[i * 4 + 1] + stringArray[i * 4 + 2] + stringArray[i * 4 + 3]
-//         }
-//     } else {
-//         hex = hex.replace("-", "")
-//     }
-//     return hex
-// }
