@@ -29,9 +29,7 @@ public interface IHMACBuildIn <: IHMAC & ICryptoBuildIn {}
 
 public interface IHMACNotBuildIn <: IHMAC & ICryptoNotBuildIn {}
 
-public interface IHashWithKey <: IHash & IWithKey {
-    
-}
+public interface IHashWithKey <: IHash & IWithKey {}
 
 public interface IFashHash32 {
     func computeByteFast(data: Byte): Int32
