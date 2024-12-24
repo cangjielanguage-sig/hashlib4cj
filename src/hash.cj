@@ -109,7 +109,6 @@ internal abstract class Hash <: IHash {
         computeBytes(convertFloat64sToBytes(data))
     }
 
-
     public func computeBytes(data: Array<Byte>): HashResult {
         initialize()
         transformBytes(data)
@@ -117,4 +116,5 @@ internal abstract class Hash <: IHash {
         initialize()
         result
     }
+    
 }

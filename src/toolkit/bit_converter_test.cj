@@ -151,7 +151,6 @@ public class BitConverterTest {
         @Expect(convertUInt16sToBytes(testData), input)
     }
 
-    // Array<UInt32> tests
     @TestCase
     public func testUInt32ArrayBitConverter(): Unit {
         let testData: Array<UInt32> = [1, 2, 3]
