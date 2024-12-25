@@ -7,7 +7,7 @@ public interface IHash {
     prop blockSize: Int64
     prop hashSize: Int64
 
-    func computeObject(data: Object): HashResult
+    func computeAny(data: Any): HashResult
     func computeByte(data: Byte): HashResult
     func computeBool(data: Bool): HashResult
     func computeRune(data: Rune): HashResult
@@ -23,7 +23,6 @@ public interface IHash {
     func computeFloat32(data: Float32): HashResult
     func computeFloat64(data: Float64): HashResult
 
-    func computeArray(data: Array<Byte>): HashResult
     func computeRunes(data: Array<Rune>): HashResult
     func computeInt16s(data: Array<Int16>): HashResult
     func computeUInt16s(data: Array<UInt16>): HashResult
@@ -32,7 +31,7 @@ public interface IHash {
     func computeInt64s(data: Array<Int64>): HashResult
     func computeUInt64s(data: Array<UInt64>): HashResult
 
-    func computeFloats(data: Array<Float32>): HashResult
+    func computeFloat32s(data: Array<Float32>): HashResult
     func computeFloat64s(data: Array<Float64>): HashResult
 
     func computeStream(data: IOStream, length: Int64): HashResult
@@ -47,11 +46,11 @@ public interface IHash {
 
     func transformFinal(): HashResult
 
-    func transformObject(data: Object): Unit
+    func transformAny(data: Any): Unit
     func transformByte(data: Byte): Unit
     func transformBool(data: Bool): Unit
     func transformRune(data: Rune): Unit
-    func transformString(data: String): Unit
+    func transformStringUTF8(data: String): Unit
 
     func transformInt16(data: Int16): Unit
     func transformUInt16(data: UInt16): Unit
@@ -70,7 +69,7 @@ public interface IHash {
     func transformUInt32s(data: Array<UInt32>): Unit
     func transformInt64s(data: Array<Int64>): Unit
     func transformUInt64s(data: Array<UInt64>): Unit
-    func transformFloats(data: Array<Float32>): Unit
+    func transformFloat32s(data: Array<Float32>): Unit
     func transformFloat64s(data: Array<Float64>): Unit
 
     func transformStream(data: IOStream, length: Int64): Unit
