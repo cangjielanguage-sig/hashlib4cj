@@ -234,7 +234,7 @@ internal abstract class Hash <: IHash {
         transformBytes(convertRunesToBytes(data))
     }
 
-    public func transformInt16s(data: Array<Int16>): Unit {
+    public func transformInt16Array(data: Array<Int16>): Unit {
         transformBytes(convertInt16sToBytes(data))
     }
     public func transformUInt16s(data: Array<UInt16>): Unit {

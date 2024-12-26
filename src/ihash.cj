@@ -63,7 +63,7 @@ public interface IHash {
     func transformFloat64(data: Float64): Unit
 
     func transformRunes(data: Array<Rune>): Unit
-    func transformInt16s(data: Array<Int16>): Unit
+    func transformInt16Array(data: Array<Int16>): Unit
     func transformUInt16s(data: Array<UInt16>): Unit
     func transformInt32s(data: Array<Int32>): Unit
     func transformUInt32s(data: Array<UInt32>): Unit
