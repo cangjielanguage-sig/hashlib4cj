@@ -2,6 +2,7 @@ package hashlib4cj
 
 import std.reflect.*
 import hashlib4cj.toolkit.*
+import std.io.*
 
 internal abstract class Hash <: IHash {
     public static let BUFFER_SIZE: Int64 = 64 * 1024
@@ -20,6 +21,51 @@ internal abstract class Hash <: IHash {
         }
     }
 
+    public prop blockSize: Int64 {
+        get() {
+            _blockSize
+        }
+    } 
+
+    public func initialize(): Unit
+
+    public func transformBytes(data: Array<UInt8>, index: Int64, length: Int64): Unit
+
+    public func transformFinal(): HashResult
+
+    public func computeAny(inputData: Any): HashResult {
+        return match (inputData) {
+            case value: Byte => computeByte(value)
+            case value: Rune => computeRune(value)
+            case value: Int16 => computeInt16(value)
+            case value: Int32 => computeInt32(value)
+            case value: Int64 => computeInt64(value)
+
+            case value: UInt16 => computeUInt16(value)
+            case value: UInt32 => computeUInt32(value)
+            case value: UInt64 => computeUInt64(value)
+
+            case value: Float32 => computeFloat32(value)
+            case value: Float64 => computeFloat64(value)
+
+            case value: String => computeStringUTF8(value)
+
+            case value: Array<Byte> => computeBytes(value)
+            case value: Array<Rune> => computeRunes(value)
+            case value: Array<Int16> => computeInt16s(value)
+            case value: Array<Int32> => computeInt32s(value)
+            case value: Array<Int64> => computeInt64s(value)
+            case value: Array<UInt16> => computeUInt16s(value)
+            case value: Array<UInt32> => computeUInt32s(value)
+            case value: Array<UInt64> => computeUInt64s(value)
+
+            case value: Array<Float32> => computeFloat32s(value)
+            case value: Array<Float64> => computeFloat64s(value)
+
+            case _ => throw Exception("unsupport data type")
+        }
+    }
+
     public func computeByte(data: Byte): HashResult {
         let temp: Array<Byte> = [data]
         return computeBytes(temp)
@@ -28,12 +74,12 @@ internal abstract class Hash <: IHash {
     public func computeRune(data: Rune): HashResult {
         computeBytes(getBytes(data))
     }
-    
+
     public func computeInt16(data: Int16): HashResult {
         computeBytes(getBytes(data))
     }
 
-    public func computeUInt16(data : UInt16): HashResult {
+    public func computeUInt16(data: UInt16): HashResult {
         computeBytes(getBytes(data))
     }
 
@@ -64,7 +110,7 @@ internal abstract class Hash <: IHash {
     public func computeBool(data: Bool): HashResult {
         computeBytes(getBytes(data))
     }
-    
+
     public func computeStringUTF8(data: String): HashResult {
         computeBytes(getBytes(data))
     }
@@ -97,18 +143,25 @@ internal abstract class Hash <: IHash {
         computeBytes(convertUInt64sToBytes(data))
     }
 
-    public func computeFloat16s(data: Array<Float16>): HashResult { 
-        computeBytes(convertFloat16sToBytes(data))
-    }
+    // public func computeFloat16s(data: Array<Float16>): HashResult { 
+    //     computeBytes(convertFloat16sToBytes(data))
+    // }
 
-    public func computeFloat32s(data: Array<Float32>): HashResult { 
+    public func computeFloat32s(data: Array<Float32>): HashResult {
         computeBytes(convertFloat32sToBytes(data))
     }
 
-    public func computeFloat32s(data: Array<Float64>) : HashResult{ 
+    public func computeFloat64s(data: Array<Float64>): HashResult {
         computeBytes(convertFloat64sToBytes(data))
     }
 
+    public func computeFile(fileName: String, from: Int64, length: Int64): HashResult {
+        initialize();
+        transformFile(fileName, from, length)
+        let result = transformFinal()
+        initialize();
+        return result;
+    }
 
     public func computeBytes(data: Array<Byte>): HashResult {
         initialize()
@@ -116,5 +169,128 @@ internal abstract class Hash <: IHash {
         let result = transformFinal()
         initialize()
         result
+    }
+
+    public func computeStream(data: IOStream, length: Int64): HashResult {
+        initialize()
+        transformStream(data, length)
+        let result = transformFinal()
+        initialize()
+        result
+    }
+
+    public func transformAny(data: Any): Unit {
+        match (data) {
+            case value: Byte => transformByte(value)
+            case value: Rune => transformRune(value)
+            case _ => throw Exception("unsupport data type")
+            //TODO 进一步补充
+        }
+    }
+
+    public func transformBool(data: Bool): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformByte(data: Byte): Unit {
+        let temp: Array<Byte> = [data]
+        transformBytes(temp)
+    }
+
+    public func transformRune(data: Rune): Unit {
+        transformBytes(getBytes(data))
+    }
+    public func transformInt16(data: Int16): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformUInt16(data: UInt16): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformInt32(data: Int32): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformUInt32(data: UInt32): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformInt64(data: Int64): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformUInt64(data: UInt64): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformFloat32(data: Float32): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformFloat64(data: Float64): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformStringUTF8(data: String): Unit {
+        transformBytes(getBytes(data))
+    }
+
+    public func transformRunes(data: Array<Rune>): Unit {
+        transformBytes(convertRunesToBytes(data))
+    }
+
+    public func transformInt16Array(data: Array<Int16>): Unit {
+        transformBytes(convertInt16sToBytes(data))
+    }
+    public func transformUInt16s(data: Array<UInt16>): Unit {
+        transformBytes(convertUInt16sToBytes(data))
+    }
+
+    public func transformInt32s(data: Array<Int32>): Unit {
+        transformBytes(convertInt32sToBytes(data))
+    }
+
+    public func transformUInt32s(data: Array<UInt32>): Unit {
+        transformBytes(convertUInt32sToBytes(data))
+    }
+
+    public func transformInt64s(data: Array<Int64>): Unit {
+        transformBytes(convertInt64sToBytes(data))
+    }
+
+    public func transformUInt64s(data: Array<UInt64>): Unit {
+        transformBytes(convertUInt64sToBytes(data))
+    }
+
+    public func transformFloat32s(data: Array<Float32>): Unit {
+        transformBytes(convertFloat32sToBytes(data))
+    }
+
+    public func transformFloat64s(data: Array<Float64>): Unit {
+        transformBytes(convertFloat64sToBytes(data))
+    }
+
+    public func transformFile(fileName: String, from: Int64, length: Int64): Unit {
+        // TODO
+    }
+
+    public func transformStream(data: IOStream, length: Int64): Unit {
+        // TODO
+    }
+
+    public func transformBytes(data: Array<Byte>): Unit {
+        transformBytes(data, data.size)
+    }
+
+    public func transformBytes(data: Array<Byte>, index: Int64): Unit {
+        if (index <= 0) {
+            throw Exception("The data can not be empty!")
+        }
+        let length = data.size - index
+        if (length <= 0) {
+            throw Exception("The data can not be empty!")
+        }
+        transformBytes(data, index, length)
     }
 }
