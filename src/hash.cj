@@ -21,6 +21,12 @@ internal abstract class Hash <: IHash {
         }
     }
 
+    public prop blockSize: Int64 {
+        get() {
+            _blockSize
+        }
+    } 
+
     public func initialize(): Unit
 
     public func transformBytes(data: Array<UInt8>, index: Int64, length: Int64): Unit
@@ -222,7 +228,7 @@ internal abstract class Hash <: IHash {
         transformBytes(getBytes(data))
     }
 
-    public func transformFloat64(data : Float64): Unit {
+    public func transformFloat64(data: Float64): Unit {
         transformBytes(getBytes(data))
     }
 
@@ -242,11 +248,11 @@ internal abstract class Hash <: IHash {
     }
 
     public func transformInt32s(data: Array<Int32>): Unit {
-        transformBytes (convertInt32sToBytes(data))
+        transformBytes(convertInt32sToBytes(data))
     }
 
     public func transformUInt32s(data: Array<UInt32>): Unit {
-        transformBytes(convertUInt32sToBytes( data))
+        transformBytes(convertUInt32sToBytes(data))
     }
 
     public func transformInt64s(data: Array<Int64>): Unit {
@@ -265,8 +271,11 @@ internal abstract class Hash <: IHash {
         transformBytes(convertFloat64sToBytes(data))
     }
 
-
     public func transformFile(fileName: String, from: Int64, length: Int64): Unit {
+        // TODO
+    }
+
+    public func transformStream(data: IOStream, length: Int64): Unit {
         // TODO
     }
 
@@ -279,7 +288,7 @@ internal abstract class Hash <: IHash {
             throw Exception("The data can not be empty!")
         }
         let length = data.size - index
-        if (length <=0 ) {
+        if (length <= 0) {
             throw Exception("The data can not be empty!")
         }
         transformBytes(data, index, length)
