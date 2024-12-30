@@ -27,7 +27,7 @@ internal abstract class Hash <: IHash {
         get() {
             _blockSize
         }
-    } 
+    }
 
     public func initialize(): Unit
 
@@ -276,12 +276,22 @@ internal abstract class Hash <: IHash {
     public func transformFile(fileName: String, from: Int64, length: Int64): Unit {
         try (file = File(fileName, Read)) {
             file.seek(SeekPosition.Begin(from))
-            transformStream(file,length)
+            transformStream(file, length)
         }
     }
 
     public func transformStream(data: IOStream, length: Int64): Unit {
         // TODO
+        let typeInfo = TypeInfo.of(data)
+        if (typeInfo.isSubtypeOf(TypeInfo.of<Seekable>())) {
+            let seekable = (data as Seekable).getOrThrow()
+            if (length >= 0 && seekable.position + length > seekable.length) {
+                throw Exception("The length is greater than the file size")
+            }
+            if(seekable.position >= seekable.length) {
+                return
+            }
+        }
     }
 
     public func transformBytes(data: Array<Byte>): Unit {
