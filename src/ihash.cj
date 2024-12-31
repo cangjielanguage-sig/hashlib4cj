@@ -72,6 +72,6 @@ public interface IHash {
     func transformFloat32s(data: Array<Float32>): Unit
     func transformFloat64s(data: Array<Float64>): Unit
 
-    func transformStream(data: IOStream, length: Int64): Unit
+    func transformStream(data: IOStream, length!: Int64): Unit
     func transformFile(fileName: String, from: Int64, length: Int64): Unit
 }

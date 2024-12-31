@@ -5,6 +5,8 @@ import hashlib4cj.toolkit.*
 import std.io.*
 import std.console.*
 import std.fs.*
+import std.sync.*
+import std.collection.concurrent.*
 
 internal abstract class Hash <: IHash {
     public static let BUFFER_SIZE: Int64 = 64 * 1024
@@ -175,7 +177,7 @@ internal abstract class Hash <: IHash {
 
     public func computeStream(data: IOStream, length: Int64): HashResult {
         initialize()
-        transformStream(data, length)
+        transformStream(data, length: length)
         let result = transformFinal()
         initialize()
         result
@@ -276,21 +278,48 @@ internal abstract class Hash <: IHash {
     public func transformFile(fileName: String, from: Int64, length: Int64): Unit {
         try (file = File(fileName, Read)) {
             file.seek(SeekPosition.Begin(from))
-            transformStream(file, length)
+            transformStream(file, length: length)
         }
     }
 
-    public func transformStream(data: IOStream, length: Int64): Unit {
+    public func transformStream(dataStream: IOStream, length!: Int64 = -1): Unit {
         // TODO
-        let typeInfo = TypeInfo.of(data)
+        let typeInfo = TypeInfo.of(dataStream)
         if (typeInfo.isSubtypeOf(TypeInfo.of<Seekable>())) {
-            let seekable = (data as Seekable).getOrThrow()
+            let seekable = (dataStream as Seekable).getOrThrow()
             if (length >= 0 && seekable.position + length > seekable.length) {
                 throw Exception("The length is greater than the file size")
             }
-            if(seekable.position >= seekable.length) {
+            if (seekable.position >= seekable.length) {
                 return
             }
+        }
+        let queue = BlockingQueue<Array<Byte>>()
+        let dataReady = Monitor()
+        let prepareData = Monitor()
+        let readerSpawn = spawn {
+            var total: Int64 = 0
+            while (true) {
+                var data = Array<Byte>(BUFFER_SIZE, repeat: 0)
+                let readed = dataStream.read(data)
+                if (length == -1 && readed != BUFFER_SIZE) {
+                    data = data.concat(Array<Byte>(readed, repeat: 0))
+                } else if (length != -1 && total + readed >= length) {
+                    data = data.concat(Array<Byte>(total-length, repeat: 0))
+                }
+                total += readed
+                queue.enqueue(data)
+                dataReady.notify()
+                match {
+                    case readed == -1 && readed != BUFFER_SIZE => break
+                    case total == length => break
+                    case readed != BUFFER_SIZE => throw Exception("The file is not complete")
+                    case _ => prepareData.wait()
+                }
+            }
+        }
+        let hasherSpawn = spawn {
+            
         }
     }
 
