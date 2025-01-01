@@ -1,8 +1,40 @@
 package hashlib4cj.hash32
+
 import hashlib4cj.*
 
-internal class ELF
-{
+// TODO 需要补充单元测试，对于算法的测试需要进行统一构建，等待bug修复完毕后进行
+internal class ELF <: Hash {
+    var currentHash: UInt32 = 0
+
+    public func initialize(): Unit {
+        currentHash = 0
+    }
+
     public ELF() {
+        super(1, 4)
+    }
+
+    public func transformFinal(): HashResult {
+        HashResult(currentHash)
+    }
+
+    public func transformBytes(bytes: Array<UInt8>, index: Int64, length: Int64): Unit {
+        if (length < 0) {
+            throw Exception("The length cannot be negative")
+        }
+        if (index < 0) {
+            throw Exception("The index cannot be negative")
+        }
+        if (bytes.size < index + length) {
+            throw Exception("The index and length must refer to a valid memory range")
+        }
+        for (i in index..index + length) {
+            currentHash = UInt32(bytes[i]) + (currentHash << 4)
+            let highBits = UInt32(0xFFFFFFF0000) & currentHash
+            if (highBits != 0) {
+                currentHash ^= highBits >> 24
+            }
+            currentHash &= !(highBits)
+        }
     }
 }

@@ -3,6 +3,10 @@ package hashlib4cj
 import std.reflect.*
 import hashlib4cj.toolkit.*
 import std.io.*
+import std.console.*
+import std.fs.*
+import std.sync.*
+import std.collection.concurrent.*
 
 internal abstract class Hash <: IHash {
     public static let BUFFER_SIZE: Int64 = 64 * 1024
@@ -25,7 +29,7 @@ internal abstract class Hash <: IHash {
         get() {
             _blockSize
         }
-    } 
+    }
 
     public func initialize(): Unit
 
@@ -37,6 +41,8 @@ internal abstract class Hash <: IHash {
         return match (inputData) {
             case value: Byte => computeByte(value)
             case value: Rune => computeRune(value)
+            case value: String => computeStringUTF8(value)
+
             case value: Int16 => computeInt16(value)
             case value: Int32 => computeInt32(value)
             case value: Int64 => computeInt64(value)
@@ -47,8 +53,6 @@ internal abstract class Hash <: IHash {
 
             case value: Float32 => computeFloat32(value)
             case value: Float64 => computeFloat64(value)
-
-            case value: String => computeStringUTF8(value)
 
             case value: Array<Byte> => computeBytes(value)
             case value: Array<Rune> => computeRunes(value)
@@ -173,7 +177,7 @@ internal abstract class Hash <: IHash {
 
     public func computeStream(data: IOStream, length: Int64): HashResult {
         initialize()
-        transformStream(data, length)
+        transformStream(data, length: length)
         let result = transformFinal()
         initialize()
         result
@@ -183,8 +187,30 @@ internal abstract class Hash <: IHash {
         match (data) {
             case value: Byte => transformByte(value)
             case value: Rune => transformRune(value)
+            case value: String => transformStringUTF8(value)
+
+            case value: Int16 => transformInt16(value)
+            case value: Int32 => transformInt32(value)
+            case value: Int64 => transformInt64(value)
+            case value: UInt16 => transformUInt16(value)
+            case value: UInt32 => transformUInt32(value)
+            case value: UInt64 => transformUInt64(value)
+
+            case value: Float32 => transformFloat32(value)
+            case value: Float64 => transformFloat64(value)
+
+            case value: Array<Byte> => transformBytes(value)
+            case value: Array<Rune> => transformRunes(value)
+            case value: Array<Int16> => transformInt16Array(value)
+            case value: Array<Int32> => transformInt32s(value)
+            case value: Array<Int64> => transformInt64s(value)
+            case value: Array<UInt16> => transformUInt16s(value)
+            case value: Array<UInt32> => transformUInt32s(value)
+            case value: Array<UInt64> => transformUInt64s(value)
+            case value: Array<Float32> => transformFloat32s(value)
+            case value: Array<Float64> => transformFloat64s(value)
+            
             case _ => throw Exception("unsupport data type")
-            //TODO 进一步补充
         }
     }
 
@@ -272,11 +298,78 @@ internal abstract class Hash <: IHash {
     }
 
     public func transformFile(fileName: String, from: Int64, length: Int64): Unit {
-        // TODO
+        // TODO Debug.Assert
+        try (file = File(fileName, Read)) {
+            file.seek(SeekPosition.Begin(from))
+            transformStream(file, length: length)
+        }
     }
 
-    public func transformStream(data: IOStream, length: Int64): Unit {
-        // TODO
+    public func transformStream(dataStream: IOStream, length!: Int64 = -1): Unit {
+        
+        let typeInfo = TypeInfo.of(dataStream)
+        if (typeInfo.isSubtypeOf(TypeInfo.of<Seekable>())) {
+            let seekable = (dataStream as Seekable).getOrThrow()
+            if (length >= 0 && seekable.position + length > seekable.length) {
+                throw Exception("The length is greater than the file size")
+            }
+            if (seekable.position >= seekable.length) {
+                return
+            }
+        }
+        let queue = BlockingQueue<Array<Byte>>()
+        let dataReady = Monitor()
+        let prepareData = Monitor()
+        let readerSpawn = spawn {
+            var total: Int64 = 0
+            while (true) {
+                var data = Array<Byte>(BUFFER_SIZE, repeat: 0)
+                let readed = dataStream.read(data)
+                if (length == -1 && readed != BUFFER_SIZE) {
+                    data = data.concat(Array<Byte>(readed, repeat: 0))
+                } else if (length != -1 && total + readed >= length) {
+                    data = data.concat(Array<Byte>(total-length, repeat: 0))
+                }
+                total += readed
+                queue.enqueue(data)
+                dataReady.notify()
+                match {
+                    case readed == -1 && readed != BUFFER_SIZE => break
+                    case total == length => break
+                    // HACK EndofStreamException
+                    case readed != BUFFER_SIZE => throw Exception("The file is not complete")
+                    // HACK waitone具体机理
+                    case _ => prepareData.wait()
+                }
+            }
+        }
+        let hasherSpawn = spawn {
+            let hash:Hash = this
+            var total: Int64 = 0
+            while (true) {
+                dataReady.wait()
+                let data = queue.tryDequeue().getOrThrow()
+                prepareData.notify()
+                total += data.size
+                if (length != -1 || total < length) {
+                    hash.transformBytes(data,0, data.size)
+                }
+                else {
+                    var readed = data.size
+                    readed = readed-(total - length)
+                    hash.transformBytes(data,0, readed)
+                }
+                match {
+                    case length == -1 && data.size != BUFFER_SIZE => break
+                    case total == length => break
+                    // HACK EndofStreamException
+                    case data.size != BUFFER_SIZE => throw Exception("The file is not complete")
+                    case _ => ()
+                }
+            }
+        }
+        readerSpawn.get()
+        hasherSpawn.get()
     }
 
     public func transformBytes(data: Array<Byte>): Unit {

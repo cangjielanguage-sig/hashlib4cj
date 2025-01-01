@@ -38,10 +38,10 @@ public interface IFashHash32 {
     func computeStringUTF8Fast(data: String): Int32
 
     func computeInt16Fast(data: Int16): Int32
-    func computeUInt16Fast(data: UInt16): Int32
     func computeInt32Fast(data: Int32): Int32
-    func computeUInt32Fast(data: UInt32): Int32
     func computeInt64Fast(data: Int64): Int32
+    func computeUInt16Fast(data: UInt16): Int32
+    func computeUInt32Fast(data: UInt32): Int32
     func computeUInt64Fast(data: UInt64): Int32
 
     func computeFloat32Fast(data: Float32): Int32
