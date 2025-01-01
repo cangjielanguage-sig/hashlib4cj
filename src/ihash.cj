@@ -14,10 +14,10 @@ public interface IHash {
     func computeStringUTF8(data: String): HashResult
 
     func computeInt16(data: Int16): HashResult
-    func computeUInt16(data: UInt16): HashResult
     func computeInt32(data: Int32): HashResult
-    func computeUInt32(data: UInt32): HashResult
     func computeInt64(data: Int64): HashResult
+    func computeUInt16(data: UInt16): HashResult
+    func computeUInt32(data: UInt32): HashResult
     func computeUInt64(data: UInt64): HashResult
 
     func computeFloat32(data: Float32): HashResult
@@ -25,10 +25,10 @@ public interface IHash {
 
     func computeRunes(data: Array<Rune>): HashResult
     func computeInt16s(data: Array<Int16>): HashResult
-    func computeUInt16s(data: Array<UInt16>): HashResult
     func computeInt32s(data: Array<Int32>): HashResult
-    func computeUInt32s(data: Array<UInt32>): HashResult
     func computeInt64s(data: Array<Int64>): HashResult
+    func computeUInt16s(data: Array<UInt16>): HashResult
+    func computeUInt32s(data: Array<UInt32>): HashResult
     func computeUInt64s(data: Array<UInt64>): HashResult
 
     func computeFloat32s(data: Array<Float32>): HashResult
@@ -53,21 +53,22 @@ public interface IHash {
     func transformStringUTF8(data: String): Unit
 
     func transformInt16(data: Int16): Unit
-    func transformUInt16(data: UInt16): Unit
     func transformInt32(data: Int32): Unit
-    func transformUInt32(data: UInt32): Unit
     func transformInt64(data: Int64): Unit
+    func transformUInt16(data: UInt16): Unit
+    func transformUInt32(data: UInt32): Unit
     func transformUInt64(data: UInt64): Unit
 
     func transformFloat32(data: Float32): Unit
     func transformFloat64(data: Float64): Unit
 
     func transformRunes(data: Array<Rune>): Unit
+    // HACK 等待bug修复后更名
     func transformInt16Array(data: Array<Int16>): Unit
-    func transformUInt16s(data: Array<UInt16>): Unit
     func transformInt32s(data: Array<Int32>): Unit
-    func transformUInt32s(data: Array<UInt32>): Unit
     func transformInt64s(data: Array<Int64>): Unit
+    func transformUInt16s(data: Array<UInt16>): Unit
+    func transformUInt32s(data: Array<UInt32>): Unit
     func transformUInt64s(data: Array<UInt64>): Unit
     func transformFloat32s(data: Array<Float32>): Unit
     func transformFloat64s(data: Array<Float64>): Unit
