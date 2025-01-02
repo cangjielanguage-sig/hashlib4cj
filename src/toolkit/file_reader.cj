@@ -7,9 +7,9 @@ import std.collection.*
 public func readFileAllLines(name: String): Array<String> {
     let list = ArrayList<String>()
     try (file = File(name, Read)) {
-        let line = StringReader(file).lines()
-        for (l in line) {
-            list.append(l)
+        let lines = StringReader(file).lines()
+        for (line in lines) {
+            list.append(line)
         }
     }
     return list.toArray()
