@@ -1,24 +1,28 @@
-package hashlib4cj.testhelper
+package hashlib4cj.test_helper
 
 import std.collection.*
 import hashlib4cj.*
 import crypto.crypto.SecureRandom
 import hashlib4cj.toolkit.*
 import std.convert.*
+import std.reflect.*
 import encoding.hex.*
+import std.fs.*
 
-enum FileLineHead {
-    | Hash | Input | Output
-}
-
-public class TestData {
+public class TestDataProvider {
     private let hashes: ArrayList<Array<Byte>> = ArrayList<Array<Byte>>()
     private let datas: ArrayList<Array<Byte>> = ArrayList<Array<Byte>>()
     private let repeats: ArrayList<Int64> = ArrayList<Int64>()
     private let hash: IHash
     private var keys: ArrayList<Array<Byte>> = ArrayList<Array<Byte>>()
     private let random = SecureRandom()
-    protected TestData(hash: IHash, keys: ArrayList<Array<Byte>>) {
+    public prop count: Int64 {
+        get() {
+            return hashes.size
+        }
+    }
+
+    protected TestDataProvider(hash: IHash, keys: ArrayList<Array<Byte>>) {
         this.hash = hash
         if (keys.size != 0) {
             this.keys = keys
@@ -31,13 +35,18 @@ public class TestData {
     }
 
     public func getFileName(): String {
-        // TODO 待补充
-        throw Exception("not implement")
+        // TODO 可能不止一种路径 需要后续考虑
+        Path("./")
+            .join("src")
+            .join("test_helper")
+            .join("test_data")
+            .join(TypeInfo.of(hash).name + "_test.txt")
+            .toString()
     }
 
-    public func load(hash: IHash): TestData {
+    public static func loadFile(hash: IHash): TestDataProvider {
         var keys: ArrayList<Array<Byte>> = ArrayList<Array<Byte>>()
-        var testData = TestData(hash, keys)
+        var testData = TestDataProvider(hash, keys)
         testData.load()
         return testData
     }
@@ -63,5 +72,30 @@ public class TestData {
             }
         }
         // TODO assert
+    }
+
+    // TODO
+    public static func saveFile(hash: IHash, keys: ArrayList<Array<Byte>>): Unit {
+        let testData = TestDataProvider(hash, keys)
+        testData.save()
+    }
+    public func save(): Unit {
+        throw Exception("Not implemented")
+    }
+
+    public func getHash(i: Int64): Array<Byte> {
+        return hashes[i].clone()
+    }
+
+    public func getData(i: Int64): Array<Byte> {
+        return datas[i].clone()
+    }
+
+    public func getRepeat(i: Int64): Int64 {
+        return repeats[i]
+    }
+
+    public func getKey(i: Int64): Array<Byte> {
+        return keys[i].clone()
     }
 }

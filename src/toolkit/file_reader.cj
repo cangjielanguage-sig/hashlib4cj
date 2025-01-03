@@ -4,9 +4,9 @@ import std.fs.*
 import std.io.*
 import std.collection.*
 
-public func readFileAllLines(name: String): Array<String> {
+public func readFileAllLines(path: String): Array<String> {
     let list = ArrayList<String>()
-    try (file = File(name, Read)) {
+    try (file = File(path, Read)) {
         let lines = StringReader(file).lines()
         for (line in lines) {
             list.append(line)
