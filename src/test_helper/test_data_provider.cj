@@ -2,7 +2,7 @@ package hashlib4cj.test_helper
 
 import std.collection.*
 import hashlib4cj.*
-import crypto.crypto.SecureRandom
+import std.random.Random
 import hashlib4cj.toolkit.*
 import std.convert.*
 import std.reflect.TypeInfo
@@ -15,8 +15,7 @@ public class TestDataProvider {
     private let repeats: ArrayList<Int64> = ArrayList<Int64>()
     private let hash: IHash
     private var keys: ArrayList<Array<Byte>> = ArrayList<Array<Byte>>()
-    //原使用梅森旋转，此处为仓颉推荐的安全真随机数
-    private let random = SecureRandom()
+    private let random = Random(4563487121)
     public prop count: Int64 {
         get() {
             return hashes.size

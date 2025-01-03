@@ -1,11 +1,11 @@
 package hashlib4cj.test_helper
 
-import crypto.crypto.SecureRandom
+import std.random.Random
 import std.collection.ArrayList
-import hashlib4cj.extendsions.SecureRandomExtensions
+import hashlib4cj.extendsions.RandomExtensions
 
 public class HashesTestBase {
-    protected let random: SecureRandom = SecureRandom()
+    protected let random: Random = Random()
     protected let creators: ArrayList<() -> Any> = ArrayList<() -> Any>()
     protected HashesTestBase() {
         creators.appendAll(
