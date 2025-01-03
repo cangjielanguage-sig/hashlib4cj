@@ -49,18 +49,16 @@ public class TestData {
             if (lines[i].isEmpty()) {
                 continue
             }
+            let line = lines[i].trimAscii()
             // templines.append(lines[i].trimAscii())
             match {
-                case lines[i].startsWith("Repeat: ") => repeats.append(
-                    Int64.parse(lines[i].trimAscii().removePrefix("Repeat: ")))
-                case lines[i].startsWith("Messsage: ") => datas.append(
-                    fromHexString(lines[i].trimAscii().removePrefix("Messsage: ")).getOrThrow())
-                case lines[i] == "Messsage:" => datas.append(Array<Byte>())
-                case lines[i] == "Text: " => getBytes(lines[i].trimAscii().removePrefix("Text: "))
-                case lines[i].startsWith("Hash: ") => hashes.append(
-                    fromHexString(lines[i].trimAscii().removePrefix("Hash: ")).getOrThrow())
-                case lines[i].startsWith("Key: ") => keys.append(
-                    fromHexString(lines[i].trimAscii().removePrefix("Key: ")).getOrThrow())
+                case line.startsWith("Repeat: ") => repeats.append(Int64.parse(line.removePrefix("Repeat: ")))
+                case line.startsWith("Messsage: ") => datas.append(
+                    fromHexString(line.removePrefix("Messsage: ")).getOrThrow())
+                case line == "Messsage:" => datas.append(Array<Byte>())
+                case line == "Text: " => getBytes(line.removePrefix("Text: "))
+                case line.startsWith("Hash: ") => hashes.append(fromHexString(line.removePrefix("Hash: ")).getOrThrow())
+                case line.startsWith("Key: ") => keys.append(fromHexString(line.removePrefix("Key: ")).getOrThrow())
                 case _ => ()
             }
         }
