@@ -30,7 +30,7 @@ internal class ELF <: Hash {
         }
         for (i in index..index + length) {
             currentHash = UInt32(bytes[i]) + (currentHash << 4)
-            let highBits = UInt32(0xFFFFFFF0000) & currentHash
+            let highBits = UInt32(0xf0000000) & currentHash
             if (highBits != 0) {
                 currentHash ^= highBits >> 24
             }
