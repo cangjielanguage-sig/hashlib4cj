@@ -25,11 +25,12 @@ public class HashesTestBase {
 
                     {=> random.nextFloat32()},
                     {=> random.nextFloat16()},
-                    {=> random.nextString(random.nextInt32(200))},
+                    {=> random.nextString(random.nextInt64(200))},
 
-                    {=> random.nextRunes(random.nextInt32(200))},
-                    {=> random.nextBytes(random.nextInt32(200))},
-                    {=> random.nextUInt16s(random.nextInt32(200))}
+                    {=> random.nextRunes(random.nextInt64(200))},
+                    {=> random.nextBytes(random.nextInt64(200))},
+                    {=> random.nextUInt16s(random.nextInt64(200))},
+                    {=> random.nextUInt32s(random.nextInt64(200))}
                 ]
             )
         )
