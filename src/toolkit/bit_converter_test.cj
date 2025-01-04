@@ -4,6 +4,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import std.binary.*
 
+//HACK 等待测试框架完成后调整测试
 @Test
 public class BitConverterTest {
     @TestCase

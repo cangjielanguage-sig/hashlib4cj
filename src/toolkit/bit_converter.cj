@@ -59,7 +59,7 @@ public func getBytes(value: Bool): Array<Byte> {
     return data
 }
 
-// Rune占用的字节数和UInt32一致，及4字节
+// Rune占用的字节数和UInt32一致，4字节
 public func getBytes(value: Rune): Array<Byte> {
     let buffer = Array<Byte>(Int64(sizeOf<UInt32>()), repeat: 0)
     UInt32(value).writeLittleEndian(buffer)
