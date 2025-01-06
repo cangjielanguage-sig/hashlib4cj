@@ -6,12 +6,13 @@ import std.collection.ArrayList
 import hashlib4cj.extendsions.RandomExtensions
 import std.unittest.*
 import std.unittest.testmacro.*
+import hashlib4cj.toolkit.*
 
 public class HashesTestBase {
     protected let random: Random = Random()
     protected let creators: ArrayList<() -> Any> = ArrayList<() -> Any>()
 
-    protected func HashesTestBase() {
+    protected func initCreator(): Unit {
         creators.appendAll(
             ArrayList<() -> Any>(
                 [
@@ -37,17 +38,22 @@ public class HashesTestBase {
         )
     }
 
-    //考虑使用宏来构建一个可以自由使用的断言类
+    //考虑使用宏来构建一个可以自由使用的断言类?
     protected func testHashSize(hash: IHash): Unit {
-        hash.hashSize == hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size
+        areEqual(hash.hashSize, hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size)
     }
 
-    protected func testComputeforms(): Unit {
+    protected func testComputeforms(hash: IHash): Unit {
         for(creator in creators) {
-            
+            for(i in 1..10)
+            {
+                var data = creator()
+                // var setData: Array<Byte> = Array<Byte>(1024, repeat: 0)
+                let bytes = convertToBytes(data)
+                var res1 = hash.computeAny(data)
+                var res2 = hash.computeBytes(bytes)
+                areEqual(res1, res2,"${hash.name} computeAny and computeBytes are not equal")
+            }
         }
     }
-    
-
-
 }

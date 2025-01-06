@@ -6,7 +6,7 @@ import std.binary.*
 import encoding.hex.*
 import encoding.base64.*
 
-public class HashResult {
+public class HashResult <: ToString & Equatable<HashResult> {
     private var hash: Array<Byte>
 
     public init(data: UInt32) {
@@ -55,6 +55,10 @@ public class HashResult {
     
     public func equals(other: HashResult): Bool {
         return hash == other.hash
+    }
+
+    public operator func ==(rhs: HashResult): Bool {
+        return hash == rhs.hash
     }
 
     public func getHashCode(): Int64 {
