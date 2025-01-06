@@ -54,7 +54,6 @@ internal abstract class Hash <: IHash {
             case value: Float32 => computeFloat32(value)
             case value: Float64 => computeFloat64(value)
 
-            case value: Array<Byte> => computeBytes(value)
             case value: Array<Rune> => computeRunes(value)
             case value: Array<Int16> => computeInt16s(value)
             case value: Array<Int32> => computeInt32s(value)
@@ -122,6 +121,13 @@ internal abstract class Hash <: IHash {
     public func computeRunes(data: Array<Rune>): HashResult {
         computeBytes(convertRunesToBytes(data))
     }
+    // public func computeBytes(data: Array<Byte>): HashResult {
+    //     initialize()
+    //     transformBytes(data)
+    //     let result = transformFinal()
+    //     initialize()
+    //     result
+    // }
 
     public func computeInt16s(data: Array<Int16>): HashResult {
         computeBytes(convertInt16sToBytes(data))

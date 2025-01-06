@@ -29,7 +29,7 @@ public class HashResult {
         hash = data
     }
 
-    public func getHash(): Array<Byte> {
+    public func getBytes(): Array<Byte> {
         return hash
     }
 
