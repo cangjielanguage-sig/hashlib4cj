@@ -52,7 +52,7 @@ public class HashResult <: ToString & Equatable<HashResult> {
     public func toString(): String {
         return toHexString(hash).toAsciiUpper()
     }
-    
+
     public func equals(other: HashResult): Bool {
         return hash == other.hash
     }

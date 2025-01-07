@@ -11,7 +11,6 @@ import hashlib4cj.toolkit.*
 public class HashesTestBase {
     protected let random: Random = Random()
     protected let creators: ArrayList<() -> Any> = ArrayList<() -> Any>()
-
     protected func initCreator(): Unit {
         creators.appendAll(
             ArrayList<() -> Any>(
@@ -44,16 +43,52 @@ public class HashesTestBase {
     }
 
     protected func testComputeforms(hash: IHash): Unit {
-        for(creator in creators) {
-            for(i in 1..10)
-            {
+        for (creator in creators) {
+            for (i in 1..10) {
                 var data = creator()
                 // var setData: Array<Byte> = Array<Byte>(1024, repeat: 0)
                 let bytes = convertToBytes(data)
                 var res1 = hash.computeAny(data)
                 var res2 = hash.computeBytes(bytes)
-                areEqual(res1, res2,"${hash.name} computeAny and computeBytes are not equal")
+                areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
             }
         }
+    }
+
+    protected func testMultipleTransforms(mutiHash: IHash, hash: IHash, list: Array<Int32>): Unit {
+        let value1 = ArrayList<Array<Byte>>(list.size)
+        for (length in 0..list.size) {
+            let tempArray = Array<Byte>(length, repeat: 0)
+            for (i in 0..tempArray.size) {
+                tempArray[i] = random.nextUInt8(UInt8.Max)
+            }
+            value1.append(tempArray)
+        }
+        //HACK 
+        var len = 0
+        for (array in value1) {
+            len += array.size
+        }
+
+        let value2 = Array<Byte>(len, repeat: 0)
+        var dstStart = 0
+        for (array in value1) {
+            array.copyTo(value2, 0, dstStart, array.size)
+            dstStart += array.size
+        }
+
+        mutiHash.initialize()
+        for (array in value1) {
+            mutiHash.transformBytes(array)
+        }
+        areEqual(hash.computeBytes(value2), mutiHash.transformFinal(), "${hash.name} multiple transforms are not equal")
+    }
+
+    private func createDataList(): (ArrayList<Any>,Array<Byte>) {
+        let data :ArrayList<Any> = ArrayList<Any>()
+        for (creator in creators) {
+            data.append(creator())
+        }
+        //TODO 
     }
 }
