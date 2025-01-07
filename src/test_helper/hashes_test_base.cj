@@ -55,9 +55,31 @@ public class HashesTestBase {
         }
     }
 
-    protected func testMultipleTransforms(mutiHash: IHash, hash: IHash, list: Array<Int32>): Unit {
+    protected func testMultipleTransformsWithRandomData(hash: IHash): Unit {
+        testMultipleTransformsWithList(hash, hash,[0,0])
+        testMultipleTransformsWithList(hash, hash,[1,0])
+        testMultipleTransformsWithList(hash, hash,[0,1])
+        for(i in 0..10) {
+            let parts = random.nextInt64(20) + 1
+            let templist = ArrayList<Int64>(parts)
+            for(j in 0..parts) {
+                templist.append(random.nextInt64(hash.blockSize*3+1))
+            }
+        }
+        for(i in 0..10) {
+            let (anys,bytes) = createDataList()
+            let res1 = hash.computeBytes(bytes)
+            for (tempAny in anys) {
+                hash.transformAny(tempAny)
+            }
+            let res2 = hash.transformFinal()
+            areEqual(res1, res2, "${hash.name},${i} multiple transforms with random data are not equal")
+        }
+    }
+
+    protected func testMultipleTransformsWithList(mutiHash: IHash, hash: IHash, list: Array<Int64>): Unit {
         let value1 = ArrayList<Array<Byte>>(list.size)
-        for (length in 0..list.size) {
+        for (length in list) {
             let tempArray = Array<Byte>(length, repeat: 0)
             for (i in 0..tempArray.size) {
                 tempArray[i] = random.nextUInt8(UInt8.Max)
@@ -84,11 +106,30 @@ public class HashesTestBase {
         areEqual(hash.computeBytes(value2), mutiHash.transformFinal(), "${hash.name} multiple transforms are not equal")
     }
 
-    private func createDataList(): (ArrayList<Any>,Array<Byte>) {
-        let data :ArrayList<Any> = ArrayList<Any>()
+    private func createDataList(): (ArrayList<Any>, Array<Byte>) {
+        let anys: ArrayList<Any> = ArrayList<Any>()
         for (creator in creators) {
-            data.append(creator())
+            anys.append(creator())
         }
-        //TODO 
+
+        let bytes = ArrayList<Array<Byte>>()
+        for (tempAny in anys) {
+            bytes.append(convertToBytes(tempAny))
+        }
+
+        var length = 0
+        for (array in bytes) {
+            length += array.size
+        }
+
+        var bytesArray = Array<Byte>(length, repeat: 0)
+        var dstStart = 0
+        for (array in bytes) {
+            array.copyTo(bytesArray, 0, dstStart, array.size)
+            dstStart += array.size
+        }
+        return (anys, bytesArray)
     }
+
+
 }
