@@ -54,7 +54,6 @@ internal abstract class Hash <: IHash {
             case value: Float32 => computeFloat32(value)
             case value: Float64 => computeFloat64(value)
 
-            case value: Array<Byte> => computeBytes(value)
             case value: Array<Rune> => computeRunes(value)
             case value: Array<Int16> => computeInt16s(value)
             case value: Array<Int32> => computeInt32s(value)
@@ -122,6 +121,13 @@ internal abstract class Hash <: IHash {
     public func computeRunes(data: Array<Rune>): HashResult {
         computeBytes(convertRunesToBytes(data))
     }
+    // public func computeBytes(data: Array<Byte>): HashResult {
+    //     initialize()
+    //     transformBytes(data)
+    //     let result = transformFinal()
+    //     initialize()
+    //     result
+    // }
 
     public func computeInt16s(data: Array<Int16>): HashResult {
         computeBytes(convertInt16sToBytes(data))
@@ -209,7 +215,7 @@ internal abstract class Hash <: IHash {
             case value: Array<UInt64> => transformUInt64s(value)
             case value: Array<Float32> => transformFloat32s(value)
             case value: Array<Float64> => transformFloat64s(value)
-            
+
             case _ => throw Exception("unsupport data type")
         }
     }
@@ -306,7 +312,6 @@ internal abstract class Hash <: IHash {
     }
 
     public func transformStream(dataStream: IOStream, length!: Int64 = -1): Unit {
-        
         let typeInfo = TypeInfo.of(dataStream)
         if (typeInfo.isSubtypeOf(TypeInfo.of<Seekable>())) {
             let seekable = (dataStream as Seekable).getOrThrow()
@@ -328,7 +333,7 @@ internal abstract class Hash <: IHash {
                 if (length == -1 && readed != BUFFER_SIZE) {
                     data = data.concat(Array<Byte>(readed, repeat: 0))
                 } else if (length != -1 && total + readed >= length) {
-                    data = data.concat(Array<Byte>(total-length, repeat: 0))
+                    data = data.concat(Array<Byte>(total - length, repeat: 0))
                 }
                 total += readed
                 queue.enqueue(data)
@@ -344,7 +349,7 @@ internal abstract class Hash <: IHash {
             }
         }
         let hasherSpawn = spawn {
-            let hash:Hash = this
+            let hash: Hash = this
             var total: Int64 = 0
             while (true) {
                 dataReady.wait()
@@ -352,12 +357,11 @@ internal abstract class Hash <: IHash {
                 prepareData.notify()
                 total += data.size
                 if (length != -1 || total < length) {
-                    hash.transformBytes(data,0, data.size)
-                }
-                else {
+                    hash.transformBytes(data, 0, data.size)
+                } else {
                     var readed = data.size
-                    readed = readed-(total - length)
-                    hash.transformBytes(data,0, readed)
+                    readed = readed - (total - length)
+                    hash.transformBytes(data, 0, readed)
                 }
                 match {
                     case length == -1 && data.size != BUFFER_SIZE => break

@@ -24,6 +24,7 @@ public interface IHash {
     func computeFloat64(data: Float64): HashResult
 
     func computeRunes(data: Array<Rune>): HashResult
+    func computeBytes(data: Array<Byte>): HashResult
     func computeInt16s(data: Array<Int16>): HashResult
     func computeInt32s(data: Array<Int32>): HashResult
     func computeInt64s(data: Array<Int64>): HashResult

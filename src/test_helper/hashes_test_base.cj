@@ -1,13 +1,17 @@
 package hashlib4cj.test_helper
 
+import hashlib4cj.*
 import std.random.Random
 import std.collection.ArrayList
 import hashlib4cj.extendsions.RandomExtensions
+import std.unittest.*
+import std.unittest.testmacro.*
+import hashlib4cj.toolkit.*
 
 public class HashesTestBase {
     protected let random: Random = Random()
     protected let creators: ArrayList<() -> Any> = ArrayList<() -> Any>()
-    protected HashesTestBase() {
+    protected func initCreator(): Unit {
         creators.appendAll(
             ArrayList<() -> Any>(
                 [
@@ -17,21 +21,115 @@ public class HashesTestBase {
                     {=> random.nextUInt16()},
                     {=> random.nextUInt32()},
                     {=> random.nextUInt64()},
-
                     {=> random.nextInt8()},
                     {=> random.nextInt16()},
                     {=> random.nextInt32()},
                     {=> random.nextInt64()},
-
                     {=> random.nextFloat32()},
                     {=> random.nextFloat16()},
-                    {=> random.nextString(random.nextInt32(200))},
-
-                    {=> random.nextRunes(random.nextInt32(200))},
-                    {=> random.nextBytes(random.nextInt32(200))},
-                    {=> random.nextUInt16s(random.nextInt32(200))}
+                    {=> random.nextString(random.nextInt64(200))},
+                    {=> random.nextRunes(random.nextInt64(200))},
+                    {=> random.nextBytes(random.nextInt64(200))},
+                    {=> random.nextUInt16s(random.nextInt64(200))},
+                    {=> random.nextUInt32s(random.nextInt64(200))}
                 ]
             )
         )
     }
+
+    //考虑使用宏来构建一个可以自由使用的断言类?
+    protected func testHashSize(hash: IHash): Unit {
+        areEqual(hash.hashSize, hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size)
+    }
+
+    protected func testComputeforms(hash: IHash): Unit {
+        for (creator in creators) {
+            for (i in 1..10) {
+                var data = creator()
+                // var setData: Array<Byte> = Array<Byte>(1024, repeat: 0)
+                let bytes = convertToBytes(data)
+                var res1 = hash.computeAny(data)
+                var res2 = hash.computeBytes(bytes)
+                areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
+            }
+        }
+    }
+
+    protected func testMultipleTransformsWithRandomData(hash: IHash): Unit {
+        testMultipleTransformsWithList(hash, hash,[0,0])
+        testMultipleTransformsWithList(hash, hash,[1,0])
+        testMultipleTransformsWithList(hash, hash,[0,1])
+        for(i in 0..10) {
+            let parts = random.nextInt64(20) + 1
+            let templist = ArrayList<Int64>(parts)
+            for(j in 0..parts) {
+                templist.append(random.nextInt64(hash.blockSize*3+1))
+            }
+        }
+        for(i in 0..10) {
+            let (anys,bytes) = createDataList()
+            let res1 = hash.computeBytes(bytes)
+            for (tempAny in anys) {
+                hash.transformAny(tempAny)
+            }
+            let res2 = hash.transformFinal()
+            areEqual(res1, res2, "${hash.name},${i} multiple transforms with random data are not equal")
+        }
+    }
+
+    protected func testMultipleTransformsWithList(mutiHash: IHash, hash: IHash, list: Array<Int64>): Unit {
+        let value1 = ArrayList<Array<Byte>>(list.size)
+        for (length in list) {
+            let tempArray = Array<Byte>(length, repeat: 0)
+            for (i in 0..tempArray.size) {
+                tempArray[i] = random.nextUInt8(UInt8.Max)
+            }
+            value1.append(tempArray)
+        }
+        //HACK 
+        var len = 0
+        for (array in value1) {
+            len += array.size
+        }
+
+        let value2 = Array<Byte>(len, repeat: 0)
+        var dstStart = 0
+        for (array in value1) {
+            array.copyTo(value2, 0, dstStart, array.size)
+            dstStart += array.size
+        }
+
+        mutiHash.initialize()
+        for (array in value1) {
+            mutiHash.transformBytes(array)
+        }
+        areEqual(hash.computeBytes(value2), mutiHash.transformFinal(), "${hash.name} multiple transforms are not equal")
+    }
+
+    private func createDataList(): (ArrayList<Any>, Array<Byte>) {
+        let anys: ArrayList<Any> = ArrayList<Any>()
+        for (creator in creators) {
+            anys.append(creator())
+        }
+
+        let bytes = ArrayList<Array<Byte>>()
+        for (tempAny in anys) {
+            bytes.append(convertToBytes(tempAny))
+        }
+
+        var length = 0
+        for (array in bytes) {
+            length += array.size
+        }
+
+        var bytesArray = Array<Byte>(length, repeat: 0)
+        var dstStart = 0
+        for (array in bytes) {
+            array.copyTo(bytesArray, 0, dstStart, array.size)
+            dstStart += array.size
+        }
+        return (anys, bytesArray)
+    }
+
+
 }
