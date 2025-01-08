@@ -12,3 +12,21 @@ public func areEqual<T>(expected: T, actual: T, messsage: String): Unit where T 
         throw Exception(messsage)
     }
 }
+
+public func areNotEqual<T>(notExpected: T, actual: T): Unit where T <: Equatable<T> & ToString {
+    if (notExpected == actual) {
+        throw Exception("Expected ${notExpected} but got ${actual}")
+    }
+}
+
+public func areNotEqual<T>(notExpected: T, actual: T, messsage: String): Unit where T <: Equatable<T> & ToString {
+    if (notExpected == actual) {
+        throw Exception(messsage)
+    }
+}
+
+public func collectionaAreEqual<T>(expected: Array<T>, actual: Array<UInt8>): Unit {
+    //TODO
+}
+
+
