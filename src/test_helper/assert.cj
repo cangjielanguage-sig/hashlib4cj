@@ -6,6 +6,12 @@ public func areEqual<T>(expected: T, actual: T): Unit where T <: Equatable<T> & 
     }
 }
 
+// public func areEqual(expected: Any, actual: Any): Unit {
+//     if (expected != actual) {
+//         throw Exception("Expected ${expected} but got ${actual}")
+//     }
+// }
+
 public func areEqual<T>(expected: T, actual: T, messsage: String): Unit where T <: Equatable<T> & ToString {
     if (expected != actual) {
         throw Exception(messsage)
@@ -24,7 +30,7 @@ public func areNotEqual<T>(notExpected: T, actual: T, messsage: String): Unit wh
     }
 }
 
-public func collectionaAreEqual<T>(expected: Array<T>, actual: Array<T>): Unit where T <: Equatable<T> & ToString {
+public func arrayAreEqual<T>(expected: Array<T>, actual: Array<T>): Unit where T <: Equatable<T> & ToString {
     if (expected.size != actual.size) {
         throw Exception("Not equal length, expected ${expected.size} but got ${actual.size}")
     }
@@ -33,11 +39,29 @@ public func collectionaAreEqual<T>(expected: Array<T>, actual: Array<T>): Unit w
     }
 }
 
-public func collectionaAreEqual<T>(expected: Array<T>, actual: Array<T>, messsage: String): Unit where T <: Equatable<T> & ToString {
+public func arrayAreEqual<T>(expected: Array<T>, actual: Array<T>, messsage: String): Unit where T <: Equatable<T> & ToString {
     if (expected.size != actual.size) {
         throw Exception("Not equal length, expected ${expected.size} but got ${actual.size}")
     }
     for (i in 0..expected.size where expected[i] != actual[i]) {
+        throw Exception(messsage)
+    }
+}
+
+public func arrayAreNotEqual<T>(expected: Array<T>, actual: Array<T>): Unit where T <: Equatable<T> & ToString {
+    if (expected.size != actual.size) {
+        return
+    }
+    for (i in 0..expected.size where expected[i] == actual[i]) {
+        throw Exception("${expected[i]} is equal to ${actual[i]}")
+    }
+}
+
+public func arrayAreNotEqual<T>(expected: Array<T>, actual: Array<T>, messsage: String): Unit where T <: Equatable<T> & ToString {
+    if (expected.size != actual.size) {
+        return
+    }
+    for (i in 0..expected.size where expected[i] == actual[i]) {
         throw Exception(messsage)
     }
 }

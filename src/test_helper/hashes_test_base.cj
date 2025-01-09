@@ -37,7 +37,7 @@ public class HashesTestBase {
         )
     }
 
-    //考虑使用宏来构建一个可以自由使用的断言类?
+    //考虑使用宏来构建一个可以自由使用的断言，这样比较符合仓颉的风格?
     protected func testHashSize(hash: IHash): Unit {
         areEqual(hash.hashSize, hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size)
     }
@@ -55,19 +55,38 @@ public class HashesTestBase {
         }
     }
 
+    protected func testHashResult(hash: IHash): Unit {
+        hash.initialize()
+        hash.transformBytes(random.nextBytes(64))
+        let res1: HashResult = hash.transformFinal()
+        let res2 = res1.getBytes().clone()
+        let res3: HashResult = hash.computeBytes(random.nextBytes(64))
+        let res4 = res3.getBytes().clone()
+
+        // TODO areNotEqual(res1, res2) Any类型并不支持比较，res1与res2在编译时即可确定类型，必然不等
+        areNotEqual(res1.getBytes(), res3.getBytes())
+        arrayAreEqual(res1.getBytes(), res2)
+        arrayAreEqual(res3.getBytes(), res4)
+
+        areNotEqual(res1, res3)
+        arrayAreNotEqual(res2, res4)
+        arrayAreNotEqual(res1.getBytes(), res4)
+        // 参考库对十六进制字符串的转换在此处进行了测试 意义不明
+    }
+
     protected func testMultipleTransformsWithRandomData(hash: IHash): Unit {
-        testMultipleTransformsWithList(hash, hash,[0,0])
-        testMultipleTransformsWithList(hash, hash,[1,0])
-        testMultipleTransformsWithList(hash, hash,[0,1])
-        for(i in 0..10) {
+        testMultipleTransformsWithList(hash, hash, [0, 0])
+        testMultipleTransformsWithList(hash, hash, [1, 0])
+        testMultipleTransformsWithList(hash, hash, [0, 1])
+        for (i in 0..10) {
             let parts = random.nextInt64(20) + 1
             let templist = ArrayList<Int64>(parts)
-            for(j in 0..parts) {
-                templist.append(random.nextInt64(hash.blockSize*3+1))
+            for (j in 0..parts) {
+                templist.append(random.nextInt64(hash.blockSize * 3 + 1))
             }
         }
-        for(i in 0..10) {
-            let (anys,bytes) = createDataList()
+        for (i in 0..10) {
+            let (anys, bytes) = createDataList()
             let res1 = hash.computeBytes(bytes)
             for (tempAny in anys) {
                 hash.transformAny(tempAny)
@@ -130,6 +149,4 @@ public class HashesTestBase {
         }
         return (anys, bytesArray)
     }
-
-
 }
