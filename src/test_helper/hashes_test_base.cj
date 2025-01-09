@@ -149,4 +149,10 @@ public class HashesTestBase {
         }
         return (anys, bytesArray)
     }
+
+    public func testHashStream(hash: IHash, blockSize: Int64): Unit {
+        try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
+            
+        }
+    }
 }
