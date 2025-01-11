@@ -181,7 +181,7 @@ internal abstract class Hash <: IHash {
         result
     }
 
-    public func computeStream(data: IOStream, length: Int64): HashResult {
+    public func computeStream(data: IOStream, length!: Int64 = -1): HashResult {
         initialize()
         transformStream(data, length: length)
         let result = transformFinal()

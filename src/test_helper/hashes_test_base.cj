@@ -3,10 +3,11 @@ package hashlib4cj.test_helper
 import hashlib4cj.*
 import std.random.Random
 import std.collection.ArrayList
-import hashlib4cj.extendsions.RandomExtensions
+import hashlib4cj.extensions.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import hashlib4cj.toolkit.*
+import std.io.*
 
 public class HashesTestBase {
     protected let random: Random = Random()
@@ -152,7 +153,29 @@ public class HashesTestBase {
 
     public func testHashStream(hash: IHash, blockSize: Int64): Unit {
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
-            
+            for (i in 0..10) {
+                let data = Array<Byte>(i * 13, repeat: 0)
+                Random().nextUInt8s(data)
+                // TODO 添加流
+                let stream = ByteBuffer(data)
+                let hashResult1 = hash.computeBytes(data)
+                let hashResult2 = hash.computeStream(stream, length: -1)
+                areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+
+                let hashResult3 = hash.computeBytes(data.subArray(i, i * 7))
+                stream.seek(SeekPosition.Begin(i))
+                let hashResult4 = hash.computeStream(stream, length: i * 7)
+                areEqual(hashResult3, hashResult4, "${hash.name} stream is not equal")
+
+                let hashResult5 = hash.computeBytes(data)
+                hash.initialize()
+                hash.transformBytes(data, i, i * 3)
+                stream.seek(SeekPosition.Begin(i * 3))
+                hash.transformStream(stream, length: i * 2)
+                hash.transformBytes(data, i * 5)
+                let hashResult6 = hash.transformFinal()
+                areEqual(hashResult5, hashResult6, "${hash.name} stream is not equal")
+            }
         }
     }
 }

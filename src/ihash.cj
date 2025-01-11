@@ -35,7 +35,7 @@ public interface IHash {
     func computeFloat32s(data: Array<Float32>): HashResult
     func computeFloat64s(data: Array<Float64>): HashResult
 
-    func computeStream(data: IOStream, length: Int64): HashResult
+    func computeStream(data: IOStream, length!: Int64): HashResult
 
     func computeFile(fileName: String, from: Int64, length: Int64): HashResult
 
