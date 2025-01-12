@@ -1,4 +1,4 @@
-package hashlib4cj.extendsions
+package hashlib4cj.extensions
 
 import std.random.Random
 
