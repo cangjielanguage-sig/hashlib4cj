@@ -1,5 +1,6 @@
 package hashlib4cj.test_helper
 
+// 考虑使用宏来确保一致性
 public func areEqual<T>(expected: T, actual: T): Unit where T <: Equatable<T> & ToString {
     if (expected != actual) {
         throw Exception("Expected ${expected} but got ${actual}")
@@ -11,7 +12,6 @@ public func areEqual<T>(expected: T, actual: T): Unit where T <: Equatable<T> & 
 //         throw Exception("Expected ${expected} but got ${actual}")
 //     }
 // }
-
 public func areEqual<T>(expected: T, actual: T, messsage: String): Unit where T <: Equatable<T> & ToString {
     if (expected != actual) {
         throw Exception(messsage)
@@ -63,5 +63,17 @@ public func arrayAreNotEqual<T>(expected: Array<T>, actual: Array<T>, messsage: 
     }
     for (i in 0..expected.size where expected[i] == actual[i]) {
         throw Exception(messsage)
+    }
+}
+
+public func isTrue(value: Bool): Unit {
+    if (!value) {
+        throw Exception("Expected true but got false")
+    }
+}
+
+public func isFalse(value: Bool): Unit {
+    if (value) {
+        throw Exception("Expected false but got true")
     }
 }

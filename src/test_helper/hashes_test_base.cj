@@ -176,6 +176,46 @@ public class HashesTestBase {
                 let hashResult6 = hash.transformFinal()
                 areEqual(hashResult5, hashResult6, "${hash.name} stream is not equal")
             }
+
+            let sizes = [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
+                66000, 250000, Hash.BUFFER_SIZE * 20 + 511]
+            for (size in sizes) {
+                let data = Array<Byte>(size, repeat: 0)
+                Random().nextUInt8s(data)
+                let stream = ByteBuffer(data)
+                let hashResult1 = hash.computeBytes(data)
+                let hashResult2 = hash.computeStream(stream, length: -1)
+                areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+            }
+            let data = Array<Byte>(1011, repeat: 0)
+            Random().nextUInt8s(data)
+            let stream = ByteBuffer(data)
+            var ex = false
+            try {
+                stream.seek(SeekPosition.Begin(1011))
+                hash.computeStream(stream, length: -1)
+            } catch (e: Exception) {
+                ex = true
+            }
+            @Assert(ex, false)
+
+            ex = false
+            try {
+                stream.seek(SeekPosition.Begin(1010))
+                hash.transformStream(stream, length: 2)
+            } catch (e: Exception) {
+                ex = true
+            }
+            @Assert(ex, true)
+
+            ex = false
+            try {
+                stream.seek(SeekPosition.Begin(0))
+                hash.transformStream(stream, length: 1012)
+            } catch (e: Exception) {
+                ex = true
+            }
+            @Assert(ex, true)
         }
     }
 }
