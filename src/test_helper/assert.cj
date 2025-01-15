@@ -1,6 +1,6 @@
 package hashlib4cj.test_helper
 
-// 考虑使用宏来确保一致性
+// HACK 对于分开执行的单元测试，可能不需要的分别打印信息
 public func areEqual<T>(expected: T, actual: T): Unit where T <: Equatable<T> & ToString {
     if (expected != actual) {
         throw Exception("Expected ${expected} but got ${actual}")
