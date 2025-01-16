@@ -60,15 +60,15 @@ public class TestDataProvider {
                 continue
             }
             let line = lines[i].trimAscii()
-            // templines.append(lines[i].trimAscii())
+            // templines.add(lines[i].trimAscii())
             match {
-                case line.startsWith("Repeat: ") => repeats.append(Int64.parse(line.removePrefix("Repeat: ")))
-                case line.startsWith("Messsage: ") => datas.append(
+                case line.startsWith("Repeat: ") => repeats.add(Int64.parse(line.removePrefix("Repeat: ")))
+                case line.startsWith("Messsage: ") => datas.add(
                     fromHexString(line.removePrefix("Messsage: ")).getOrThrow())
-                case line == "Messsage:" => datas.append(Array<Byte>())
+                case line == "Messsage:" => datas.add(Array<Byte>())
                 case line == "Text: " => getBytes(line.removePrefix("Text: "))
-                case line.startsWith("Hash: ") => hashes.append(fromHexString(line.removePrefix("Hash: ")).getOrThrow())
-                case line.startsWith("Key: ") => keys.append(fromHexString(line.removePrefix("Key: ")).getOrThrow())
+                case line.startsWith("Hash: ") => hashes.add(fromHexString(line.removePrefix("Hash: ")).getOrThrow())
+                case line.startsWith("Key: ") => keys.add(fromHexString(line.removePrefix("Key: ")).getOrThrow())
                 case _ => ()
             }
         }

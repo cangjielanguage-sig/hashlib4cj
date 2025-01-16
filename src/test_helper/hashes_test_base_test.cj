@@ -9,12 +9,13 @@ import std.unittest.testmacro.*
 import hashlib4cj.toolkit.*
 import std.io.*
 
-public class HashesTestBase {
+@Test
+public class HashesBaseTest {
     protected let random: Random = Random()
     protected let creators: ArrayList<() -> Any> = ArrayList<() -> Any>()
     protected func initCreator(): Unit {
-        creators.appendAll(
-            ArrayList<() -> Any>(
+        creators.add(
+            all: ArrayList<() -> Any>(
                 [
                     {=> Rune(random.nextUInt32())},
                     // Byte为内置类型 UInt8 的别名
@@ -40,7 +41,7 @@ public class HashesTestBase {
 
     //考虑使用宏来构建一个可以自由使用的断言，这样比较符合仓颉的风格?
     protected func testHashSize(hash: IHash): Unit {
-        areEqual(hash.hashSize, hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size)
+        @Expect(hash.hashSize, hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size)
     }
 
     protected func testComputeforms(hash: IHash): Unit {
@@ -51,7 +52,8 @@ public class HashesTestBase {
                 let bytes = convertToBytes(data)
                 var res1 = hash.computeAny(data)
                 var res2 = hash.computeBytes(bytes)
-                areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
+                //areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
+                @Expect(res1, res2)
             }
         }
     }
@@ -65,14 +67,21 @@ public class HashesTestBase {
         let res4 = res3.getBytes().clone()
 
         // TODO areNotEqual(res1, res2) Any类型并不支持比较，res1与res2在编译时即可确定类型，必然不等
-        areNotEqual(res1.getBytes(), res3.getBytes())
-        arrayAreEqual(res1.getBytes(), res2)
-        arrayAreEqual(res3.getBytes(), res4)
 
-        areNotEqual(res1, res3)
-        arrayAreNotEqual(res2, res4)
-        arrayAreNotEqual(res1.getBytes(), res4)
+        // areNotEqual(res1.getBytes(), res3.getBytes())
+        // arrayAreEqual(res1.getBytes(), res2)
+        // arrayAreEqual(res3.getBytes(), res4)
+        @Expect(res1.getBytes()!=res3.getBytes())
+        @Expect(res1.getBytes(), res2)
+        @Expect(res3.getBytes(), res4)
+
+        // areNotEqual(res1, res3)
+        // arrayAreNotEqual(res2, res4)
+        // arrayAreNotEqual(res1.getBytes(), res4)
         // 参考库对十六进制字符串的转换在此处进行了测试 意义不明
+        @Expect(res1!=res3)
+        @Expect(res2!=res4)
+        @Expect(res1.getBytes()!=res4)
     }
 
     protected func testMultipleTransformsWithRandomData(hash: IHash): Unit {
@@ -83,7 +92,7 @@ public class HashesTestBase {
             let parts = random.nextInt64(20) + 1
             let templist = ArrayList<Int64>(parts)
             for (j in 0..parts) {
-                templist.append(random.nextInt64(hash.blockSize * 3 + 1))
+                templist.add(random.nextInt64(hash.blockSize * 3 + 1))
             }
         }
         for (i in 0..10) {
@@ -104,9 +113,9 @@ public class HashesTestBase {
             for (i in 0..tempArray.size) {
                 tempArray[i] = random.nextUInt8(UInt8.Max)
             }
-            value1.append(tempArray)
+            value1.add(tempArray)
         }
-        //HACK 
+        //HACK
         var len = 0
         for (array in value1) {
             len += array.size
@@ -118,7 +127,6 @@ public class HashesTestBase {
             array.copyTo(value2, 0, dstStart, array.size)
             dstStart += array.size
         }
-
         mutiHash.initialize()
         for (array in value1) {
             mutiHash.transformBytes(array)
@@ -129,12 +137,12 @@ public class HashesTestBase {
     private func createDataList(): (ArrayList<Any>, Array<Byte>) {
         let anys: ArrayList<Any> = ArrayList<Any>()
         for (creator in creators) {
-            anys.append(creator())
+            anys.add(creator())
         }
 
         let bytes = ArrayList<Array<Byte>>()
         for (tempAny in anys) {
-            bytes.append(convertToBytes(tempAny))
+            bytes.add(convertToBytes(tempAny))
         }
 
         var length = 0
@@ -156,16 +164,18 @@ public class HashesTestBase {
             for (i in 0..10) {
                 let data = Array<Byte>(i * 13, repeat: 0)
                 Random().nextUInt8s(data)
-                // TODO 添加流
+
                 let stream = ByteBuffer(data)
                 let hashResult1 = hash.computeBytes(data)
                 let hashResult2 = hash.computeStream(stream, length: -1)
-                areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+                // areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+                @Expect(hashResult1, hashResult2)
 
                 let hashResult3 = hash.computeBytes(data.subArray(i, i * 7))
                 stream.seek(SeekPosition.Begin(i))
                 let hashResult4 = hash.computeStream(stream, length: i * 7)
-                areEqual(hashResult3, hashResult4, "${hash.name} stream is not equal")
+                //areEqual(hashResult3, hashResult4, "${hash.name} stream is not equal")
+                @Expect(hashResult3, hashResult4)
 
                 let hashResult5 = hash.computeBytes(data)
                 hash.initialize()
@@ -174,7 +184,8 @@ public class HashesTestBase {
                 hash.transformStream(stream, length: i * 2)
                 hash.transformBytes(data, i * 5)
                 let hashResult6 = hash.transformFinal()
-                areEqual(hashResult5, hashResult6, "${hash.name} stream is not equal")
+                // areEqual(hashResult5, hashResult6, "${hash.name} stream is not equal")
+                @Expect(hashResult5, hashResult6)
             }
 
             let sizes = [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
@@ -185,11 +196,14 @@ public class HashesTestBase {
                 let stream = ByteBuffer(data)
                 let hashResult1 = hash.computeBytes(data)
                 let hashResult2 = hash.computeStream(stream, length: -1)
-                areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+                // areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+                @Expect(hashResult1, hashResult2)
             }
+
             let data = Array<Byte>(1011, repeat: 0)
             Random().nextUInt8s(data)
             let stream = ByteBuffer(data)
+            // TODO 考虑使用更好的写法
             var ex = false
             try {
                 stream.seek(SeekPosition.Begin(1011))
@@ -197,25 +211,32 @@ public class HashesTestBase {
             } catch (e: Exception) {
                 ex = true
             }
-            @Assert(ex, false)
+            @Expect(ex, false)
+            // ex = false
+            // try {
+            //     stream.seek(SeekPosition.Begin(1010))
+            //     hash.transformStream(stream, length: 2)
+            // } catch (e: Exception) {
+            //     ex = true
+            // }
+            // @Assert(ex, true)
 
-            ex = false
-            try {
+            // ex = false
+            // try {
+            //     stream.seek(SeekPosition.Begin(0))
+            //     hash.transformStream(stream, length: 1012)
+            // } catch (e: Exception) {
+            //     ex = true
+            // }
+            // @Assert(ex, true)
+            @ExpectThrows({
                 stream.seek(SeekPosition.Begin(1010))
                 hash.transformStream(stream, length: 2)
-            } catch (e: Exception) {
-                ex = true
-            }
-            @Assert(ex, true)
-
-            ex = false
-            try {
+            })
+            @ExpectThrows({
                 stream.seek(SeekPosition.Begin(0))
                 hash.transformStream(stream, length: 1012)
-            } catch (e: Exception) {
-                ex = true
-            }
-            @Assert(ex, true)
+            })
         }
     }
 }

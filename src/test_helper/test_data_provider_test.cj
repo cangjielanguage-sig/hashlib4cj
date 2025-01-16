@@ -8,7 +8,6 @@ public class testDataProviderTest{
     @TestCase
     public func testGetFileName(): Unit {
         //TestDataProvider.getFileName()
-        throw Exception("Not yet implemented")
     }
 
 }

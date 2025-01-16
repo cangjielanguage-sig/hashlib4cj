@@ -9,7 +9,7 @@ public func readFileAllLines(path: String): Array<String> {
     try (file = File(path, Read)) {
         let lines = StringReader(file).lines()
         for (line in lines) {
-            list.append(line)
+            list.add(line)
         }
     }
     return list.toArray()
