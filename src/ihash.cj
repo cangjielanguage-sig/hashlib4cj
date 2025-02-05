@@ -1,6 +1,7 @@
 package hashlib4cj
 
 import std.io.*
+import std.fs.Path
 
 public interface IHash {
     prop name: String
@@ -39,6 +40,8 @@ public interface IHash {
 
     func computeFile(fileName: String, from: Int64, length: Int64): HashResult
 
+    //func computeFile(fileName: Path, from: Int64, length: Int64): HashResult
+
     func initialize(): Unit
 
     func transformBytes(data: Array<Byte>): Unit
@@ -76,4 +79,5 @@ public interface IHash {
 
     func transformStream(data: IOStream, length!: Int64): Unit
     func transformFile(fileName: String, from: Int64, length: Int64): Unit
+    func transformFile(fileName: Path, from: Int64, length: Int64): Unit
 }

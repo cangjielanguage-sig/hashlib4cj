@@ -8,6 +8,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import hashlib4cj.toolkit.*
 import std.io.*
+import std.fs.*
 
 @Test
 public class HashesBaseTest {
@@ -237,6 +238,88 @@ public class HashesBaseTest {
                 stream.seek(SeekPosition.Begin(0))
                 hash.transformStream(stream, length: 1012)
             })
+        }
+    }
+
+    public func testHashFile(hash: IHash, blockSize: Int64): Unit {
+        let fileName = Directory.createTemp("tmpFileForTest").toString()
+        try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
+            for (i in 0..10) {
+                let tempData = Array<Byte>(i * 13, repeat: 0)
+                Random().nextUInt8s(tempData)
+                try (tempFile = File.createTemp(fileName)) {
+                    tempFile.write(tempData)
+                }
+                let hashResult1 = hash.computeBytes(tempData)
+                let hashResult2 = hash.computeFile(fileName, 0, -1)
+                @Expect(hashResult1, hashResult2)
+
+                let hashResult3 = hash.computeBytes(tempData.subArray(i, i * 7))
+                let hashResult4 = hash.computeFile(fileName, i, i * 7)
+                @Expect(hashResult3, hashResult4)
+
+                let hashResult5 = hash.computeBytes(tempData)
+                hash.initialize()
+                hash.transformBytes(tempData, 0, i * 3)
+                hash.transformFile(fileName, i * 3, i * 2)
+                hash.transformBytes(tempData, i * 5)
+                let hashResult6 = hash.transformFinal()
+                @Expect(hashResult5, hashResult6)
+                // let hashResult6 = hash.transformFinal()
+                // @Expect(hashResult5, hashResult6)
+
+            }
+            let sizes = [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
+                66000, 250000, Hash.BUFFER_SIZE * 20 + 511]
+            for (size in sizes) {
+                let tempData = Array<Byte>(size, repeat: 0)
+                Random().nextUInt8s(tempData)
+                try (tempFile = File.createTemp(fileName)) {
+                    tempFile.write(tempData)
+                }
+                let hashResult1 = hash.computeBytes(tempData)
+                let hashResult2 = hash.computeFile(fileName, 0, -1)
+                @Expect(hashResult1, hashResult2)
+            }
+                        let data = Array<Byte>(1011, repeat: 0)
+            Random().nextUInt8s(data)
+            let stream = ByteBuffer(data)
+            // TODO 考虑使用更好的写法
+            var ex = false
+            try {
+                stream.seek(SeekPosition.Begin(1011))
+                hash.computeStream(stream, length: -1)
+            } catch (e: Exception) {
+                ex = true
+            }
+            @Expect(ex, false)
+            // ex = false
+            // try {
+            //     stream.seek(SeekPosition.Begin(1010))
+            //     hash.transformStream(stream, length: 2)
+            // } catch (e: Exception) {
+            //     ex = true
+            // }
+            // @Assert(ex, true)
+
+            // ex = false
+            // try {
+            //     stream.seek(SeekPosition.Begin(0))
+            //     hash.transformStream(stream, length: 1012)
+            // } catch (e: Exception) {
+            //     ex = true
+            // }
+            // @Assert(ex, true)
+            @ExpectThrows({
+                stream.seek(SeekPosition.Begin(1010))
+                hash.transformStream(stream, length: 2)
+            })
+            @ExpectThrows({
+                stream.seek(SeekPosition.Begin(0))
+                hash.transformStream(stream, length: 1012)
+            })
+        } finally {
+            remove(fileName)
         }
     }
 }
