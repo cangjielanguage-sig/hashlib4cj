@@ -11,7 +11,7 @@ import std.collection.concurrent.*
 internal abstract class Hash <: IHash {
     public static var BUFFER_SIZE: Int64 = 64 * 1024
 
-    public Hash(private let _blockSize: Int64, private let _hashSize: Int64) {}
+    public Hash(private let _hashSize: Int64,private let _blockSize: Int64) {}
 
     public prop name: String {
         get() {
@@ -43,6 +43,7 @@ internal abstract class Hash <: IHash {
             case value: Rune => computeRune(value)
             case value: String => computeStringUTF8(value)
 
+            case value: Int8 => computeInt8(value)
             case value: Int16 => computeInt16(value)
             case value: Int32 => computeInt32(value)
             case value: Int64 => computeInt64(value)
@@ -55,6 +56,7 @@ internal abstract class Hash <: IHash {
             case value: Float64 => computeFloat64(value)
 
             case value: Array<Rune> => computeRunes(value)
+            case value: Array<UInt8> => computeBytes(value)
             case value: Array<Int16> => computeInt16s(value)
             case value: Array<Int32> => computeInt32s(value)
             case value: Array<Int64> => computeInt64s(value)
@@ -65,8 +67,11 @@ internal abstract class Hash <: IHash {
             case value: Array<Float32> => computeFloat32s(value)
             case value: Array<Float64> => computeFloat64s(value)
 
-            case _ => throw Exception("unsupport data type")
+            case _ => throw Exception("unsupport data type ${TypeInfo.of(inputData)}")
         }
+    }
+    public func computeInt8(data: Int8): HashResult {
+        computeBytes(getBytes(data))
     }
 
     public func computeByte(data: Byte): HashResult {
@@ -173,6 +178,14 @@ internal abstract class Hash <: IHash {
         return result;
     }
 
+    public func computeFileFromPath(fileName: Path, from: Int64, length: Int64): HashResult {
+        initialize();
+        transformFile(fileName, from, length)
+        let result = transformFinal()
+        initialize();
+        return result;
+    }
+
     public func computeBytes(data: Array<Byte>): HashResult {
         initialize()
         transformBytes(data)
@@ -195,6 +208,7 @@ internal abstract class Hash <: IHash {
             case value: Rune => transformRune(value)
             case value: String => transformStringUTF8(value)
 
+            case value: Int8 => transformInt8(value)
             case value: Int16 => transformInt16(value)
             case value: Int32 => transformInt32(value)
             case value: Int64 => transformInt64(value)
@@ -216,7 +230,7 @@ internal abstract class Hash <: IHash {
             case value: Array<Float32> => transformFloat32s(value)
             case value: Array<Float64> => transformFloat64s(value)
 
-            case _ => throw Exception("unsupport data type")
+            case _ => throw Exception("unsupport data type ${TypeInfo.of(data).toString()}")
         }
     }
 
@@ -232,6 +246,11 @@ internal abstract class Hash <: IHash {
     public func transformRune(data: Rune): Unit {
         transformBytes(getBytes(data))
     }
+
+    public func transformInt8(data: Int8): Unit {
+        transformBytes(getBytes(data))
+    }
+
     public func transformInt16(data: Int16): Unit {
         transformBytes(getBytes(data))
     }
@@ -310,6 +329,13 @@ internal abstract class Hash <: IHash {
             transformStream(file, length: length)
         }
     }
+    public func transformFile(fileName: Path, from: Int64, length: Int64): Unit {
+        // TODO Debug.Assert
+        try (file = File(fileName, Read)) {
+            file.seek(SeekPosition.Begin(from))
+            transformStream(file, length: length)
+        }
+    }
 
     public func transformStream(dataStream: IOStream, length!: Int64 = -1): Unit {
         let typeInfo = TypeInfo.of(dataStream)
@@ -377,16 +403,16 @@ internal abstract class Hash <: IHash {
     }
 
     public func transformBytes(data: Array<Byte>): Unit {
-        transformBytes(data, data.size)
+        transformBytes(data, 0, data.size)
     }
 
     public func transformBytes(data: Array<Byte>, index: Int64): Unit {
-        if (index <= 0) {
-            throw Exception("The data can not be empty!")
+        if (index < 0) {
+            throw Exception("The data can not be empty!index: ${index}")
         }
         let length = data.size - index
-        if (length <= 0) {
-            throw Exception("The data can not be empty!")
+        if (length < 0) {
+            throw Exception("The data can not be empty!length: ${length}")
         }
         transformBytes(data, index, length)
     }

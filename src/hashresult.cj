@@ -61,6 +61,10 @@ public class HashResult <: ToString & Equatable<HashResult> {
         return hash == rhs.hash
     }
 
+    public func clone(): HashResult {
+        return HashResult(hash)
+    }
+
     public func getHashCode(): Int64 {
         toBase64String(hash).hashCode()
     }
