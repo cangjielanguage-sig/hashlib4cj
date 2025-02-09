@@ -1,7 +1,6 @@
 package hashlib4cj.hash32
 
 import hashlib4cj.*
-
 // TODO 需要补充单元测试，对于算法的测试需要进行统一构建，等待bug修复完毕后进行
 public class ELF <: Hash {
     var currentHash: UInt32 = 0
@@ -14,11 +13,11 @@ public class ELF <: Hash {
         super(1, 4)
     }
 
-    public func transformFinal(): HashResult {
+    public override func transformFinal(): HashResult {
         HashResult(currentHash)
     }
 
-    public func transformBytes(bytes: Array<UInt8>, index: Int64, length: Int64): Unit {
+    public override func transformBytes(bytes: Array<UInt8>, index: Int64, length: Int64): Unit {
         if (length < 0) {
             throw Exception("The length cannot be negative")
         }
@@ -30,7 +29,7 @@ public class ELF <: Hash {
         }
         for (i in index..index + length) {
             currentHash = UInt32(bytes[i]) + (currentHash << 4)
-            let highBits = UInt32(0xf0000000) & currentHash
+            let highBits = UInt32(0xF0000000) & currentHash
             if (highBits != 0) {
                 currentHash ^= highBits >> 24
             }
