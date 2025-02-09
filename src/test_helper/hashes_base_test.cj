@@ -392,9 +392,9 @@ public class HashesBaseTest {
                 // @Expect(hashResult5, hashResult6)
 
             }
-            let sizes = [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
-                66000, 250000, Hash.BUFFER_SIZE * 20 + 511]
-            for (size in sizes) {
+            // let sizes = 
+            for (size in [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
+                66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
                 let tempData = Array<Byte>(size, repeat: 0)
                 Random().nextUInt8s(tempData)
                 try (tempFile = File.createTemp(fileName)) {

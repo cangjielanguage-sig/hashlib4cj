@@ -92,7 +92,7 @@ public class BitConverterTest {
     @TestCase
     public func testFloat32BitConverter(): Unit {
         let testData: Float32 = 1.23
-        let input: Array<Byte> = [154, 153, 157, 63] // Little Endian representation of 1.23
+        let input: Array<Byte> = [164, 112, 157, 63] // Little Endian representation of 1.23
         @Expect(getBytes(testData), input)
     }
 
