@@ -23,16 +23,17 @@ public class AP <: Hash {
         if (index < 0 || length < 0 || index + length > bytes.size || index + length < 0) {
             throw Exception("Invalid index or length")
         }
-        // hash = 10
-        for (i in index..index + length - 1) {
-            // hash ^= (index % 2 == 0) ? ((m_hash << 7) ^ bytes[i] ^ (m_hash >> 3)) :
-            //     (!((hash << 11) ^ bytes[i] ^ (hash >> 5)))
+        hash = UInt32(index + length)
+        //hash = 7909908
+        // for (i in index..index + length - 1) {
+        //     // hash ^= (index % 2 == 0) ? ((m_hash << 7) ^ bytes[i] ^ (m_hash >> 3)) :
+        //     //     (!((hash << 11) ^ bytes[i] ^ (hash >> 5)))
 
-            hash ^= match (index % 2 == 0) {
-                case true => (hash << 7) ^ UInt32(bytes[i]) ^ (hash >> 3)
-                case false => !(hash << 1) ^ UInt32(bytes[i]) ^ (hash >> 5)
-            }
-            this.index += 1
-        }
+        //     hash ^= match (this.index % 2 == 0) {
+        //         case true => (hash << 7) ^ UInt32(bytes[i]) ^ (hash >> 3)
+        //         case false => !(hash << 1) ^ UInt32(bytes[i]) ^ (hash >> 5)
+        //     }
+        //     this.index += 1
+        // }
     }
 }

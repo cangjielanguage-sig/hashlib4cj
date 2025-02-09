@@ -45,15 +45,14 @@ public abstract class HashesBaseTest {
     }
 
     protected func testStart(hash: Hash): Unit {
-        // initCreator()
-        // testInitialization(hash)
-        // testHashSize(hash)
-
-        // testComputeforms(hash)
-        // testMultipleTransformsWithRandomData(hash)
+        testInitialization(hash)
+        testHashSize(hash)
+        testComputeforms(hash)
         testHashResult(hash)
-        //testHashStream(hash, 26)
-        //testHashStream(hash, Hash.BUFFER_SIZE)
+        //testMultipleTransformsWithRandomData(hash)
+
+        // testHashStream(hash, 26)
+        // testHashStream(hash, Hash.BUFFER_SIZE)
         //testAgainstTestFile(hash)
         // testHashFile(hash, 26)
         // testHashFile(hash, Hash.BUFFER_SIZE)
@@ -139,7 +138,6 @@ public abstract class HashesBaseTest {
         let h4: HashResult = hash.transformFinal()
 
         @Expect(h3 != h4)
-
         // if (hash is IFastHash32) {
         //     let fast_hash: IFastHash32 = hash as IFastHash32
         //     let fast_list: ArrayList<() -> Any> = ArrayList<() -> Any>(
@@ -202,7 +200,7 @@ public abstract class HashesBaseTest {
         hash.transformBytes(random.nextBytes(64))
         let res1: HashResult = hash.transformFinal().clone()
         let res2 = res1.getBytes().clone()
-        let res3: HashResult = hash.computeBytes(random.nextBytes(32)).clone()
+        let res3: HashResult = hash.computeAny(random.nextBytes(64))
         let res4 = res3.getBytes().clone()
         @Expect(random.nextBytes(64)!=random.nextBytes(64))
         // TODO areNotEqual(res1, res2) Any类型并不支持比较，res1与res2在编译时即可确定类型，必然不等
@@ -381,26 +379,33 @@ public abstract class HashesBaseTest {
     }
 
     public func testHashFile(hash: IHash, blockSize: Int64): Unit {
-        let fileName = Directory.createTemp("tmpFileForTest")
+        let filePath: Path = Path("./tempFile.txt")
+        if (exists(filePath)) {
+            remove(filePath)
+        }
+        // var file: File = File(filePath, Write)
+        // if (exists(filePath)) {
+        //     println("The file 'tempFile.txt' is created successfully in current directory.\n")
+        // }
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
             for (i in 0..10) {
                 let tempData = Array<Byte>(i * 13, repeat: 0)
                 Random().nextUInt8s(tempData)
-                try (tempFile = File.createTemp(fileName)) {
+                try (tempFile = File(filePath,Write)) {
                     tempFile.write(tempData)
                 }
                 let hashResult1 = hash.computeBytes(tempData)
-                let hashResult2 = hash.computeFileFromPath(fileName, 0, -1)
+                let hashResult2 = hash.computeFileFromPath(filePath, 0, -1)
                 @Expect(hashResult1, hashResult2)
 
                 let hashResult3 = hash.computeBytes(tempData.subArray(i, i * 7))
-                let hashResult4 = hash.computeFileFromPath(fileName, i, i * 7)
+                let hashResult4 = hash.computeFileFromPath(filePath, i, i * 7)
                 @Expect(hashResult3, hashResult4)
 
                 let hashResult5 = hash.computeBytes(tempData)
                 hash.initialize()
                 hash.transformBytes(tempData, 0, i * 3)
-                hash.transformFile(fileName, i * 3, i * 2)
+                hash.transformFile(filePath, i * 3, i * 2)
                 hash.transformBytes(tempData, i * 5)
                 let hashResult6 = hash.transformFinal()
                 @Expect(hashResult5, hashResult6)
@@ -413,11 +418,11 @@ public abstract class HashesBaseTest {
                     66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
                 let tempData = Array<Byte>(size, repeat: 0)
                 Random().nextUInt8s(tempData)
-                try (tempFile = File.createTemp(fileName)) {
+                try (tempFile = File.createTemp(filePath)) {
                     tempFile.write(tempData)
                 }
                 let hashResult1 = hash.computeBytes(tempData)
-                let hashResult2 = hash.computeFileFromPath(fileName, 0, -1)
+                let hashResult2 = hash.computeFileFromPath(filePath, 0, -1)
                 @Expect(hashResult1, hashResult2)
             }
             let data = Array<Byte>(1011, repeat: 0)
@@ -458,7 +463,7 @@ public abstract class HashesBaseTest {
                 hash.transformStream(stream, length: 1012)
             })
         } finally {
-            remove(fileName)
+            //remove(filePath)
         }
     }
 }

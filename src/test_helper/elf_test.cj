@@ -7,8 +7,9 @@ import hashlib4cj.hash32.*
 class ELFTest <:HashesBaseTest  {
    @TestCase
    func test_ELF():Unit{
-      //testStart(ELF())
-      @Expect(ELF().computeByte(19).getBytes(),ELF().computeBytes(20).getBytes())
-      @Expect(AP().computeByte(19).toString(),"")
+      testStart(ELF())
+      // @Expect(ELF().computeAny(73913791).toString(),"")
+      // let kk= AP().computeAny(21214321321).getBytes()
+      // @Expect(kk.toString(),"")
    }
 }

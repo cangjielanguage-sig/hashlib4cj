@@ -10,13 +10,14 @@ extend<T> Array<T> <: ArrayExtensions<T> {
             throw IndexOutOfBoundsException("begin index :${begin} must be non-negative")
         }
 
-        if (length < 0) {
-            throw IndexOutOfBoundsException("length :${length} must be non-negative")
+        if (length <= 0) {
+            return Array<T>()
         }
 
         if (begin + length > this.size) {
             throw IndexOutOfBoundsException("end index :${begin + length} is greater than array length: ${this.size}")
         }
+        //throw IndexOutOfBoundsException("begin index :${begin} and length :${length} combination is invalid for array of size ${this.size}")
         let arr = Array<T>(length, repeat: this[0])
         this.copyTo(arr, begin, 0,length)
         return arr

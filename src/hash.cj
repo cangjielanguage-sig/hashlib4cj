@@ -403,7 +403,7 @@ internal abstract class Hash <: IHash {
     }
 
     public func transformBytes(data: Array<Byte>): Unit {
-        transformBytes(data, data.size)
+        transformBytes(data, 0, data.size)
     }
 
     public func transformBytes(data: Array<Byte>, index: Int64): Unit {
