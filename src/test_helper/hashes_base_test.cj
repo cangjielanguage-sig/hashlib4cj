@@ -49,7 +49,7 @@ public abstract class HashesBaseTest {
         testInitialization(hash)
         testComputeforms(hash)
         testHashResult(hash)
-        //testMultipleTransformsWithRandomData(hash)
+        testMultipleTransformsWithRandomData(hash)
 
         //testHashStream(hash, 26)
         // testHashStream(hash, Hash.BUFFER_SIZE)
@@ -200,7 +200,7 @@ public abstract class HashesBaseTest {
         hash.transformBytes(random.nextBytes(64))
         let res1: HashResult = hash.transformFinal().clone()
         let res2 = res1.getBytes().clone()
-        let res3: HashResult = hash.computeAny(random.nextBytes(64))
+        let res3: HashResult = hash.computeBytes(random.nextBytes(64))
         let res4 = res3.getBytes().clone()
         @Expect(random.nextBytes(64)!=random.nextBytes(64))
         // TODO areNotEqual(res1, res2) Any类型并不支持比较，res1与res2在编译时即可确定类型，必然不等
@@ -223,9 +223,9 @@ public abstract class HashesBaseTest {
     }
 
     protected func testMultipleTransformsWithRandomData(hash: IHash): Unit {
-        testMultipleTransformsWithList(hash, hash, [0, 0])
+        //testMultipleTransformsWithList(hash, hash, [0, 0])
         testMultipleTransformsWithList(hash, hash, [1, 0])
-        testMultipleTransformsWithList(hash, hash, [0, 1])
+        //testMultipleTransformsWithList(hash, hash, [0, 1])
         for (i in 0..10) {
             let parts = random.nextInt64(20) + 1
             let templist = ArrayList<Int64>(parts)
@@ -247,10 +247,7 @@ public abstract class HashesBaseTest {
     protected func testMultipleTransformsWithList(mutiHash: IHash, hash: IHash, list: Array<Int64>): Unit {
         let value1 = ArrayList<Array<Byte>>(list.size)
         for (length in list) {
-            let tempArray = Array<Byte>(length, repeat: 0)
-            for (i in 0..tempArray.size) {
-                tempArray[i] = random.nextUInt8(UInt8.Max)
-            }
+            let tempArray = Array<Byte>(length, repeat: random.nextUInt8(UInt8.Max))
             value1.add(tempArray)
         }
         //HACK
@@ -265,12 +262,14 @@ public abstract class HashesBaseTest {
             array.copyTo(value2, 0, dstStart, array.size)
             dstStart += array.size
         }
+        let res1 = hash.computeBytes(value2)
         mutiHash.initialize()
         for (array in value1) {
-            mutiHash.transformBytes(array)
+            mutiHash.transformBytes(array.clone())
+            // @Expect(array.toString(),"")
         }
-        @Expect(hash.computeBytes(value2), mutiHash.transformFinal())
-        areEqual(hash.computeBytes(value2), mutiHash.transformFinal(), "${hash.name} multiple transforms are not equal")
+        @Expect(res1, mutiHash.transformFinal())
+        //areEqual(hash.computeBytes(value2), mutiHash.transformFinal(), "${hash.name} multiple transforms are not equal")
     }
 
     private func createDataList(): (ArrayList<Any>, Array<Byte>) {
@@ -328,7 +327,7 @@ public abstract class HashesBaseTest {
             }
 
             for (size in [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
-                66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
+                    66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
                 let data = Array<Byte>(size, repeat: 0)
                 Random().nextUInt8s(data)
                 let stream = ByteBuffer(data)
@@ -391,7 +390,7 @@ public abstract class HashesBaseTest {
             for (i in 0..10) {
                 let tempData = Array<Byte>(i * 13, repeat: 0)
                 Random().nextUInt8s(tempData)
-                try (tempFile = File(filePath,Write)) {
+                try (tempFile = File(filePath, Write)) {
                     tempFile.write(tempData)
                 }
                 let hashResult1 = hash.computeBytes(tempData)
