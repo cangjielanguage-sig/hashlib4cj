@@ -173,7 +173,7 @@ internal abstract class Hash <: IHash {
         return result;
     }
 
-    public func computeFile(fileName: Path, from: Int64, length: Int64): HashResult {
+    public func computeFileFromPath(fileName: Path, from: Int64, length: Int64): HashResult {
         initialize();
         transformFile(fileName, from, length)
         let result = transformFinal()

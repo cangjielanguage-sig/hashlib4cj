@@ -40,7 +40,7 @@ public interface IHash {
 
     func computeFile(fileName: String, from: Int64, length: Int64): HashResult
 
-    //func computeFile(fileName: Path, from: Int64, length: Int64): HashResult
+    func computeFileFromPath(fileName: Path, from: Int64, length: Int64): HashResult
 
     func initialize(): Unit
 

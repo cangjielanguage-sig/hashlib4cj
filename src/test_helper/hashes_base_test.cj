@@ -9,7 +9,7 @@ import std.unittest.testmacro.*
 import hashlib4cj.toolkit.*
 import std.io.*
 import std.fs.*
-
+import std.reflect.*
 @Test
 public class HashesBaseTest {
     protected let random: Random = Random()
@@ -40,9 +40,132 @@ public class HashesBaseTest {
         )
     }
 
-    //考虑使用宏来构建一个可以自由使用的断言，这样比较符合仓颉的风格?
+    protected func test(hash: IHash): Unit {
+        testHashSize(hash)
+
+        testComputeforms(hash)
+    }
+
     protected func testHashSize(hash: IHash): Unit {
         @Expect(hash.hashSize, hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size)
+    }
+
+    protected func testInitialization(hash: Hash) {
+        for (i in 0..(hash.blockSize * 3 + 1)) {
+            let hash2 = (ClassTypeInfo.of(hash).construct([]) as Hash).getOrThrow()
+            let v: Array<Byte> = random.nextBytes(i)
+
+            let h1: HashResult = hash.computeBytes(v)
+            let h2: HashResult = hash2.computeBytes(v)
+
+            @Expect(h1, h2)
+        }
+
+        hash.transformByte(0x55)
+        let r1: HashResult = hash.computeBytes([0x55, 0x55])
+
+        hash.transformByte(0x55)
+        hash.initialize()
+        let r2: HashResult = hash.computeBytes([0x55, 0x55])
+
+        hash.computeBytes([0x55, 0x55])
+        hash.transformByte(0x55)
+        hash.transformByte(0x55)
+        let r3: HashResult = hash.transformFinal()
+
+        hash.computeBytes([0x55, 0x55])
+        hash.initialize()
+        hash.transformByte(0x55)
+        hash.transformByte(0x55)
+        let r4: HashResult = hash.transformFinal()
+
+        hash.transformByte(0x55)
+        hash.initialize()
+        hash.transformByte(0x55)
+        hash.transformByte(0x55)
+        let r5: HashResult = hash.transformFinal()
+
+        @Expect(r1, r2)
+        @Expect(r2, r3)
+        @Expect(r3, r4)
+        @Expect(r4, r5)
+
+        hash.initialize()
+        let r6: HashResult = hash.transformFinal()
+        let r7: HashResult = hash.transformFinal()
+        hash.computeBytes([0x55, 0x55])
+        let r8: HashResult = hash.transformFinal()
+
+        let hash3 = (ClassTypeInfo.of(hash).construct([]) as Hash).getOrThrow()
+        let r9: HashResult = hash3.transformFinal()
+
+        @Expect(r6, r7)
+        @Expect(r7, r8)
+        @Expect(r9, r9)
+
+        hash.initialize()
+        hash.transformByte(0x55)
+        let h1: HashResult = hash.transformFinal()
+        hash.initialize()
+        hash.transformByte(0x55)
+        hash.computeBytes([0x55, 0x55])
+        hash.transformByte(0x55)
+        let h2: HashResult = hash.transformFinal()
+
+        @Expect(h1, h2)
+
+        hash.initialize()
+        hash.transformByte(0x55)
+        let h3: HashResult = hash.transformFinal()
+        hash.initialize()
+        hash.transformByte(0x55)
+        hash.computeBytes([0x55, 0x55])
+        hash.transformByte(0xA3)
+        let h4: HashResult = hash.transformFinal()
+
+        @Expect(h1 != h2)
+
+        // if (hash is IFastHash32) {
+        //     let fast_hash: IFastHash32 = hash as IFastHash32
+        //     let fast_list: ArrayList<() -> Any> = ArrayList<() -> Any>(
+        //         [
+        //             {=> fast_hash.computeByteFast(55)},
+        //             {=> fast_hash.computeBytesFast(Array<Byte>([0x55, 0x55]))},
+        //             {=> fast_hash.computeCharFast('c')},
+        //             {=> fast_hash.computeCharsFast(Array<Rune>(['c', 'c']))},
+        //             {=> fast_hash.computeDoubleFast(3.456489566e156)},
+        //             {=> fast_hash.computeDoublesFast(Array<Double>([3.456489566e156, 3.456489566e156]))},
+        //             {=> fast_hash.computeFloatFast(3.45698986e16)},
+        //             {=> fast_hash.computeFloatsFast(Array<Float>([3.45698986e16, 3.45698986e16]))},
+        //             {=> fast_hash.computeIntFast(1234567456)},
+        //             {=> fast_hash.computeIntsFast(Array<Int>([1234567456, 1234567456]))},
+        //             {=> fast_hash.computeLongFast(7632345678765765765)},
+        //             {=> fast_hash.computeLongsFast(Array<Long>([7632345678765765765, 7632345678765765765]))},
+        //             {=> fast_hash.computeShortFast(22345)},
+        //             {=> fast_hash.computeShortsFast(Array<Short>([22345, 22345]))},
+        //             {=> fast_hash.computeStringFast("test")},
+        //             {=> fast_hash.computeUIntFast(3234567456)},
+        //             {=> fast_hash.computeUIntsFast(Array<UInt>([3234567456, 3234567456]))},
+        //             {=> fast_hash.computeULongFast(9632345678765765765)},
+        //             {=> fast_hash.computeULongsFast(Array<ULong>([9632345678765765765, 9632345678765765765]))},
+        //             {=> fast_hash.computeUShortFast(42345)},
+        //             {=> fast_hash.computeUShortsFast(Array<UShort>([42345, 42345]))}
+        //         ]
+        //     )
+
+        //     for (fast in fast_list) {
+        //         hash.initialize()
+        //         hash.transformByte(0x55)
+        //         let h1: HashResult = hash.transformFinal()
+        //         hash.initialize()
+        //         hash.transformByte(0x55)
+        //         fast()
+        //         hash.transformByte(0xA3)
+        //         let h2: HashResult = hash.transformFinal()
+
+        //         @Expect(h1 != h2)
+        //     }
+        // }
     }
 
     protected func testComputeforms(hash: IHash): Unit {
@@ -281,7 +404,7 @@ public class HashesBaseTest {
                 let hashResult2 = hash.computeFile(fileName, 0, -1)
                 @Expect(hashResult1, hashResult2)
             }
-                        let data = Array<Byte>(1011, repeat: 0)
+            let data = Array<Byte>(1011, repeat: 0)
             Random().nextUInt8s(data)
             let stream = ByteBuffer(data)
             // TODO 考虑使用更好的写法
