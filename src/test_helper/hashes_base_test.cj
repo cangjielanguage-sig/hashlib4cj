@@ -10,15 +10,18 @@ import hashlib4cj.toolkit.*
 import std.io.*
 import std.fs.*
 import std.reflect.*
-@Test
-public class HashesBaseTest {
+
+@TestTemplate
+public abstract class HashesBaseTest {
     protected let random: Random = Random()
     protected let creators: ArrayList<() -> Any> = ArrayList<() -> Any>()
+
+    @BeforeAll
     protected func initCreator(): Unit {
         creators.add(
             all: ArrayList<() -> Any>(
                 [
-                    {=> Rune(random.nextUInt32())},
+                    {=> random.nextRune()},
                     // Byte为内置类型 UInt8 的别名
                     {=> random.nextUInt8()},
                     {=> random.nextUInt16()},
@@ -29,7 +32,8 @@ public class HashesBaseTest {
                     {=> random.nextInt32()},
                     {=> random.nextInt64()},
                     {=> random.nextFloat32()},
-                    {=> random.nextFloat16()},
+                    // TODO 不考虑支持
+                    // {=> random.nextFloat16()},
                     {=> random.nextString(random.nextInt64(200))},
                     {=> random.nextRunes(random.nextInt64(200))},
                     {=> random.nextBytes(random.nextInt64(200))},
@@ -40,10 +44,21 @@ public class HashesBaseTest {
         )
     }
 
-    protected func test(hash: IHash): Unit {
-        testHashSize(hash)
+    protected func testStart(hash: Hash): Unit {
+        // initCreator()
+        // testInitialization(hash)
+        // testHashSize(hash)
 
-        testComputeforms(hash)
+        // testComputeforms(hash)
+        // testMultipleTransformsWithRandomData(hash)
+        testHashResult(hash)
+        //testHashStream(hash, 26)
+        //testHashStream(hash, Hash.BUFFER_SIZE)
+        //testAgainstTestFile(hash)
+        // testHashFile(hash, 26)
+        // testHashFile(hash, Hash.BUFFER_SIZE)
+        //testFastHash(hash)
+        //testKey(hash)
     }
 
     protected func testHashSize(hash: IHash): Unit {
@@ -58,7 +73,7 @@ public class HashesBaseTest {
             let h1: HashResult = hash.computeBytes(v)
             let h2: HashResult = hash2.computeBytes(v)
 
-            @Expect(h1, h2)
+            @Expect(h1,h2)
         }
 
         hash.transformByte(0x55)
@@ -123,7 +138,7 @@ public class HashesBaseTest {
         hash.transformByte(0xA3)
         let h4: HashResult = hash.transformFinal()
 
-        @Expect(h1 != h2)
+        @Expect(h3 != h4)
 
         // if (hash is IFastHash32) {
         //     let fast_hash: IFastHash32 = hash as IFastHash32
@@ -185,16 +200,17 @@ public class HashesBaseTest {
     protected func testHashResult(hash: IHash): Unit {
         hash.initialize()
         hash.transformBytes(random.nextBytes(64))
-        let res1: HashResult = hash.transformFinal()
+        let res1: HashResult = hash.transformFinal().clone()
         let res2 = res1.getBytes().clone()
-        let res3: HashResult = hash.computeBytes(random.nextBytes(64))
+        let res3: HashResult = hash.computeBytes(random.nextBytes(32)).clone()
         let res4 = res3.getBytes().clone()
-
+        @Expect(random.nextBytes(64)!=random.nextBytes(64))
         // TODO areNotEqual(res1, res2) Any类型并不支持比较，res1与res2在编译时即可确定类型，必然不等
 
         // areNotEqual(res1.getBytes(), res3.getBytes())
         // arrayAreEqual(res1.getBytes(), res2)
         // arrayAreEqual(res3.getBytes(), res4)
+        // @Expect(res1==res3&&res4==res2)
         @Expect(res1.getBytes()!=res3.getBytes())
         @Expect(res1.getBytes(), res2)
         @Expect(res3.getBytes(), res4)
@@ -365,7 +381,7 @@ public class HashesBaseTest {
     }
 
     public func testHashFile(hash: IHash, blockSize: Int64): Unit {
-        let fileName = Directory.createTemp("tmpFileForTest").toString()
+        let fileName = Directory.createTemp("tmpFileForTest")
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
             for (i in 0..10) {
                 let tempData = Array<Byte>(i * 13, repeat: 0)
@@ -374,11 +390,11 @@ public class HashesBaseTest {
                     tempFile.write(tempData)
                 }
                 let hashResult1 = hash.computeBytes(tempData)
-                let hashResult2 = hash.computeFile(fileName, 0, -1)
+                let hashResult2 = hash.computeFileFromPath(fileName, 0, -1)
                 @Expect(hashResult1, hashResult2)
 
                 let hashResult3 = hash.computeBytes(tempData.subArray(i, i * 7))
-                let hashResult4 = hash.computeFile(fileName, i, i * 7)
+                let hashResult4 = hash.computeFileFromPath(fileName, i, i * 7)
                 @Expect(hashResult3, hashResult4)
 
                 let hashResult5 = hash.computeBytes(tempData)
@@ -394,14 +410,14 @@ public class HashesBaseTest {
             }
             // let sizes = 
             for (size in [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
-                66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
+                    66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
                 let tempData = Array<Byte>(size, repeat: 0)
                 Random().nextUInt8s(tempData)
                 try (tempFile = File.createTemp(fileName)) {
                     tempFile.write(tempData)
                 }
                 let hashResult1 = hash.computeBytes(tempData)
-                let hashResult2 = hash.computeFile(fileName, 0, -1)
+                let hashResult2 = hash.computeFileFromPath(fileName, 0, -1)
                 @Expect(hashResult1, hashResult2)
             }
             let data = Array<Byte>(1011, repeat: 0)

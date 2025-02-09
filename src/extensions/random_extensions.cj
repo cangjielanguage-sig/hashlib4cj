@@ -3,9 +3,10 @@ package hashlib4cj.extensions
 import std.random.Random
 
 public interface RandomExtensions {
+    func nextRune(): Rune
     func nextString(length: Int64): String
-    func nextRunes(length: Int64): Array<Rune>
 
+    func nextRunes(length: Int64): Array<Rune>
     func nextBytes(length: Int64): Array<UInt8>
     func nextUInt16s(length: Int64): Array<UInt16>
     func nextUInt32s(length: Int64): Array<UInt32>
@@ -21,6 +22,10 @@ public interface RandomExtensions {
 }
 
 extend Random <: RandomExtensions {
+    public func nextRune(): Rune {
+        return Rune(nextUInt32(0xD7FF))
+    }
+
     public func nextString(length: Int64): String {
         return String(nextRunes(length))
     }

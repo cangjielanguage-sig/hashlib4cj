@@ -1,9 +1,9 @@
-package hashlib4cj.toolkit
+package hashlib4cj.test_helper
 
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.binary.*
-
+import hashlib4cj.toolkit.*
 //HACK 等待测试框架完成后调整测试
 @Test
 public class BitConverterTest {

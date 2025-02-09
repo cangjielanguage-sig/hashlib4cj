@@ -2,7 +2,7 @@ package hashlib4cj.toolkit
 
 import std.binary.*
 import std.io.*
-
+import std.reflect.TypeInfo
 // TODO 暂不启用，编辑器红线非常不便
 // @When[debug]
 func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
@@ -46,7 +46,7 @@ public func convertToBytes(inputData: Any): Array<Byte> {
         case value: Array<Float32> => convertFloat32sToBytes(value)
         case value: Array<Float64> => convertFloat64sToBytes(value)
 
-        case _ => throw Exception("Unsupported type")
+        case _ => throw Exception("Unsupported type ${TypeInfo.of(inputData)}")
     }
 }
 
