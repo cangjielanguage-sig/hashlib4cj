@@ -44,14 +44,14 @@ public abstract class HashesBaseTest {
         )
     }
 
-    protected func testStart(hash: Hash): Unit {
-        testInitialization(hash)
+    protected func testAll(hash: Hash): Unit {
         testHashSize(hash)
+        testInitialization(hash)
         testComputeforms(hash)
         testHashResult(hash)
         //testMultipleTransformsWithRandomData(hash)
 
-        // testHashStream(hash, 26)
+        //testHashStream(hash, 26)
         // testHashStream(hash, Hash.BUFFER_SIZE)
         //testAgainstTestFile(hash)
         // testHashFile(hash, 26)
@@ -60,7 +60,7 @@ public abstract class HashesBaseTest {
         //testKey(hash)
     }
 
-    protected func testHashSize(hash: IHash): Unit {
+    protected func testHashSize(hash: Hash): Unit {
         @Expect(hash.hashSize, hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size)
     }
 
@@ -269,6 +269,7 @@ public abstract class HashesBaseTest {
         for (array in value1) {
             mutiHash.transformBytes(array)
         }
+        @Expect(hash.computeBytes(value2), mutiHash.transformFinal())
         areEqual(hash.computeBytes(value2), mutiHash.transformFinal(), "${hash.name} multiple transforms are not equal")
     }
 
@@ -326,9 +327,8 @@ public abstract class HashesBaseTest {
                 @Expect(hashResult5, hashResult6)
             }
 
-            let sizes = [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
-                66000, 250000, Hash.BUFFER_SIZE * 20 + 511]
-            for (size in sizes) {
+            for (size in [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
+                66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
                 let data = Array<Byte>(size, repeat: 0)
                 Random().nextUInt8s(data)
                 let stream = ByteBuffer(data)

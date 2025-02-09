@@ -11,7 +11,7 @@ public class ELF <: Hash {
     }
 
     public ELF() {
-        super(1, 4)
+        super(4, 1)
     }
 
     public override func transformFinal(): HashResult {

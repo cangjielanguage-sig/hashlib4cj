@@ -11,7 +11,7 @@ import std.collection.concurrent.*
 internal abstract class Hash <: IHash {
     public static var BUFFER_SIZE: Int64 = 64 * 1024
 
-    public Hash(private let _blockSize: Int64, private let _hashSize: Int64) {}
+    public Hash(private let _hashSize: Int64,private let _blockSize: Int64) {}
 
     public prop name: String {
         get() {
