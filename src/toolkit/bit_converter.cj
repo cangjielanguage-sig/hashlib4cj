@@ -3,7 +3,7 @@ package hashlib4cj.toolkit
 import std.binary.*
 import std.io.*
 import std.reflect.TypeInfo
-// TODO 暂不启用，编辑器红线非常不便
+// TODO 暂不启用
 // @When[debug]
 func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
     if (inputData.size * inputSize % outputSize != 0) {
@@ -50,13 +50,11 @@ public func convertToBytes(inputData: Any): Array<Byte> {
     }
 }
 
-// TODO Lambda
 public func getBytes(value: Bool): Array<Byte> {
-    var data: Array<Byte> = [0]
-    if (value) {
-        data = [1]
+    return match (value) {
+        case true => [1]
+        case false => [0]
     }
-    return data
 }
 
 // Rune占用的字节数和UInt32一致，4字节
@@ -118,7 +116,7 @@ public func getBytes(value: UInt64): Array<Byte> {
     return buffer
 }
 
-// HACK Float16的支持需求不明确，暂不支持
+// HACK Float16暂不支持
 // public func getBytes(value: Float16): Array<Byte> {
 //     let buffer = Array<Byte>(2, repeat: 0)
 //     value.writeLittleEndian(buffer)
@@ -177,7 +175,7 @@ public func convertInt64sToBytes(inputArray: Array<Int64>): Array<Byte> {
     return ByteBuffer.bytes()
 }
 
-// TODO 做法有待确认，使用流性能并非最佳
+// TODO 做法有待确认，使用流性能并非最佳，迫于仓颉的unsafe能力有限，有待后续考察
 public func convertUInt8sToBytes(inputArray: Array<UInt8>): Array<Byte> {
     let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt8>()) * inputArray.size))
     ByteBuffer.write(inputArray)
