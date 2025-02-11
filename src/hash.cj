@@ -11,7 +11,7 @@ import std.collection.concurrent.*
 internal abstract class Hash <: IHash {
     public static var BUFFER_SIZE: Int64 = 64 * 1024
 
-    public Hash(private let _hashSize: Int64,private let _blockSize: Int64) {}
+    public Hash(private let _hashSize: Int64, private let _blockSize: Int64) {}
 
     public prop name: String {
         get() {
@@ -349,52 +349,52 @@ internal abstract class Hash <: IHash {
             }
         }
         let queue = BlockingQueue<Array<Byte>>()
-        let dataReady = Monitor()
-        let prepareData = Monitor()
         let readerSpawn = spawn {
             var total: Int64 = 0
             while (true) {
                 var data = Array<Byte>(BUFFER_SIZE, repeat: 0)
                 let readed = dataStream.read(data)
-                if (length == -1 && readed != BUFFER_SIZE) {
-                    data = data.concat(Array<Byte>(readed, repeat: 0))
-                } else if (length != -1 && total + readed >= length) {
-                    data = data.concat(Array<Byte>(total - length, repeat: 0))
+                if (readed == 0) {
+                    break
                 }
-                total += readed
-                queue.enqueue(data)
-                dataReady.notify()
-                match {
-                    case readed == -1 && readed != BUFFER_SIZE => break
-                    case total == length => break
-                    // HACK EndofStreamException
-                    case readed != BUFFER_SIZE => throw Exception("The file is not complete")
-                    // HACK waitone具体机理
-                    case _ => prepareData.wait()
+
+                let chunk: Array<Byte>
+                if (length == -1) {
+                    chunk = data[0..readed]
+                } else {
+                    let remaining = length - total
+                    let cut = min(readed, remaining)
+                    chunk = data[0..cut]
+                    total += cut
+                    if (total >= length) {
+                        break
+                    }
                 }
+                queue.enqueue(chunk)
             }
         }
         let hasherSpawn = spawn {
             let hash: Hash = this
             var total: Int64 = 0
             while (true) {
-                dataReady.wait()
-                let data = queue.tryDequeue().getOrThrow()
-                prepareData.notify()
-                total += data.size
-                if (length != -1 || total < length) {
-                    hash.transformBytes(data, 0, data.size)
-                } else {
-                    var readed = data.size
-                    readed = readed - (total - length)
-                    hash.transformBytes(data, 0, readed)
-                }
-                match {
-                    case length == -1 && data.size != BUFFER_SIZE => break
-                    case total == length => break
-                    // HACK EndofStreamException
-                    case data.size != BUFFER_SIZE => throw Exception("The file is not complete")
-                    case _ => ()
+                match (queue.dequeue(Duration.second)) {
+                    case Some(data) =>
+                        total += data.size
+                        if (length == -1 || total < length) {
+                            hash.transformBytes(data, 0, data.size)
+                        } else {
+                            var readed = data.size
+                            readed = readed - (total - length)
+                            hash.transformBytes(data, 0, readed)
+                        }
+                        match {
+                            case length == -1 && data.size != BUFFER_SIZE => break
+                            case total == length => break
+                            // HACK EndofStreamException
+                            case data.size != BUFFER_SIZE => throw Exception("The file is not complete read")
+                            case _ => ()
+                        }
+                    case None => continue
                 }
             }
         }

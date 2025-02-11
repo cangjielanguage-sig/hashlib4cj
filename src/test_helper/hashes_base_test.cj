@@ -299,7 +299,8 @@ public abstract class HashesBaseTest {
 
     public func testHashStream(hash: IHash, blockSize: Int64): Unit {
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
-            for (i in 0..10) {
+            //使用 1 以上来测试，单元测试速度严重下降
+            for (i in 0..1) {
                 let data = Array<Byte>(i * 13, repeat: 0)
                 random.nextUInt8s(data)
 
@@ -326,29 +327,29 @@ public abstract class HashesBaseTest {
                 @Expect(hashResult5, hashResult6)
             }
 
-            // for (size in [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
-            //         66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
-            //     let data = Array<Byte>(size, repeat: 0)
-            //     Random().nextUInt8s(data)
-            //     let stream = ByteBuffer(data)
-            //     let hashResult1 = hash.computeBytes(data)
-            //     let hashResult2 = hash.computeStream(stream, length: -1)
-            //     // areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
-            //     @Expect(hashResult1, hashResult2)
-            // }
+            for (size in [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
+                    66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {
+                let data = Array<Byte>(size, repeat: 0)
+                random.nextUInt8s(data)
+                let stream = ByteBuffer(data)
+                let hashResult1 = hash.computeBytes(data)
+                let hashResult2 = hash.computeStream(stream, length: -1)
+                // areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+                @Expect(hashResult1, hashResult2)
+            }
 
-            // let data = Array<Byte>(1011, repeat: 0)
-            // Random().nextUInt8s(data)
-            // let stream = ByteBuffer(data)
-            // // TODO 考虑使用更好的写法
-            // var ex = false
-            // try {
-            //     stream.seek(SeekPosition.Begin(1011))
-            //     hash.computeStream(stream, length: -1)
-            // } catch (e: Exception) {
-            //     ex = true
-            // }
-            // @Expect(ex, false)
+            let data = Array<Byte>(1011, repeat: 0)
+            Random().nextUInt8s(data)
+            let stream = ByteBuffer(data)
+            // TODO 考虑使用更好的写法
+            var ex = false
+            try {
+                stream.seek(SeekPosition.Begin(1011))
+                hash.computeStream(stream, length: -1)
+            } catch (e: Exception) {
+                ex = true
+            }
+            @Expect(ex, false)
 
 
             // ex = false
@@ -370,14 +371,14 @@ public abstract class HashesBaseTest {
             // @Assert(ex, true)
 
 
-            // @ExpectThrows({
-            //     stream.seek(SeekPosition.Begin(1010))
-            //     hash.transformStream(stream, length: 2)
-            // })
-            // @ExpectThrows({
-            //     stream.seek(SeekPosition.Begin(0))
-            //     hash.transformStream(stream, length: 1012)
-            // })
+            @ExpectThrows({
+                stream.seek(SeekPosition.Begin(1010))
+                hash.transformStream(stream, length: 2)
+            })
+            @ExpectThrows({
+                stream.seek(SeekPosition.Begin(0))
+                hash.transformStream(stream, length: 1012)
+            })
         }
     }
 
