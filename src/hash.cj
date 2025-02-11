@@ -391,7 +391,7 @@ internal abstract class Hash <: IHash {
                             case length == -1 && data.size != BUFFER_SIZE => break
                             case total == length => break
                             // HACK EndofStreamException
-                            case data.size != BUFFER_SIZE => throw Exception("The file is not complete read")
+                            case data.size != BUFFER_SIZE => throw Exception("EndofStreamException")
                             case _ => ()
                         }
                     case None => continue

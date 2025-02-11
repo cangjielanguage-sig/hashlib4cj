@@ -74,7 +74,7 @@ public class TestDataProvider {
         // TODO assert
     }
 
-    // TODO
+    // TODO 尚不知何时调用
     public static func saveFile(hash: IHash, keys: ArrayList<Array<Byte>>): Unit {
         let testData = TestDataProvider(hash, keys)
         testData.save()
