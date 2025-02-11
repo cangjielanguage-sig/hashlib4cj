@@ -3,7 +3,7 @@ package hashlib4cj.hash32
 import hashlib4cj.*
 import std.math.numeric.BigInt
 
-public class AP <: Hash {
+public class AP <: Hash & IHash32 & IBlockHash {
     var apHash: UInt32 = 0
     var apIndex: Int = 0
 
