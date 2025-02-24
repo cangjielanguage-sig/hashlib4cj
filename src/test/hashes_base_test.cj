@@ -1,6 +1,7 @@
-package hashlib4cj.test_helper
+package hashlib4cj.test
 
 import hashlib4cj.*
+import hashlib4cj.test_helper.*
 import std.random.Random
 import std.collection.ArrayList
 import hashlib4cj.extensions.*

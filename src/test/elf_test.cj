@@ -1,4 +1,4 @@
-package hashlib4cj.test_helper
+package hashlib4cj.test
 
 import std.unittest.*
 import std.unittest.testmacro.*
