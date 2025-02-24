@@ -351,7 +351,6 @@ public abstract class HashesBaseTest {
             }
             @Expect(ex, false)
 
-
             // ex = false
             // try {
             //     stream.seek(SeekPosition.Begin(1010))
@@ -369,7 +368,6 @@ public abstract class HashesBaseTest {
             //     ex = true
             // }
             // @Assert(ex, true)
-
 
             @ExpectThrows({
                 stream.seek(SeekPosition.Begin(1010))

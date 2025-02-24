@@ -2,7 +2,7 @@ package hashlib4cj.test
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import hashlib4cj.hash32.*
+import hashlib4cj.hash32.AP
 import hashlib4cj.*
 
 @Test
