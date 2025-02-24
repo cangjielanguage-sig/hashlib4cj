@@ -8,7 +8,7 @@ import hashlib4cj.*
 @Test
 class APTest <: HashesBaseTest {
     @TestCase
-    func test_AP(): Unit {
+    func ap_test(): Unit {
         testAll(AP())
         // let hash = AP()
         // hash.transformBytes([1,1])
