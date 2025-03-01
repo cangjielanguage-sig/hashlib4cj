@@ -517,4 +517,89 @@ public abstract class HashesBaseTest {
             remove(filePath)
         }
     }
+
+    public func testFastHash32(hash: IHash): Unit {
+        match (hash) {
+            case _fastHash: IFastHash32 => for (i in 0..10) {
+                // Bytes测试
+                var data1: Array<Byte> = random.nextBytes(
+                    match (i) {
+                        case 0 => 0
+                        case _ => Int64(random.nextUInt32() % 200)
+                    })
+                let res1 = _fastHash.computeBytesFast(data1)
+                let res2 = hash.computeBytes(data1)
+                @Expect(res1, res2.getInt32())
+
+                // UInt32测试
+                let data2 = random.nextUInt32()
+                let res3 = _fastHash.computeUInt32Fast(data2)
+                let res4 = hash.computeUInt32(data2)
+                @Expect(res3, res4.getInt32())
+
+                // Byte测试
+                let data3 = random.nextUInt8()
+                let res5 = _fastHash.computeByteFast(data3)
+                let res6 = hash.computeByte(data3)
+                @Expect(res5, res6.getInt32())
+
+                // Int32测试
+                let data4 = random.nextInt32()
+                let res7 = _fastHash.computeInt32Fast(data4)
+                let res8 = hash.computeInt32(data4)
+                @Expect(res7, res8.getInt32())
+
+                // Float64测试
+                let data5 = random.nextFloat64()
+                let res9 = _fastHash.computeFloat64Fast(data5)
+                let res10 = hash.computeFloat64(data5)
+                @Expect(res9, res10.getInt32())
+
+                // Int64测试
+                let data6 = random.nextInt64()
+                let res11 = _fastHash.computeInt64Fast(data6)
+                let res12 = hash.computeInt64(data6)
+                @Expect(res11, res12.getInt32())
+
+                // 数组类测试模板
+                func testArray<T>(gen: (Int) -> Array<T>, fast: (Array<T>) -> Int32, normal: (Array<T>) -> HashResult) {
+                    let arr = gen(match (i) {
+                        case 0 => 0
+                        case _ => Int64(random.nextUInt32() % 200)
+                    })
+                    @Expect(fast(arr), normal(arr).getInt32())
+                }
+
+                // UInt32数组
+                testArray(
+                    random.nextUInt32s,
+                    _fastHash.computeUInt32sFast,
+                    hash.computeUInt32s
+                )
+
+                // Float32数组
+                testArray(
+                    random.nextFloat32s,
+                    _fastHash.computeFloat32sFast,
+                    hash.computeFloat32s
+                )
+
+                // 字符串测试
+                let strData = random.nextString(match (i) {
+                    case 0 => 0
+                    case _ => Int64(random.nextUInt32() % 200)
+                })
+                let res13 = _fastHash.computeStringUTF8Fast(strData)
+                let res14 = hash.computeStringUTF8(strData)
+                @Expect(res13, res14.getInt32())
+
+                // Rune测试
+                let runeData = random.nextRune()
+                let res15 = _fastHash.computeRuneFast(runeData)
+                let res16 = hash.computeRune(runeData)
+                @Expect(res15, res16.getInt32())
+            }
+            case _ => ()
+        }
+    }
 }

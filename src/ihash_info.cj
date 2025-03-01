@@ -31,12 +31,13 @@ public interface IHMACNotBuildIn <: IHMAC & ICryptoNotBuildIn {}
 
 public interface IHashWithKey <: IHash & IWithKey {}
 
-public interface IFashHash32 {
+public interface IFastHash32 {
     func computeByteFast(data: Byte): Int32
     func computeBoolFast(data: Bool): Int32
     func computeRuneFast(data: Rune): Int32
     func computeStringUTF8Fast(data: String): Int32
 
+    func computeBytesFast(data: Array<Byte>): Int32
     func computeInt16Fast(data: Int16): Int32
     func computeInt32Fast(data: Int32): Int32
     func computeInt64Fast(data: Int64): Int32
@@ -46,4 +47,8 @@ public interface IFashHash32 {
 
     func computeFloat32Fast(data: Float32): Int32
     func computeFloat64Fast(data: Float64): Int32
+    func computeUInt32sFast(data: Array<UInt32>): Int32
+    func computeFloat32sFast(data: Array<Float32>): Int32
+    func computeFloat64sFast(data: Array<Float64>): Int32
+    func computeRunesFast(data: Array<Rune>): Int32
 }
