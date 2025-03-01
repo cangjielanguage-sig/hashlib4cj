@@ -58,7 +58,7 @@ public abstract class HashesBaseTest {
         testHashFile(hash, 26)
         testHashFile(hash, Hash.BUFFER_SIZE)
         //testFastHash(hash)
-        //testKey(hash)
+        testKey(hash)
     }
 
     protected func testHashSize(hash: Hash): Unit {
@@ -377,6 +377,58 @@ public abstract class HashesBaseTest {
                 stream.seek(SeekPosition.Begin(0))
                 hash.transformStream(stream, length: 1012)
             })
+        }
+    }
+
+    public func testKey(hash: IHash): Unit {
+        match (hash) {
+            case _hash: IHashWithKey =>
+                let keyLength = match (_hash.keyLength) {
+                    case Some(value) => value
+                    case None => 251
+                }
+                let key: Array<Byte> = random.nextBytes(keyLength)
+                key[0] = 11
+
+                _hash.Key = key
+                @Expect(key, _hash.Key)
+
+                _hash.Key[0] = 12
+                @Expect(key, _hash.Key)
+
+                key[0] = 12
+                @Expect(key!=_hash.Key)
+
+                key[0] = 11
+                @Expect(key, _hash.Key)
+
+                _hash.initialize()
+                @Expect(key, _hash.Key)
+
+                _hash.computeByte(56)
+                @Expect(key, _hash.Key)
+
+                _hash.computeBytes(key)
+                @Expect(key, _hash.Key)
+
+                _hash.initialize()
+                _hash.transformBytes(key)
+                _hash.transformFinal()
+                @Expect(key, _hash.Key)
+
+                _hash.initialize()
+                _hash.transformBytes(key)
+                _hash.transformBytes(key)
+                let res1 = _hash.transformFinal()
+
+                _hash.initialize()
+                key[0] = 12
+                _hash.Key = key
+                key[0] = 11
+                _hash.transformBytes(key)
+                let res2 = _hash.transformFinal()
+                @Expect(res1, res2)
+            case _ => ()
         }
     }
 

@@ -20,7 +20,7 @@ public interface ICryptoNotBuildIn <: ICrypto {}
 
 public interface IWithKey {
     mut prop Key: Array<Byte>
-    prop key_len: Int32
+    prop keyLength: ?Int
 }
 
 public interface IHMAC <: IWithKey & ICrypto {}
