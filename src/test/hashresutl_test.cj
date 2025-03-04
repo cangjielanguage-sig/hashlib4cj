@@ -1,5 +1,6 @@
-package hashlib4cj
+package hashlib4cj.test
 
+import hashlib4cj.HashResult
 import std.unittest.*
 import std.unittest.testmacro.*
 

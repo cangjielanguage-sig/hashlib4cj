@@ -1,6 +1,7 @@
-package hashlib4cj.test_helper
+package hashlib4cj.test
 
 import hashlib4cj.*
+import hashlib4cj.test_helper.*
 import std.random.Random
 import std.collection.ArrayList
 import hashlib4cj.extensions.*
@@ -57,7 +58,7 @@ public abstract class HashesBaseTest {
         testHashFile(hash, 26)
         testHashFile(hash, Hash.BUFFER_SIZE)
         //testFastHash(hash)
-        //testKey(hash)
+        testKey(hash)
     }
 
     protected func testHashSize(hash: Hash): Unit {
@@ -350,7 +351,6 @@ public abstract class HashesBaseTest {
             }
             @Expect(ex, false)
 
-
             // ex = false
             // try {
             //     stream.seek(SeekPosition.Begin(1010))
@@ -369,7 +369,6 @@ public abstract class HashesBaseTest {
             // }
             // @Assert(ex, true)
 
-
             @ExpectThrows({
                 stream.seek(SeekPosition.Begin(1010))
                 hash.transformStream(stream, length: 2)
@@ -378,6 +377,58 @@ public abstract class HashesBaseTest {
                 stream.seek(SeekPosition.Begin(0))
                 hash.transformStream(stream, length: 1012)
             })
+        }
+    }
+
+    public func testKey(hash: IHash): Unit {
+        match (hash) {
+            case _hash: IHashWithKey =>
+                let keyLength = match (_hash.keyLength) {
+                    case Some(value) => value
+                    case None => 251
+                }
+                let key: Array<Byte> = random.nextBytes(keyLength)
+                key[0] = 11
+
+                _hash.Key = key
+                @Expect(key, _hash.Key)
+
+                _hash.Key[0] = 12
+                @Expect(key, _hash.Key)
+
+                key[0] = 12
+                @Expect(key!=_hash.Key)
+
+                key[0] = 11
+                @Expect(key, _hash.Key)
+
+                _hash.initialize()
+                @Expect(key, _hash.Key)
+
+                _hash.computeByte(56)
+                @Expect(key, _hash.Key)
+
+                _hash.computeBytes(key)
+                @Expect(key, _hash.Key)
+
+                _hash.initialize()
+                _hash.transformBytes(key)
+                _hash.transformFinal()
+                @Expect(key, _hash.Key)
+
+                _hash.initialize()
+                _hash.transformBytes(key)
+                _hash.transformBytes(key)
+                let res1 = _hash.transformFinal()
+
+                _hash.initialize()
+                key[0] = 12
+                _hash.Key = key
+                key[0] = 11
+                _hash.transformBytes(key)
+                let res2 = _hash.transformFinal()
+                @Expect(res1, res2)
+            case _ => ()
         }
     }
 
@@ -464,6 +515,91 @@ public abstract class HashesBaseTest {
             })
         } finally {
             remove(filePath)
+        }
+    }
+
+    public func testFastHash32(hash: IHash): Unit {
+        match (hash) {
+            case _fastHash: IFastHash32 => for (i in 0..10) {
+                // Bytes测试
+                var data1: Array<Byte> = random.nextBytes(
+                    match (i) {
+                        case 0 => 0
+                        case _ => Int64(random.nextUInt32() % 200)
+                    })
+                let res1 = _fastHash.computeBytesFast(data1)
+                let res2 = hash.computeBytes(data1)
+                @Expect(res1, res2.getInt32())
+
+                // UInt32测试
+                let data2 = random.nextUInt32()
+                let res3 = _fastHash.computeUInt32Fast(data2)
+                let res4 = hash.computeUInt32(data2)
+                @Expect(res3, res4.getInt32())
+
+                // Byte测试
+                let data3 = random.nextUInt8()
+                let res5 = _fastHash.computeByteFast(data3)
+                let res6 = hash.computeByte(data3)
+                @Expect(res5, res6.getInt32())
+
+                // Int32测试
+                let data4 = random.nextInt32()
+                let res7 = _fastHash.computeInt32Fast(data4)
+                let res8 = hash.computeInt32(data4)
+                @Expect(res7, res8.getInt32())
+
+                // Float64测试
+                let data5 = random.nextFloat64()
+                let res9 = _fastHash.computeFloat64Fast(data5)
+                let res10 = hash.computeFloat64(data5)
+                @Expect(res9, res10.getInt32())
+
+                // Int64测试
+                let data6 = random.nextInt64()
+                let res11 = _fastHash.computeInt64Fast(data6)
+                let res12 = hash.computeInt64(data6)
+                @Expect(res11, res12.getInt32())
+
+                // 数组类测试模板
+                func testArray<T>(gen: (Int) -> Array<T>, fast: (Array<T>) -> Int32, normal: (Array<T>) -> HashResult) {
+                    let arr = gen(match (i) {
+                        case 0 => 0
+                        case _ => Int64(random.nextUInt32() % 200)
+                    })
+                    @Expect(fast(arr), normal(arr).getInt32())
+                }
+
+                // UInt32数组
+                testArray(
+                    random.nextUInt32s,
+                    _fastHash.computeUInt32sFast,
+                    hash.computeUInt32s
+                )
+
+                // Float32数组
+                testArray(
+                    random.nextFloat32s,
+                    _fastHash.computeFloat32sFast,
+                    hash.computeFloat32s
+                )
+
+                // 字符串测试
+                let strData = random.nextString(match (i) {
+                    case 0 => 0
+                    case _ => Int64(random.nextUInt32() % 200)
+                })
+                let res13 = _fastHash.computeStringUTF8Fast(strData)
+                let res14 = hash.computeStringUTF8(strData)
+                @Expect(res13, res14.getInt32())
+
+                // Rune测试
+                let runeData = random.nextRune()
+                let res15 = _fastHash.computeRuneFast(runeData)
+                let res16 = hash.computeRune(runeData)
+                @Expect(res15, res16.getInt32())
+            }
+            case _ => ()
         }
     }
 }

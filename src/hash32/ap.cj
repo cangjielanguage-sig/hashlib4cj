@@ -24,10 +24,10 @@ public class AP <: Hash & IHash32 & IBlockHash {
             throw Exception("Invalid index or length")
         }
 
-        for (i in index..index + length) {
+        for (i in 0..length) {
             apHash ^= match (apIndex & 1) {
                 case 0 => ((apHash << 7) ^ UInt32(bytes[i]) ^ (apHash >> 3))
-                case 1 => (!((apHash << 11) ^ UInt32(bytes[i]) ^ (apHash >> 5)))
+                case 1 => (!((apHash << 11) ^ UInt32(bytes[i + index]) ^ (apHash >> 5)))
                 case _ => throw Exception("Invalid apIndex${apIndex}")
             }
             apIndex++
