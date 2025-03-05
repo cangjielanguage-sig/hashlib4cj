@@ -186,7 +186,7 @@ internal abstract class Hash <: IHash {
         return result;
     }
 
-    public func computeBytes(data: Array<Byte>): HashResult {
+    public open func computeBytes(data: Array<Byte>): HashResult {
         initialize()
         transformBytes(data)
         let result = transformFinal()
@@ -402,11 +402,11 @@ internal abstract class Hash <: IHash {
         hasherSpawn.get()
     }
 
-    public func transformBytes(data: Array<Byte>): Unit {
+    public open func transformBytes(data: Array<Byte>): Unit {
         transformBytes(data, 0, data.size)
     }
 
-    public func transformBytes(data: Array<Byte>, index: Int64): Unit {
+    public open func transformBytes(data: Array<Byte>, index: Int64): Unit {
         if (index < 0) {
             throw Exception("The data can not be empty!index: ${index}")
         }

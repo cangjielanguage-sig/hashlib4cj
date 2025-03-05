@@ -18,7 +18,6 @@ abstract class BlockHash <: Hash & IBlockHash {
         index: Int,
         length: Int
     ): Unit {
-        // 参数检查保留为注释
         // debug.assert(index >= 0 && length >= 0)
         // debug.assert(index + length <= data.size)
 
