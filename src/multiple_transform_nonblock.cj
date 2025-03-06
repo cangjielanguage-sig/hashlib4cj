@@ -1,7 +1,7 @@
 package hashlib4cj
 
 import std.collection.*
-
+// TODO 存在错误待解决
 public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
     private let list: ArrayList<Array<UInt8>> = ArrayList<Array<UInt8>>()
 
@@ -56,5 +56,5 @@ public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
         return computeAggregatedBytes(data)
     }
 
-    protected func computeAggregatedBytes(data: Array<UInt8>): HashResult
+    protected open func computeAggregatedBytes(data: Array<UInt8>): HashResult
 }

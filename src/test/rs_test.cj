@@ -8,7 +8,7 @@ import hashlib4cj.*
 @Test
 class RsTest <: HashesBaseTest {
     @TestCase
-    func RS_test(): Unit {
+    func rs_test(): Unit {
         testAll(RS())
     }
 }
