@@ -89,8 +89,7 @@ abstract class BlockHash <: Hash & IBlockHash {
         // debug.assert(buffer.isFull, "Buffer not full")
         transformBlock(buffer.getBytes(), 0)
     }
-
-    // 抽象方法定义
+    
     protected func finish(): Unit
     protected func transformBlock(data: Array<UInt8>, index: Int): Unit
     protected func getResult(): Array<UInt8>

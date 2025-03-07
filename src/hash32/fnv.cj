@@ -1,6 +1,7 @@
 package hashlib4cj.hash32
 
 import hashlib4cj.*
+import hashlib4cj.extensions
 
 public class FNV <: Hash & IHash32 & IBlockHash {
     private var currentHash: UInt32 = 0
@@ -22,9 +23,9 @@ public class FNV <: Hash & IHash32 & IBlockHash {
 
         for (i in index..(index + length)) {
             // 64位中间计算防止溢出
-            let hashTemp = (UInt64(currentHash) * UInt64(FNV_PRIME)) ^ UInt64(bytes[i])    
+            //let hashTemp = currentHash.mul(FNV_PRIME) ^ UInt32(bytes[i])
             // 强制截断为32位
-            currentHash = UInt32(hashTemp & 0xFFFFFFFF)
+            currentHash = currentHash.mul(FNV_PRIME) ^ UInt32(bytes[i])
         }
     }
 

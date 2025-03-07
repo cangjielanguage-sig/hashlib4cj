@@ -7,6 +7,7 @@ import std.console.*
 import std.fs.*
 import std.sync.*
 import std.collection.concurrent.*
+import hashlib4cj.extensions.*
 
 internal abstract class Hash <: IHash {
     public static var BUFFER_SIZE: Int64 = 64 * 1024
@@ -390,7 +391,6 @@ internal abstract class Hash <: IHash {
                         match {
                             case length == -1 && data.size != BUFFER_SIZE => break
                             case total == length => break
-                            // HACK EndofStreamException
                             case data.size != BUFFER_SIZE => throw Exception("EndofStreamException")
                             case _ => ()
                         }

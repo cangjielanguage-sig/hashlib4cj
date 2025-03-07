@@ -20,7 +20,7 @@ public class RS <: Hash & IHash32 & IBlockHash {
         // debug.assert(index >= 0 && length >= 0)
         // debug.assert(index + length <= bytes.size)
         var currentIndex = index
-        for (i in index..(index + length)) {
+        for (_ in index..(index + length)) {
             let hashTemp = UInt64(currentHash) * UInt64(a) + UInt64(bytes[currentIndex])
             let aTemp = UInt64(a) * UInt64(B)
 

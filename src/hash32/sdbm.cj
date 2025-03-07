@@ -20,6 +20,7 @@ public class SDBM <: Hash & IHash32 & IBlockHash {
             throw Exception("Invalid index or length")
         }
         for (i in index..(index + length)) {
+            //TODO
             let temp = Int64(currentHash << 6) + Int64(currentHash << 16) + Int64(bytes[i]) - Int64(currentHash)
             currentHash ^= UInt32(temp & 0xffffffff)
         }

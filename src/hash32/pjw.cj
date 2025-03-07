@@ -1,6 +1,7 @@
 package hashlib4cj.hash32
 
 import hashlib4cj.*
+import hashlib4cj.extensions
 
 public class PJW <: Hash & IHash32 & IBlockHash {
     private var bitsInUnsignedInt: Int32 = Int32(sizeOf<UInt32>()) * 8
@@ -24,11 +25,12 @@ public class PJW <: Hash & IHash32 & IBlockHash {
         }
 
         for (i in index..(index + length)) {
-            let temp = UInt64(currentHash << oneEighth) + UInt64(bytes[i])
-            currentHash = UInt32(temp & 0xFFFFFFFF)
+            currentHash = currentHash.shl(oneEighth).add(bytes[i])
+            // let temp = UInt64(currentHash << oneEighth) + UInt64(bytes[i])
+            // currentHash = UInt32(temp & 0xFFFFFFFF)
             var test: UInt32 = UInt32(currentHash & highBits)
             if (test != 0) {
-                currentHash = currentHash ^ (test >> threeQuarters) & !highBits
+                currentHash = currentHash ^ test.shr(UInt32(threeQuarters)) & !highBits
             }
         }
     }

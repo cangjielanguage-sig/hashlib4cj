@@ -1,6 +1,7 @@
 package hashlib4cj.hash32
 
 import hashlib4cj.*
+import hashlib4cj.extensions
 
 public class Rotating <: Hash & IHash32 & IBlockHash {
     private var currentHash: UInt32 = 0
@@ -20,7 +21,7 @@ public class Rotating <: Hash & IHash32 & IBlockHash {
             throw Exception("Invalid index or length")
         }
         for (i in index..(index + length)) {
-            currentHash = (currentHash << 6) ^ (currentHash >> 16) ^ UInt32(bytes[i])
+            currentHash = (currentHash.shl(6) ) ^ (currentHash.shr(16)) ^ UInt32(bytes[i])
         }
     }
 
