@@ -10,9 +10,5 @@ class APTest <: HashesBaseTest {
     @TestCase
     func ap_test(): Unit {
         testAll(AP())
-        // let hash = AP()
-        // hash.transformBytes([1,1])
-        // hash.transformBytes([])
-        // @Expect(hash.transformFinal().toString(),"")
     }
 }
