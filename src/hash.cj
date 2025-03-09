@@ -172,11 +172,11 @@ internal abstract class Hash <: IHash {
     }
 
     public func computeFile(fileName: String, from: Int64, length: Int64): HashResult {
-        initialize();
+        initialize()
         transformFile(fileName, from, length)
         let result = transformFinal()
-        initialize();
-        return result;
+        initialize()
+        return result
     }
 
     public func computeFileFromPath(fileName: Path, from: Int64, length: Int64): HashResult {

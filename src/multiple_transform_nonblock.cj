@@ -22,6 +22,7 @@ public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
         // debug.assert(index >= 0 && length >= 0)
         // debug.assert(index + length <= data.size)
         list.add(ArraySegment<UInt8>(data, index, length))
+        println("data.size:" + data.size.toString())
     }
 
     public override func transformFinal(): HashResult {
