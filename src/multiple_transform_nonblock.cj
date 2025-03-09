@@ -1,9 +1,10 @@
 package hashlib4cj
 
 import std.collection.*
+import hashlib4cj.toolkit.ArraySegment
 // TODO 存在错误待解决
 public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
-    private let list: ArrayList<Array<UInt8>> = ArrayList<Array<UInt8>>()
+    private let list: ArrayList<ArraySegment<UInt8>> = ArrayList<ArraySegment<UInt8>>()
 
     protected init(hashSize: Int, blockSize: Int) {
         super(hashSize, blockSize)
@@ -20,16 +21,11 @@ public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
     ): Unit {
         // debug.assert(index >= 0 && length >= 0)
         // debug.assert(index + length <= data.size)
-
-        // 创建数据副本
-        let segment = Array<UInt8>(length, repeat: 0)
-        data.copyTo(segment, index, 0, length)
-        list.add(segment)
+        list.add(ArraySegment<UInt8>(data, index, length))
     }
 
     public override func transformFinal(): HashResult {
-        let aggregated = aggregate()
-        let result = computeAggregatedBytes(aggregated)
+        let result = computeAggregatedBytes(aggregate())
         initialize()
         return result
     }
@@ -44,10 +40,9 @@ public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
         var offset = 0
 
         for (segment in list) {
-            segment.copyTo(result, 0, offset, segment.size)
+            segment.array.copyTo(result, segment.offset, offset, segment.size)
             offset += segment.size
         }
-
         return result
     }
 

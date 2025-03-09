@@ -137,7 +137,6 @@ public abstract class HashesBaseTest {
         hash.computeBytes([0x55, 0x55])
         hash.transformByte(0xA3)
         let h4: HashResult = hash.transformFinal()
-
         @Expect(h3 != h4)
         // if (hash is IFastHash32) {
         //     let fast_hash: IFastHash32 = hash as IFastHash32
