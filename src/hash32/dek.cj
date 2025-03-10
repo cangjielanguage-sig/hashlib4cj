@@ -11,7 +11,7 @@ public class DEK <: MultipleTransformNonBlock & IHash32 {
     public override func computeAggregatedBytes(bytes: Array<Byte>): HashResult {
         var hash = UInt32(bytes.size)
         for (byte in bytes) {
-            hash = (hash.shl(5)) ^ (hash.shr(27)) ^ UInt32(byte)
+            hash = (hash << 5) ^ (hash >> 27) ^ UInt32(byte)
         }
         return HashResult(hash)
     }

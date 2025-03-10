@@ -19,6 +19,7 @@ public class ELF <: Hash & IHash32 & IBlockHash {
         HashResult(currentHash)
     }
 
+    @OverflowWrapping
     public override func transformBytes(bytes: Array<UInt8>, index: Int64, length: Int64): Unit {
         if (length < 0) {
             throw Exception("The length cannot be negative")
@@ -30,10 +31,10 @@ public class ELF <: Hash & IHash32 & IBlockHash {
             throw Exception("The index and length must refer to a valid memory range")
         }
         for (i in 0..length) {
-            currentHash = UInt32(bytes[i + index]) + (currentHash.shl(4))
-            let highBits = UInt32(0xF0000000) & currentHash
+            currentHash = UInt32(bytes[i + index]) + (currentHash >> 4)
+            let highBits = UInt32(bytes[i + index]) + (currentHash >> 4)
             if (highBits != 0) {
-                currentHash ^= highBits.shr(24)
+                currentHash ^= highBits >> 24
             }
             currentHash &= !(highBits)
         }

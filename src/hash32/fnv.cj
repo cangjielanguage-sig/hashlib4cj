@@ -16,6 +16,7 @@ public class FNV <: Hash & IHash32 & IBlockHash {
         currentHash = FNV_BASIS
     }
 
+    @OverflowWrapping
     public override func transformBytes(bytes: Array<UInt8>, index: Int, length: Int): Unit {
         if (index < 0 || length < 0 || index + length > bytes.size) {
             throw Exception("Invalid index or length")
@@ -25,7 +26,7 @@ public class FNV <: Hash & IHash32 & IBlockHash {
             // 64位中间计算防止溢出
             //let hashTemp = currentHash.mul(FNV_PRIME) ^ UInt32(bytes[i])
             // 强制截断为32位
-            currentHash = currentHash.mul(FNV_PRIME) ^ UInt32(bytes[i])
+            currentHash = (currentHash*FNV_PRIME) ^ UInt32(bytes[i])
         }
     }
 

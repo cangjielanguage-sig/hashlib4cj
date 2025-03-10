@@ -14,14 +14,15 @@ public class DJB <: Hash & IHash32 & IBlockHash {
         djbHash = 5381
     }
 
+    @OverflowWrapping
     public override func transformBytes(bytes: Array<UInt8>, index: Int, length: Int): Unit {
         if (index < 0 || length < 0 || index + length > bytes.size || index + length < 0) {
             throw Exception("Invalid index or length")
         }
 
         for (i in 0..length) {
-            let temp = UInt64(djbHash << 5) + UInt64(djbHash) + UInt64(bytes[index + i])
-            djbHash = UInt32(temp & 0xffffffff)
+            //let temp = (djbHash << 5) + (djbHash) + UInt32(bytes[index + i])
+            djbHash = (djbHash << 5) + (djbHash) + UInt32(bytes[index + i])
         }
     }
 

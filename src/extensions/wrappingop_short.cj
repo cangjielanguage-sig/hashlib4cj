@@ -71,6 +71,9 @@ public interface WrappingOpShort<T> {
 }
 
 extend UInt8 <: WrappingOpShort<UInt8> {
+    // private func toU8<T>(n: T) where T <: Int64  {
+    //     UInt8(n & 0xFF) // 8位掩码
+    // }
     public func add(y: Int8): UInt8 {
         return this.wrappingAdd(UInt8(y))
     }
@@ -83,7 +86,7 @@ extend UInt8 <: WrappingOpShort<UInt8> {
     public func add(y: Int64): UInt8 {
         return this.wrappingAdd(UInt8(y))
     }
-    
+
     public func add(y: UInt8): UInt8 {
         return this.wrappingAdd(y)
     }
@@ -279,7 +282,7 @@ extend UInt16 <: WrappingOpShort<UInt16> {
     public func add(y: Int64): UInt16 {
         return this.wrappingAdd(UInt16(y))
     }
-    
+
     public func add(y: UInt8): UInt16 {
         return this.wrappingAdd(UInt16(y))
     }
@@ -475,7 +478,7 @@ extend UInt32 <: WrappingOpShort<UInt32> {
     public func add(y: Int64): UInt32 {
         return this.wrappingAdd(UInt32(y))
     }
-    
+
     public func add(y: UInt8): UInt32 {
         return this.wrappingAdd(UInt32(y))
     }
@@ -671,7 +674,7 @@ extend UInt64 <: WrappingOpShort<UInt64> {
     public func add(y: Int64): UInt64 {
         return this.wrappingAdd(UInt64(y))
     }
-    
+
     public func add(y: UInt8): UInt64 {
         return this.wrappingAdd(UInt64(y))
     }

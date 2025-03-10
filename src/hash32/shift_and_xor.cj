@@ -13,6 +13,7 @@ public class ShiftAndXor <: Hash & IHash32 & IBlockHash {
         currentHash = 0
     }
 
+    @OverflowWrapping
     public override func transformBytes(bytes: Array<UInt8>, index: Int, length: Int): Unit {
         // debug.assert(index >= 0 && length >= 0)
         // debug.assert(index + length <= bytes.size)
@@ -20,8 +21,8 @@ public class ShiftAndXor <: Hash & IHash32 & IBlockHash {
             throw Exception("Invalid index or length")
         }
         for (i in index..(index + length)) {
-            let temp = UInt64(currentHash << 5) + UInt64(currentHash >> 2) + UInt64(bytes[i])
-            currentHash ^= UInt32(temp & 0xffffffff)
+            //let temp = UInt64(currentHash << 5) + UInt64(currentHash >> 2) + UInt64(bytes[i])
+            currentHash ^= (currentHash << 5) + (currentHash >> 2) + UInt32(bytes[i])
             // let hashTemp = UInt64(currentHash) * UInt64(a) + UInt64(bytes[currentIndex])
             // let aTemp = UInt64(a) * UInt64(B)
 
