@@ -1,7 +1,7 @@
 package hashlib4cj.hash32
 
 import hashlib4cj.*
-import hashlib4cj.extensions.WrappingOpShort
+import hashlib4cj.extensions
 
 public class SuperFast <: MultipleTransformNonBlock & IHash32 {
     public init() {

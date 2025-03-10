@@ -21,7 +21,8 @@ public class Rotating <: Hash & IHash32 & IBlockHash {
             throw Exception("Invalid index or length")
         }
         for (i in index..(index + length)) {
-            currentHash = (currentHash.shl(6) ) ^ (currentHash.shr(16)) ^ UInt32(bytes[i])
+            //currentHash = (currentHash.shl(6) ) ^ (currentHash.shr(16)) ^ UInt32(bytes[i])
+            currentHash = (currentHash<<6) ^ (currentHash>>16) ^ UInt32(bytes[i])
         }
     }
 

@@ -30,9 +30,9 @@ public class ELF <: Hash & IHash32 & IBlockHash {
         if (bytes.size < index + length) {
             throw Exception("The index and length must refer to a valid memory range")
         }
-        for (i in 0..length) {
-            currentHash = UInt32(bytes[i + index]) + (currentHash >> 4)
-            let highBits = UInt32(bytes[i + index]) + (currentHash >> 4)
+        for (i in index..index + length) {
+            currentHash = UInt32(bytes[i]) + (currentHash << 4)
+            let highBits = currentHash & 0xF000000
             if (highBits != 0) {
                 currentHash ^= highBits >> 24
             }

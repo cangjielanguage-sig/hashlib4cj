@@ -19,18 +19,20 @@ public class PJW <: Hash & IHash32 & IBlockHash {
         currentHash = 0
     }
 
+    @OverflowWrapping
     public override func transformBytes(bytes: Array<UInt8>, index: Int, length: Int): Unit {
         if (index < 0 || length < 0 || index + length > bytes.size) {
             throw Exception("Invalid index or length")
         }
 
         for (i in index..(index + length)) {
-            currentHash = currentHash.shl(oneEighth).add(bytes[i])
-            // let temp = UInt64(currentHash << oneEighth) + UInt64(bytes[i])
+            //currentHash = currentHash.shl(oneEighth).add(bytes[i])
+            currentHash  = (currentHash << oneEighth) + UInt32(bytes[i])
             // currentHash = UInt32(temp & 0xFFFFFFFF)
             var test: UInt32 = UInt32(currentHash & highBits)
             if (test != 0) {
-                currentHash = currentHash ^ test.shr(UInt32(threeQuarters)) & !highBits
+                //currentHash = currentHash ^ test.shr(UInt32(threeQuarters)) & !highBits
+                currentHash = currentHash ^ (test>>threeQuarters) & !highBits
             }
         }
     }
