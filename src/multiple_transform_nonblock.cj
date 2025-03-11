@@ -10,7 +10,7 @@ public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
         super(hashSize, blockSize)
     }
 
-    public override func initialize(): Unit {
+    public open override func initialize(): Unit {
         list.clear()
     }
 

@@ -8,6 +8,7 @@ public class DEK <: MultipleTransformNonBlock & IHash32 {
         super(4, 1)
     }
 
+    @OverflowWrapping
     public override func computeAggregatedBytes(bytes: Array<Byte>): HashResult {
         var hash = UInt32(bytes.size)
         for (byte in bytes) {

@@ -1,0 +1,14 @@
+package hashlib4cj.test
+
+import std.unittest.*
+import std.unittest.testmacro.*
+import hashlib4cj.hash32.Murmur2
+import hashlib4cj.*
+
+@Test
+class Murmur2Test <: HashesBaseTest {
+    @TestCase
+    func murmur2_test(): Unit {
+        testAll(Murmur2())
+    }
+}
