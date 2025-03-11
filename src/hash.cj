@@ -147,7 +147,7 @@ internal abstract class Hash <: IHash {
         computeBytes(convertInt32sToBytes(data))
     }
 
-    public override func computeUInt32s(data: Array<UInt32>): HashResult {
+    public func computeUInt32s(data: Array<UInt32>): HashResult {
         computeBytes(convertUInt32sToBytes(data))
     }
 

@@ -38,11 +38,9 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
 
         // 处理4字节块
         while (remaining >= 4) {
-            let k = UInt32(data[currentIndex]) |
-                   (UInt32(data[currentIndex + 1]) << 8) |
-                   (UInt32(data[currentIndex + 2]) << 16) |
-                   (UInt32(data[currentIndex + 3]) << 24)
-            
+            let k = UInt32(data[currentIndex]) | (UInt32(data[currentIndex + 1]) << 8) | (UInt32(data[currentIndex + 2]) <<
+                16) | (UInt32(data[currentIndex + 3]) << 24)
+
             transformUInt32Fast(k)
             currentIndex += 4
             remaining -= 4
@@ -50,16 +48,16 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
 
         // 处理剩余字节
         match (remaining) {
-            case 3 => 
+            case 3 =>
                 h ^= UInt32(data[currentIndex]) | (UInt32(data[currentIndex + 1]) << 8)
                 h ^= UInt32(data[currentIndex + 2]) << 16
                 h *= M
-            
-            case 2 => 
+
+            case 2 =>
                 h ^= UInt32(data[currentIndex]) | (UInt32(data[currentIndex + 1]) << 8)
                 h *= M
-            
-            case 1 => 
+
+            case 1 =>
                 h ^= UInt32(data[currentIndex])
                 h *= M
             case _ => ()
@@ -99,7 +97,7 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
 
     @OverflowWrapping
     public func computeRuneFast(data: Rune): Int32 {
-        return computeUInt16Fast(UInt16(UInt32(data)))
+        return computeUInt32Fast(UInt32(data))
     }
 
     @OverflowWrapping
@@ -128,17 +126,17 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeUInt32Fast(data: UInt32): Int32 {
         initialize()
         h = workingKey ^ 4
-        
+
         var k = data * M
         k ^= k >> R
         k *= M
-        
+
         h = (h * M) ^ k
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
 
@@ -151,23 +149,23 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeUInt64Fast(data: UInt64): Int32 {
         initialize()
         h = workingKey ^ 8
-        
+
         // 处理低32位
         var k = UInt32(data & 0xFFFFFFFF) * M
         k ^= k >> R
         k *= M
         h = (h * M) ^ k
-        
+
         // 处理高32位
         k = UInt32(data >> 32) * M
         k ^= k >> R
         k *= M
         h = (h * M) ^ k
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
     // endregion
@@ -175,53 +173,80 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     // region 浮点数处理
     @OverflowWrapping
     public func computeFloat32Fast(data: Float32): Int32 {
-        return computeUInt32Fast(convertBytesToUInt32(getBytes(data),0))
+        return computeUInt32Fast(convertBytesToUInt32(getBytes(data), 0))
     }
 
     @OverflowWrapping
     public func computeFloat64Fast(data: Float64): Int32 {
-        return computeInt64Fast(convertBytesToInt64(getBytes(data),0))
+        return computeInt64Fast(convertBytesToInt64(getBytes(data), 0))
     }
     // endregion
 
     // region 字符串处理
     @OverflowWrapping
     public func computeStringFast(data: String): Int32 {
-        return computeRunesFast(data.toRuneArray())
+        initialize()
+
+        let bytes = data.toArray() // 获取字符串的字节表示
+        let length = bytes.size
+
+        if (length == 0) {
+            return 0
+        }
+
+        h = workingKey ^ UInt32(length)
+        var currentIndex = 0
+
+        // 处理完整 4 字节块
+        while (currentIndex + 3 < length) {
+            let k = UInt32(bytes[currentIndex]) | (UInt32(bytes[currentIndex + 1]) << 8) | (UInt32(bytes[currentIndex + 2]) <<
+                16) | (UInt32(bytes[currentIndex + 3]) << 24)
+
+            transformUInt32Fast(k)
+            currentIndex += 4
+        }
+        // 处理剩余字节
+        let remaining = length - currentIndex
+        match (remaining) {
+            case 3 =>
+                h ^= UInt32(bytes[currentIndex]) | (UInt32(bytes[currentIndex + 1]) << 8) | (UInt32(bytes[currentIndex +
+                        2]) << 16)
+                h *= M
+
+            case 2 =>
+                h ^= UInt32(bytes[currentIndex]) | (UInt32(bytes[currentIndex + 1]) << 8)
+                h *= M
+
+            case 1 =>
+                h ^= UInt32(bytes[currentIndex])
+                h *= M
+
+            case _ => ()
+        }
+        // 最终混合
+        h ^= h >> 13
+        h *= M
+        h ^= h >> 15
+        return Int32(h)
     }
 
     @OverflowWrapping
     public func computeRunesFast(data: Array<Rune>): Int32 {
         initialize()
-        let byteLength = data.size * 2
-        
+        let byteLength = data.size * 4
         if (byteLength == 0) {
             return 0
         }
-        
         h = workingKey ^ UInt32(byteLength)
-        var currentIndex = 0
-        
-        // 处理完整双字节块
-        while (currentIndex + 1 < data.size) {
-            let k = UInt32(data[currentIndex]) | 
-                   (UInt32(data[currentIndex + 1]) << 16)
-            
-            transformUInt32Fast(k)
-            currentIndex += 2
+
+        for (item in data) {
+            transformUInt32Fast(UInt32(item))
         }
-        
-        // 处理剩余字符
-        if (currentIndex < data.size) {
-            h ^= UInt32(data[currentIndex])
-            h *= M
-        }
-        
-        // 最终混合
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
     // endregion
@@ -231,31 +256,30 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeInt16sFast(data: Array<Int16>): Int32 {
         initialize()
         let byteLength = data.size * 2
-        
+
         if (byteLength == 0) {
             return 0
         }
-        
+
         h = workingKey ^ UInt32(byteLength)
         var currentIndex = 0
-        
+
         while (currentIndex + 1 < data.size) {
-            let k = UInt32(data[currentIndex]) | 
-                   (UInt32(data[currentIndex + 1]) << 16)
-            
+            let k = UInt32(data[currentIndex]) | (UInt32(data[currentIndex + 1]) << 16)
+
             transformUInt32Fast(k)
             currentIndex += 2
         }
-        
+
         if (currentIndex < data.size) {
             h ^= UInt32(data[currentIndex])
             h *= M
         }
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
 
@@ -263,31 +287,30 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeUInt16sFast(data: Array<UInt16>): Int32 {
         initialize()
         let byteLength = data.size * 2
-        
+
         if (byteLength == 0) {
             return 0
         }
-        
+
         h = workingKey ^ UInt32(byteLength)
         var currentIndex = 0
-        
+
         while (currentIndex + 1 < data.size) {
-            let k = UInt32(data[currentIndex]) | 
-                   (UInt32(data[currentIndex + 1]) << 16)
-            
+            let k = UInt32(data[currentIndex]) | (UInt32(data[currentIndex + 1]) << 16)
+
             transformUInt32Fast(k)
             currentIndex += 2
         }
-        
+
         if (currentIndex < data.size) {
             h ^= UInt32(data[currentIndex])
             h *= M
         }
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
 
@@ -295,17 +318,17 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeInt32sFast(data: Array<Int32>): Int32 {
         initialize()
         let byteLength = data.size * 4
-        
+
         h = workingKey ^ UInt32(byteLength)
-        
+
         for (item in data) {
             transformUInt32Fast(UInt32(item))
         }
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
 
@@ -313,19 +336,19 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeUInt32sFast(data: Array<UInt32>): Int32 {
         initialize()
         let byteLength = data.size * 4
-        if(byteLength == 0) {
+        if (byteLength == 0) {
             return 0
         }
         h = workingKey ^ UInt32(byteLength)
-        
+
         for (item in data) {
             transformUInt32Fast(item)
         }
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
 
@@ -333,17 +356,17 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeInt64sFast(data: Array<Int64>): Int32 {
         initialize()
         let byteLength = data.size * 8
-        
+
         h = workingKey ^ UInt32(byteLength)
-        
+
         for (item in data) {
             transformUInt64Fast(UInt64(item))
         }
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
 
@@ -351,17 +374,17 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeUInt64sFast(data: Array<UInt64>): Int32 {
         initialize()
         let byteLength = data.size * 8
-        
+
         h = workingKey ^ UInt32(byteLength)
-        
+
         for (item in data) {
             transformUInt64Fast(item)
         }
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
     // endregion
@@ -371,23 +394,23 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeFloat32sFast(data: Array<Float32>): Int32 {
         initialize()
         let byteLength = data.size * 4
-        
+
         if (byteLength == 0) {
             return 0
         }
-        
+
         h = workingKey ^ UInt32(byteLength)
-        
+
         for (item in data) {
             let bytes = getBytes(item)
             let k = convertBytesToUInt32(bytes, 0)
             transformUInt32Fast(k)
         }
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
 
@@ -395,38 +418,38 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeFloat64sFast(data: Array<Float64>): Int32 {
         initialize()
         let byteLength = data.size * 8
-        
+
         if (byteLength == 0) {
             return 0
         }
-        
+
         h = workingKey ^ UInt32(byteLength)
-        
+
         for (item in data) {
             let bytes = getBytes(item)
             let k = convertBytesToUInt64(bytes, 0)
             transformUInt64Fast(k)
         }
-        
+
         h ^= h >> 13
         h *= M
         h ^= h >> 15
-        
+
         return Int32(h)
     }
     // endregion
 
     // region 密钥管理
     public mut prop Key: Array<Byte> {
-        get(){
+        get() {
             getBytes(key)
         }
         set(value) {
-            key = convertBytesToUInt32(value,0)
+            key = convertBytesToUInt32(value, 0)
         }
     }
 
-    public prop keyLength: ?Int{
+    public prop keyLength: ?Int {
         get() {
             4
         }
