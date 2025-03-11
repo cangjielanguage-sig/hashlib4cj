@@ -232,6 +232,42 @@ public func convertFloat64sToBytes(inputArray: Array<Float64>): Array<Byte> {
     return ByteBuffer.bytes()
 }
 
+// public func convertBytesToUInt32s(inputArray: Array<Byte>, index: Int64, length: Int64): Array<UInt32> {
+//     var size = -1
+//     if (length == -1) {
+//         size = inputArray.size
+//     }
+//     var arr = Array<UInt32>(size / 4, repeat: 0)
+//     for (i in 0..size) {
+//     }
+//     return arr
+// }
+
+public func convertBytesToUInt32s(inputArray: Array<UInt8>, index: Int, length: Int): Array<UInt32> {
+    var size = length
+    if (size == -1) {
+        size = inputArray.size
+    }
+
+    // 检查参数有效性
+    if (index < 0 || index >= inputArray.size || size < 0 || index + size > inputArray.size) {
+        throw IllegalArgumentException("Invalid parameters")
+    }
+
+    let resultLength = size / 4
+    if (resultLength * 4 != size) {
+        throw IllegalArgumentException("a_length must be a multiple of 4")
+    }
+
+    let result: Array<UInt32> = Array<UInt32>(resultLength, repeat: 0)
+    for (i in 0..resultLength) {
+        let byte_index = index + i * 4
+        result[i] = UInt32(inputArray[byte_index]) | (UInt32(inputArray[byte_index + 1]) << 8) | (UInt32(inputArray[byte_index + 2]) << 16) |
+            (UInt32(inputArray[byte_index + 3]) << 24)
+    }
+    return result
+}
+
 public func convertBytesToUInt32(bytes: Array<UInt8>, index: Int): UInt32 {
     // Debug.Assert(index >= 0)
     // Debug.Assert(index + 4 <= bytes.Length)
