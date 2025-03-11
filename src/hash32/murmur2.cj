@@ -313,7 +313,9 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeUInt32sFast(data: Array<UInt32>): Int32 {
         initialize()
         let byteLength = data.size * 4
-        
+        if(byteLength == 0) {
+            return 0
+        }
         h = workingKey ^ UInt32(byteLength)
         
         for (item in data) {

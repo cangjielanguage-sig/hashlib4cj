@@ -4,7 +4,7 @@ abstract class BlockHash <: Hash & IBlockHash {
     protected let buffer: HashBuffer
     protected var processedBytes: UInt64
 
-    protected init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = -1) {
+    protected  init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = -1) {
         super(hashSize, blockSize)
         buffer = HashBuffer(match (bufferSize) {
             case -1 => blockSize
@@ -68,7 +68,7 @@ abstract class BlockHash <: Hash & IBlockHash {
         }
     }
 
-    public override func initialize(): Unit {
+    public open override func initialize(): Unit {
         buffer.initialize()
         processedBytes = 0
     }
