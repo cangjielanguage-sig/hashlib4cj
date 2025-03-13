@@ -3,6 +3,7 @@ package hashlib4cj.toolkit
 import std.binary.*
 import std.io.*
 import std.reflect.TypeInfo
+
 // TODO 暂不启用
 // @When[debug]
 func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
@@ -136,7 +137,7 @@ public func getBytes(value: Float64): Array<Byte> {
 }
 
 public func convertRunesToBytes(inputArray: Array<Rune>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt32>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt32>()) * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -144,7 +145,7 @@ public func convertRunesToBytes(inputArray: Array<Rune>): Array<Byte> {
 }
 
 public func convertInt8sToBytes(inputArray: Array<Int8>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<Int8>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<Int8>()) * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -152,7 +153,7 @@ public func convertInt8sToBytes(inputArray: Array<Int8>): Array<Byte> {
 }
 
 public func convertInt16sToBytes(inputArray: Array<Int16>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<Int16>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<Int16>()) * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -160,7 +161,7 @@ public func convertInt16sToBytes(inputArray: Array<Int16>): Array<Byte> {
 }
 
 public func convertInt32sToBytes(inputArray: Array<Int32>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<Int32>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<Int32>()) * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -168,7 +169,7 @@ public func convertInt32sToBytes(inputArray: Array<Int32>): Array<Byte> {
 }
 
 public func convertInt64sToBytes(inputArray: Array<Int64>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<Int64>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<Int64>()) * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -177,14 +178,14 @@ public func convertInt64sToBytes(inputArray: Array<Int64>): Array<Byte> {
 
 // TODO 做法有待确认，使用流性能并非最佳，迫于仓颉的unsafe能力有限，有待后续考察
 public func convertUInt8sToBytes(inputArray: Array<UInt8>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt8>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt8>()) * inputArray.size)
     ByteBuffer.write(inputArray)
     return ByteBuffer.bytes()
 }
 
 // TODO 使用for循环和getBytes的构建方式存在空间浪费，待考察
 public func convertUInt16sToBytes(inputArray: Array<UInt16>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt16>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt16>()) * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -192,7 +193,7 @@ public func convertUInt16sToBytes(inputArray: Array<UInt16>): Array<Byte> {
 }
 
 public func convertUInt32sToBytes(inputArray: Array<UInt32>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt32>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt32>()) * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -200,7 +201,7 @@ public func convertUInt32sToBytes(inputArray: Array<UInt32>): Array<Byte> {
 }
 
 public func convertUInt64sToBytes(inputArray: Array<UInt64>): Array<Byte> {
-    let ByteBuffer = ByteBuffer((Int64(sizeOf<UInt64>()) * inputArray.size))
+    let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt64>()) * inputArray.size)
     for (part in inputArray) {
         ByteBuffer.write(getBytes(part))
     }
@@ -208,7 +209,7 @@ public func convertUInt64sToBytes(inputArray: Array<UInt64>): Array<Byte> {
 }
 
 // public func convertFloat16sToBytes(inputArray: Array<Float16>): Array<Byte> {
-//     let ByteBuffer = ByteBuffer((2 * inputArray.size) * inputArray.size)
+//     let ByteBuffer = ByteBuffer(2 * inputArray.size)
 //     for (part in inputArray) {
 //         ByteBuffer.write(getBytes(part))
 //     }
@@ -230,3 +231,102 @@ public func convertFloat64sToBytes(inputArray: Array<Float64>): Array<Byte> {
     }
     return ByteBuffer.bytes()
 }
+
+// public func convertBytesToUInt32s(inputArray: Array<Byte>, index: Int64, length: Int64): Array<UInt32> {
+//     var size = -1
+//     if (length == -1) {
+//         size = inputArray.size
+//     }
+//     var arr = Array<UInt32>(size / 4, repeat: 0)
+//     for (i in 0..size) {
+//     }
+//     return arr
+// }
+
+public func convertBytesToUInt32s(inputArray: Array<UInt8>, index: Int, length: Int): Array<UInt32> {
+    var size = length
+    if (size == -1) {
+        size = inputArray.size
+    }
+
+    // 检查参数有效性
+    if (index < 0 || index >= inputArray.size || size < 0 || index + size > inputArray.size) {
+        throw IllegalArgumentException("Invalid parameters")
+    }
+
+    let resultLength = size / 4
+    if (resultLength * 4 != size) {
+        throw IllegalArgumentException("a_length must be a multiple of 4")
+    }
+
+    let result: Array<UInt32> = Array<UInt32>(resultLength, repeat: 0)
+    for (i in 0..resultLength) {
+        let byte_index = index + i * 4
+        result[i] = UInt32(inputArray[byte_index]) | (UInt32(inputArray[byte_index + 1]) << 8) | (UInt32(inputArray[byte_index +
+                2]) << 16) | (UInt32(inputArray[byte_index + 3]) << 24)
+    }
+    return result
+}
+
+public func convertBytesToUInt32(bytes: Array<UInt8>, index: Int): UInt32 {
+    // Debug.Assert(index >= 0)
+    // Debug.Assert(index + 4 <= bytes.Length)
+    return (UInt32(bytes[index + 3]) << 24) | (UInt32(bytes[index + 2]) << 16) | (UInt32(bytes[index + 1]) << 8) |
+        UInt32(bytes[index])
+}
+
+public func convertBytesToInt64(bytes: Array<UInt8>, index: Int): Int64 {
+    // Debug.Assert(index >= 0)
+    // Debug.Assert(index + 8 <= bytes.Length)
+    return (Int64(bytes[index + 7]) << 56) | (Int64(bytes[index + 6]) << 48) | (Int64(bytes[index + 5]) << 40) | (Int64(bytes[index +
+            4]) << 32) | (Int64(bytes[index + 3]) << 24) | (Int64(bytes[index + 2]) << 16) | (Int64(bytes[index + 1]) <<
+        8) | Int64(bytes[index])
+}
+
+public func convertBytesToUInt64(bytes: Array<UInt8>, index: Int): UInt64 {
+    return (UInt64(bytes[index + 7]) << 56) | (UInt64(bytes[index + 6]) << 48) | (UInt64(bytes[index + 5]) << 40) | (UInt64(bytes[index +
+            4]) << 32) | (UInt64(bytes[index + 3]) << 24) | (UInt64(bytes[index + 2]) << 16) | (UInt64(bytes[index + 1]) <<
+        8) | UInt64(bytes[index])
+}
+
+// public func convertBytesToUInt32s(a_in: Array<UInt8>, a_index: Int, a_length: Int): Array<UInt32> {
+//     var length = a_length
+//     if (a_length == -1) {
+//         length = a_in.size
+//     }
+
+//     // 检查参数有效性
+//     if (a_index < 0 || a_index >= a_in.size || length < 0 || a_index + length > a_in.size) {
+//         throw IllegalArgumentException("Invalid parameters")
+//     }
+
+//     if (length % 4 != 0) {
+//         throw IllegalArgumentException("length must be a multiple of 4")
+//     }
+
+//     let result_length = length / 4
+//     let result: Array<UInt32> = Array<UInt32>(result_length, repeat: 0)
+//     convertBytesToUInts(a_in, a_index, length, result)
+//     return result
+// }
+
+// public func convertBytesToUInts(a_in: Array<UInt8>, a_index: Int, a_length: Int, a_out: Array<UInt32>): Unit {
+//     // 检查参数有效性
+//     if (a_index < 0 || a_index >= a_in.size || a_length < 0 || a_index + a_length > a_in.size) {
+//         throw IllegalArgumentException("Invalid parameters")
+//     }
+
+//     if (a_length % 4 != 0) {
+//         throw IllegalArgumentException("a_length must be a multiple of 4")
+//     }
+
+//     if (a_out.size != a_length / 4) {
+//         throw IllegalArgumentException("a_out size mismatch")
+//     }
+
+//     for (i in 0..a_out.size) {
+//         let byte_index = a_index + i * 4
+//         a_out[i] = UInt32(a_in[byte_index]) | (UInt32(a_in[byte_index + 1]) << 8) | (UInt32(a_in[byte_index + 2]) << 16) |
+//             (UInt32(a_in[byte_index + 3]) << 24)
+//     }
+// }

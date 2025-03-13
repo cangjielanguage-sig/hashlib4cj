@@ -4,6 +4,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import std.binary.*
 import hashlib4cj.toolkit.*
+
 @Test
 public class BitConverterTest {
     @TestCase
@@ -133,7 +134,8 @@ public class BitConverterTest {
     @TestCase
     public func testInt64ArrayBitConverter(): Unit {
         let testData: Array<Int64> = [-1, -2, -3]
-        let input: Array<Byte> = [255, 255, 255, 255, 255, 255, 255, 255, 254, 255, 255, 255, 255, 255, 255, 255, 253, 255, 255, 255, 255, 255, 255, 255]
+        let input: Array<Byte> = [255, 255, 255, 255, 255, 255, 255, 255, 254, 255, 255, 255, 255, 255, 255, 255, 253,
+            255, 255, 255, 255, 255, 255, 255]
         @Expect(convertInt64sToBytes(testData), input)
     }
 
@@ -163,5 +165,76 @@ public class BitConverterTest {
         let testData: Array<UInt64> = [1, 2, 3]
         let input: Array<Byte> = [1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0]
         @Expect(convertUInt64sToBytes(testData), input)
+    }
+    @TestCase
+    public func testConvertBytesToUInt32_LittleEndian(): Unit {
+        let testData: UInt32 = 0x12345678
+        let bytes: Array<UInt8> = [0x78, 0x56, 0x34, 0x12]
+        let result: UInt32 = convertBytesToUInt32(bytes, 0)
+        @Expect(result, testData)
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt32_LittleEndian_Boundary(): Unit {
+        let testData: UInt32 = 0xFFFFFFFF
+        let bytes: Array<UInt8> = [0xFF, 0xFF, 0xFF, 0xFF]
+        let result: UInt32 = convertBytesToUInt32(bytes, 0)
+        @Expect(result, testData)
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt32_LittleEndian_Zero(): Unit {
+        let testData: UInt32 = 0
+        let bytes: Array<UInt8> = [0x00, 0x00, 0x00, 0x00]
+        let result: UInt32 = convertBytesToUInt32(bytes, 0)
+        @Expect(result, testData)
+    }
+
+    @TestCase
+    public func testConvertBytesToInt64_LittleEndian(): Unit {
+        let testData: Int64 = -1
+        let bytes: Array<UInt8> = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
+        let result: Int64 = convertBytesToInt64(bytes, 0)
+        @Expect(result, testData)
+    }
+
+    @TestCase
+    public func testConvertBytesToInt64_LittleEndian_Positive(): Unit {
+        let testData: Int64 = 0x123456789ABCDEF0
+        let bytes: Array<UInt8> = getBytes(testData)
+        let result: Int64 = convertBytesToInt64(bytes, 0)
+        @Expect(result, testData)
+    }
+
+    @TestCase
+    public func testConvertBytesToInt64_LittleEndian_Negative(): Unit {
+        let testData: Int64 = -0x123456789ABCDEF0
+        let bytes: Array<UInt8> = getBytes(testData)
+        let result: Int64 = convertBytesToInt64(bytes, 0)
+        @Expect(result, testData)
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt64_LittleEndian(): Unit {
+        let testData: UInt64 = 0x123456789ABCDEF0
+        let bytes: Array<UInt8> = [0xF0, 0xDE, 0xBC, 0x9A, 0x78, 0x56, 0x34, 0x12]
+        let result: UInt64 = convertBytesToUInt64(bytes, 0)
+        @Expect(result, testData)
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt64_LittleEndian_MaxValue(): Unit {
+        let testData: UInt64 = 0xFFFFFFFFFFFFFFFF
+        let bytes: Array<UInt8> = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
+        let result: UInt64 = convertBytesToUInt64(bytes, 0)
+        @Expect(result, testData)
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt64_LittleEndian_Zero(): Unit {
+        let testData: UInt64 = 0
+        let bytes: Array<UInt8> = [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
+        let result: UInt64 = convertBytesToUInt64(bytes, 0)
+        @Expect(result, testData)
     }
 }

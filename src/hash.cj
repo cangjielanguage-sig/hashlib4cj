@@ -7,6 +7,7 @@ import std.console.*
 import std.fs.*
 import std.sync.*
 import std.collection.concurrent.*
+import hashlib4cj.extensions.*
 
 internal abstract class Hash <: IHash {
     public static var BUFFER_SIZE: Int64 = 64 * 1024
@@ -171,11 +172,11 @@ internal abstract class Hash <: IHash {
     }
 
     public func computeFile(fileName: String, from: Int64, length: Int64): HashResult {
-        initialize();
+        initialize()
         transformFile(fileName, from, length)
         let result = transformFinal()
-        initialize();
-        return result;
+        initialize()
+        return result
     }
 
     public func computeFileFromPath(fileName: Path, from: Int64, length: Int64): HashResult {
@@ -186,7 +187,7 @@ internal abstract class Hash <: IHash {
         return result;
     }
 
-    public func computeBytes(data: Array<Byte>): HashResult {
+    public open func computeBytes(data: Array<Byte>): HashResult {
         initialize()
         transformBytes(data)
         let result = transformFinal()
@@ -390,7 +391,6 @@ internal abstract class Hash <: IHash {
                         match {
                             case length == -1 && data.size != BUFFER_SIZE => break
                             case total == length => break
-                            // HACK EndofStreamException
                             case data.size != BUFFER_SIZE => throw Exception("EndofStreamException")
                             case _ => ()
                         }
@@ -402,11 +402,11 @@ internal abstract class Hash <: IHash {
         hasherSpawn.get()
     }
 
-    public func transformBytes(data: Array<Byte>): Unit {
+    public open func transformBytes(data: Array<Byte>): Unit {
         transformBytes(data, 0, data.size)
     }
 
-    public func transformBytes(data: Array<Byte>, index: Int64): Unit {
+    public open func transformBytes(data: Array<Byte>, index: Int64): Unit {
         if (index < 0) {
             throw Exception("The data can not be empty!index: ${index}")
         }

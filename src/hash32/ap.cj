@@ -2,6 +2,7 @@ package hashlib4cj.hash32
 
 import hashlib4cj.*
 import std.math.numeric.BigInt
+import hashlib4cj.extensions
 
 public class AP <: Hash & IHash32 & IBlockHash {
     var apHash: UInt32 = 0
@@ -23,11 +24,10 @@ public class AP <: Hash & IHash32 & IBlockHash {
         if (index < 0 || length < 0 || index + length > bytes.size || index + length < 0) {
             throw Exception("Invalid index or length")
         }
-
         for (i in 0..length) {
             apHash ^= match (apIndex & 1) {
-                case 0 => ((apHash << 7) ^ UInt32(bytes[i]) ^ (apHash >> 3))
-                case 1 => (!((apHash << 11) ^ UInt32(bytes[i + index]) ^ (apHash >> 5)))
+                case 0 => ((apHash<<7) ^ UInt32(bytes[i]) ^ (apHash>>3))
+                case 1 => !((apHash<<11) ^ UInt32(bytes[i + index]) ^ (apHash>>5))
                 case _ => throw Exception("Invalid apIndex${apIndex}")
             }
             apIndex++

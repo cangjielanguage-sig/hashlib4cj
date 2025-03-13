@@ -18,10 +18,12 @@ abstract class BlockHash <: Hash & IBlockHash {
         index: Int,
         length: Int
     ): Unit {
-        // 参数检查保留为注释
         // debug.assert(index >= 0 && length >= 0)
         // debug.assert(index + length <= data.size)
-
+        //HACK 临时处理
+        if (length == 0) {
+            return
+        }
         var currentIndex = index
         var remaining = length
 
@@ -69,7 +71,7 @@ abstract class BlockHash <: Hash & IBlockHash {
         }
     }
 
-    public override func initialize(): Unit {
+    public open override func initialize(): Unit {
         buffer.initialize()
         processedBytes = 0
     }
@@ -91,7 +93,6 @@ abstract class BlockHash <: Hash & IBlockHash {
         transformBlock(buffer.getBytes(), 0)
     }
 
-    // 抽象方法定义
     protected func finish(): Unit
     protected func transformBlock(data: Array<UInt8>, index: Int): Unit
     protected func getResult(): Array<UInt8>

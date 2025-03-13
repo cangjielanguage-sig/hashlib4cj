@@ -57,7 +57,7 @@ public abstract class HashesBaseTest {
         //testAgainstTestFile(hash)
         testHashFile(hash, 26)
         testHashFile(hash, Hash.BUFFER_SIZE)
-        //testFastHash(hash)
+        testFastHash32(hash)
         testKey(hash)
     }
 
@@ -137,49 +137,72 @@ public abstract class HashesBaseTest {
         hash.computeBytes([0x55, 0x55])
         hash.transformByte(0xA3)
         let h4: HashResult = hash.transformFinal()
-
         @Expect(h3 != h4)
-        // if (hash is IFastHash32) {
-        //     let fast_hash: IFastHash32 = hash as IFastHash32
-        //     let fast_list: ArrayList<() -> Any> = ArrayList<() -> Any>(
-        //         [
-        //             {=> fast_hash.computeByteFast(55)},
-        //             {=> fast_hash.computeBytesFast(Array<Byte>([0x55, 0x55]))},
-        //             {=> fast_hash.computeCharFast('c')},
-        //             {=> fast_hash.computeCharsFast(Array<Rune>(['c', 'c']))},
-        //             {=> fast_hash.computeDoubleFast(3.456489566e156)},
-        //             {=> fast_hash.computeDoublesFast(Array<Double>([3.456489566e156, 3.456489566e156]))},
-        //             {=> fast_hash.computeFloatFast(3.45698986e16)},
-        //             {=> fast_hash.computeFloatsFast(Array<Float>([3.45698986e16, 3.45698986e16]))},
-        //             {=> fast_hash.computeIntFast(1234567456)},
-        //             {=> fast_hash.computeIntsFast(Array<Int>([1234567456, 1234567456]))},
-        //             {=> fast_hash.computeLongFast(7632345678765765765)},
-        //             {=> fast_hash.computeLongsFast(Array<Long>([7632345678765765765, 7632345678765765765]))},
-        //             {=> fast_hash.computeShortFast(22345)},
-        //             {=> fast_hash.computeShortsFast(Array<Short>([22345, 22345]))},
-        //             {=> fast_hash.computeStringFast("test")},
-        //             {=> fast_hash.computeUIntFast(3234567456)},
-        //             {=> fast_hash.computeUIntsFast(Array<UInt>([3234567456, 3234567456]))},
-        //             {=> fast_hash.computeULongFast(9632345678765765765)},
-        //             {=> fast_hash.computeULongsFast(Array<ULong>([9632345678765765765, 9632345678765765765]))},
-        //             {=> fast_hash.computeUShortFast(42345)},
-        //             {=> fast_hash.computeUShortsFast(Array<UShort>([42345, 42345]))}
-        //         ]
-        //     )
+        if (hash is IFastHash32) {
+            let fastHash: IFastHash32 = (hash as IFastHash32).getOrThrow()
+            let fastList: ArrayList<() -> Unit> = ArrayList<() -> Unit>(
+                [
+                    {=> fastHash.computeByteFast(55)},
+                    {=> fastHash.computeBytesFast([0x55, 0x55])},
+                    {=> fastHash.computeRuneFast(r'c')},
+                    {=> fastHash.computeRunesFast([r'c', r'c'])},
+                    {=> fastHash.computeFloat64Fast(3.456489566e156)},
+                    {=> fastHash.computeFloat64sFast([3.456489566e156, 3.456489566e156])},
+                    {=> fastHash.computeFloat32Fast(3.45698986e16)},
+                    {=> fastHash.computeFloat32sFast([3.45698986e16, 3.45698986e16])},
+                    {=> fastHash.computeInt32Fast(1234567456)},
+                    {=> fastHash.computeInt32sFast([1234567456, 1234567456])},
+                    {=> fastHash.computeInt64Fast(7632345678765765765)},
+                    {=> fastHash.computeInt64sFast([7632345678765765765, 7632345678765765765])},
+                    {=> fastHash.computeInt16Fast(22345)},
+                    {=> fastHash.computeInt16sFast([22345, 22345])},
+                    {=> fastHash.computeStringFast("test")},
+                    {=> fastHash.computeUInt32Fast(3234567456)},
+                    {=> fastHash.computeUInt32sFast([3234567456, 3234567456])},
+                    {=> fastHash.computeUInt64Fast(9632345678765765765)},
+                    {=> fastHash.computeUInt64sFast([9632345678765765765, 9632345678765765765])},
+                    {=> fastHash.computeUInt16Fast(42345)},
+                    {=> fastHash.computeUInt16sFast([42345, 42345])}
+                ]
+            )
+            // let fast_list: ArrayList<() -> Any> = ArrayList<() -> Any>(
+            //     [
+            //         
+            //         
+            //         {=> fast_hash.computeCharsFast(Array<Rune>(['c', 'c']))},
+            //         {=> fast_hash.computeDoubleFast(3.456489566e156)},
+            //         {=> fast_hash.computeDoublesFast(Array<Double>([3.456489566e156, 3.456489566e156]))},
+            //         {=> fast_hash.computeFloatFast(3.45698986e16)},
+            //         {=> fast_hash.computeFloatsFast(Array<Float>([3.45698986e16, 3.45698986e16]))},
+            //         {=> fast_hash.computeIntFast(1234567456)},
+            //         {=> fast_hash.computeIntsFast(Array<Int>([1234567456, 1234567456]))},
+            //         {=> fast_hash.computeLongFast(7632345678765765765)},
+            //         {=> fast_hash.computeLongsFast(Array<Long>([7632345678765765765, 7632345678765765765]))},
+            //         {=> fast_hash.computeShortFast(22345)},
+            //         {=> fast_hash.computeShortsFast(Array<Short>([22345, 22345]))},
+            //         {=> fast_hash.computeStringFast("test")},
+            //         {=> fast_hash.computeUIntFast(3234567456)},
+            //         {=> fast_hash.computeUIntsFast(Array<UInt>([3234567456, 3234567456]))},
+            //         {=> fast_hash.computeULongFast(9632345678765765765)},
+            //         {=> fast_hash.computeULongsFast(Array<ULong>([9632345678765765765, 9632345678765765765]))},
+            //         {=> fast_hash.computeUShortFast(42345)},
+            //         {=> fast_hash.computeUShortsFast(Array<UShort>([42345, 42345]))}
+            //     ]
+            // )
 
-        //     for (fast in fast_list) {
-        //         hash.initialize()
-        //         hash.transformByte(0x55)
-        //         let h1: HashResult = hash.transformFinal()
-        //         hash.initialize()
-        //         hash.transformByte(0x55)
-        //         fast()
-        //         hash.transformByte(0xA3)
-        //         let h2: HashResult = hash.transformFinal()
+            for (fast in fastList) {
+                hash.initialize()
+                hash.transformByte(0x55)
+                let h1: HashResult = hash.transformFinal()
+                hash.initialize()
+                hash.transformByte(0x55)
+                fast()
+                hash.transformByte(0xA3)
+                let h2: HashResult = hash.transformFinal()
 
-        //         @Expect(h1 != h2)
-        //     }
-        // }
+                @Expect(h1 != h2)
+            }
+        }
     }
 
     protected func testComputeforms(hash: IHash): Unit {
@@ -190,7 +213,7 @@ public abstract class HashesBaseTest {
                 let bytes = convertToBytes(data)
                 var res1 = hash.computeAny(data)
                 var res2 = hash.computeBytes(bytes)
-                //areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
+                areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
                 @Expect(res1, res2)
             }
         }
@@ -224,9 +247,9 @@ public abstract class HashesBaseTest {
     }
 
     protected func testMultipleTransformsWithRandomData(hash: IHash): Unit {
-        //testMultipleTransformsWithList(hash, hash, [0, 0])
+        testMultipleTransformsWithList(hash, hash, [0, 0])
         testMultipleTransformsWithList(hash, hash, [1, 0])
-        //testMultipleTransformsWithList(hash, hash, [0, 1])
+        testMultipleTransformsWithList(hash, hash, [0, 1])
         for (i in 0..10) {
             let parts = random.nextInt64(20) + 1
             let templist = ArrayList<Int64>(parts)
@@ -422,11 +445,13 @@ public abstract class HashesBaseTest {
                 let res1 = _hash.transformFinal()
 
                 _hash.initialize()
+                _hash.transformBytes(key)
                 key[0] = 12
                 _hash.Key = key
                 key[0] = 11
                 _hash.transformBytes(key)
                 let res2 = _hash.transformFinal()
+                // areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
                 @Expect(res1, res2)
             case _ => ()
         }
@@ -567,10 +592,22 @@ public abstract class HashesBaseTest {
                         case 0 => 0
                         case _ => Int64(random.nextUInt32() % 200)
                     })
+
                     @Expect(fast(arr), normal(arr).getInt32())
                 }
+                // let arr = random.nextUInt32s(match (i) {
+                //     case 0 => 0
+                //     case _ => Int64(random.nextUInt32() % 200)
+                // })
+                // let res14 = _fastHash.computeUInt32sFast(arr)
+                // let res15 = hash.computeUInt32s(arr)
+                // println("这是第"+i.toString())
+                // println("arr:"+arr.toString())
+                // println("res14:"+res14.toString())
+                // println("res15:"+res15.getInt32().toString())
+                // @Expect(res14, res15.getInt32())
 
-                // UInt32数组
+                // // UInt32数组
                 testArray(
                     random.nextUInt32s,
                     _fastHash.computeUInt32sFast,
@@ -584,12 +621,12 @@ public abstract class HashesBaseTest {
                     hash.computeFloat32s
                 )
 
-                // 字符串测试
+                //字符串测试
                 let strData = random.nextString(match (i) {
                     case 0 => 0
                     case _ => Int64(random.nextUInt32() % 200)
                 })
-                let res13 = _fastHash.computeStringUTF8Fast(strData)
+                let res13 = _fastHash.computeStringFast(strData)
                 let res14 = hash.computeStringUTF8(strData)
                 @Expect(res13, res14.getInt32())
 
