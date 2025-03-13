@@ -4,7 +4,7 @@ abstract class BlockHash <: Hash & IBlockHash {
     protected let buffer: HashBuffer
     protected var processedBytes: UInt64
 
-    protected  init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = -1) {
+    protected init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = -1) {
         super(hashSize, blockSize)
         buffer = HashBuffer(match (bufferSize) {
             case -1 => blockSize
@@ -20,7 +20,10 @@ abstract class BlockHash <: Hash & IBlockHash {
     ): Unit {
         // debug.assert(index >= 0 && length >= 0)
         // debug.assert(index + length <= data.size)
-
+        //HACK 临时处理
+        if (length == 0) {
+            return
+        }
         var currentIndex = index
         var remaining = length
 
@@ -89,7 +92,7 @@ abstract class BlockHash <: Hash & IBlockHash {
         // debug.assert(buffer.isFull, "Buffer not full")
         transformBlock(buffer.getBytes(), 0)
     }
-    
+
     protected func finish(): Unit
     protected func transformBlock(data: Array<UInt8>, index: Int): Unit
     protected func getResult(): Array<UInt8>

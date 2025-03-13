@@ -247,9 +247,9 @@ public abstract class HashesBaseTest {
     }
 
     protected func testMultipleTransformsWithRandomData(hash: IHash): Unit {
-        //testMultipleTransformsWithList(hash, hash, [0, 0])
+        testMultipleTransformsWithList(hash, hash, [0, 0])
         testMultipleTransformsWithList(hash, hash, [1, 0])
-        //testMultipleTransformsWithList(hash, hash, [0, 1])
+        testMultipleTransformsWithList(hash, hash, [0, 1])
         for (i in 0..10) {
             let parts = random.nextInt64(20) + 1
             let templist = ArrayList<Int64>(parts)

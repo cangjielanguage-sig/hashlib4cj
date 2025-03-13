@@ -262,8 +262,8 @@ public func convertBytesToUInt32s(inputArray: Array<UInt8>, index: Int, length: 
     let result: Array<UInt32> = Array<UInt32>(resultLength, repeat: 0)
     for (i in 0..resultLength) {
         let byte_index = index + i * 4
-        result[i] = UInt32(inputArray[byte_index]) | (UInt32(inputArray[byte_index + 1]) << 8) | (UInt32(inputArray[byte_index + 2]) << 16) |
-            (UInt32(inputArray[byte_index + 3]) << 24)
+        result[i] = UInt32(inputArray[byte_index]) | (UInt32(inputArray[byte_index + 1]) << 8) | (UInt32(inputArray[byte_index +
+                2]) << 16) | (UInt32(inputArray[byte_index + 3]) << 24)
     }
     return result
 }
@@ -288,3 +288,45 @@ public func convertBytesToUInt64(bytes: Array<UInt8>, index: Int): UInt64 {
             4]) << 32) | (UInt64(bytes[index + 3]) << 24) | (UInt64(bytes[index + 2]) << 16) | (UInt64(bytes[index + 1]) <<
         8) | UInt64(bytes[index])
 }
+
+// public func convertBytesToUInt32s(a_in: Array<UInt8>, a_index: Int, a_length: Int): Array<UInt32> {
+//     var length = a_length
+//     if (a_length == -1) {
+//         length = a_in.size
+//     }
+
+//     // 检查参数有效性
+//     if (a_index < 0 || a_index >= a_in.size || length < 0 || a_index + length > a_in.size) {
+//         throw IllegalArgumentException("Invalid parameters")
+//     }
+
+//     if (length % 4 != 0) {
+//         throw IllegalArgumentException("length must be a multiple of 4")
+//     }
+
+//     let result_length = length / 4
+//     let result: Array<UInt32> = Array<UInt32>(result_length, repeat: 0)
+//     convertBytesToUInts(a_in, a_index, length, result)
+//     return result
+// }
+
+// public func convertBytesToUInts(a_in: Array<UInt8>, a_index: Int, a_length: Int, a_out: Array<UInt32>): Unit {
+//     // 检查参数有效性
+//     if (a_index < 0 || a_index >= a_in.size || a_length < 0 || a_index + a_length > a_in.size) {
+//         throw IllegalArgumentException("Invalid parameters")
+//     }
+
+//     if (a_length % 4 != 0) {
+//         throw IllegalArgumentException("a_length must be a multiple of 4")
+//     }
+
+//     if (a_out.size != a_length / 4) {
+//         throw IllegalArgumentException("a_out size mismatch")
+//     }
+
+//     for (i in 0..a_out.size) {
+//         let byte_index = a_index + i * 4
+//         a_out[i] = UInt32(a_in[byte_index]) | (UInt32(a_in[byte_index + 1]) << 8) | (UInt32(a_in[byte_index + 2]) << 16) |
+//             (UInt32(a_in[byte_index + 3]) << 24)
+//     }
+// }
