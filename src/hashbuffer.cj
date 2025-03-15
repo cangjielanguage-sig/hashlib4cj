@@ -34,6 +34,8 @@ public class HashBuffer <: ToString {
     }
 
     // 带引用参数的数据填充（C# ref参数风格）
+    // HACK 尝试
+    @OverflowWrapping
     public func feed(
         data: Array<UInt8>,
         startIndex: Int,
@@ -61,8 +63,8 @@ public class HashBuffer <: ToString {
         // processed += copyLen.toUInt64()
         return (isFull, startIndex + copyLen, length - copyLen, processed + UInt64(copyLen))
     }
-
-    // 简化版数据填充
+    
+    @OverflowWrapping
     public func feed(data: Array<UInt8>, length: Int): Bool {
         // debug.assert(length >= 0 && length <= data.size, "Invalid length")
         // debug.assert(!isFull, "Buffer already full")
