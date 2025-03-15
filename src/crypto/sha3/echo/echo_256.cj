@@ -10,7 +10,7 @@ public class Echo256 <: Echo256Base {
     }
 }
 
-public open class Echo256Base <: EchoBase {
+public abstract class Echo256Base <: EchoBase {
     public init(size: HashSize) {
         super(size, 192)
     }
