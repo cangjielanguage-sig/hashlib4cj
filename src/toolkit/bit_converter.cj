@@ -136,6 +136,11 @@ public func getBytes(value: Float64): Array<Byte> {
     return buffer
 }
 
+public func convertUInt64ToBytes(src: UInt64, dst: Array<UInt8>, index: Int64): Array<Byte> {
+    getBytes(src).copyTo(dst, 0, index, 8)
+    return dst
+}
+
 public func convertRunesToBytes(inputArray: Array<Rune>): Array<Byte> {
     let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt32>()) * inputArray.size)
     for (part in inputArray) {
@@ -293,6 +298,11 @@ public func convertBytesToUInt64(bytes: Array<UInt8>, index: Int): UInt64 {
     return (UInt64(bytes[index + 7]) << 56) | (UInt64(bytes[index + 6]) << 48) | (UInt64(bytes[index + 5]) << 40) | (UInt64(bytes[index +
             4]) << 32) | (UInt64(bytes[index + 3]) << 24) | (UInt64(bytes[index + 2]) << 16) | (UInt64(bytes[index + 1]) <<
         8) | UInt64(bytes[index])
+}
+
+public func convertBytesToUInt64s(bytes: Array<UInt8>, inIndex: Int, length: Int, output: Array<UInt64>, outIndex: Int): Unit {
+    //TODO debug check
+    blockCopy(bytes, inIndex, output, outIndex * 8, length)
 }
 
 // public func convertBytesToUInt32s(a_in: Array<UInt8>, a_index: Int, a_length: Int): Array<UInt32> {

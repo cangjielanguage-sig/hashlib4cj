@@ -13,6 +13,7 @@ abstract class BlockHash <: Hash & IBlockHash {
         processedBytes = 0
     }
 
+    @OverflowWrapping
     public override func transformBytes(
         data: Array<UInt8>,
         index: Int,
