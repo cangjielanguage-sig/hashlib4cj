@@ -176,6 +176,12 @@ public func convertInt64sToBytes(inputArray: Array<Int64>): Array<Byte> {
     return ByteBuffer.bytes()
 }
 
+public func convertUInt64sToBytes(inputArray: Array<UInt64>, index: Int64, length: Int64): Array<Byte> {
+    var result = Array<Byte>(inputArray.size * 8, repeat: 0)
+    blockCopy(inputArray, index * 8, result, 0, length * 8)
+    return result
+}
+
 // TODO 做法有待确认，使用流性能并非最佳，迫于仓颉的unsafe能力有限，有待后续考察
 public func convertUInt8sToBytes(inputArray: Array<UInt8>): Array<Byte> {
     let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt8>()) * inputArray.size)
