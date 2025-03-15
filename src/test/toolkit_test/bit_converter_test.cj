@@ -240,7 +240,7 @@ public class BitConverterTest {
         //     inputArray[i] = UInt64(i)
         // }
         let inputArray: Array<UInt64> = [1, 2, 3]
-        let result = convertUInt64sToBytes(inputArray, 0, length)
+        let result = convertUInt64sToBytes(inputArray, 0, 3)
         let expected: Array<Byte> = [1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0]
         //@Expect(result, result)
         @Expect(result, expected)
