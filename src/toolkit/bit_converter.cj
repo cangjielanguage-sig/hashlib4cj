@@ -304,6 +304,13 @@ public func convertBytesToUInt64s(bytes: Array<UInt8>, inIndex: Int, length: Int
     //TODO debug check
     blockCopy(bytes, inIndex, output, outIndex * 8, length)
 }
+//HACK -1尚未确定解决方案
+public func convertBytesToUInt64s(bytes: Array<UInt8>, inIndex: Int, length: Int): Array<UInt64> {
+    let size = length / 8
+    let result: Array<UInt64> = Array<UInt64>(size, repeat: 0)
+    convertBytesToUInt64s(bytes, inIndex, length, result, 0)
+    return result
+}
 
 // public func convertBytesToUInt32s(a_in: Array<UInt8>, a_index: Int, a_length: Int): Array<UInt32> {
 //     var length = a_length
