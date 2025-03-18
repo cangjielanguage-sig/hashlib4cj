@@ -26,7 +26,7 @@ public abstract class LuffaBase <: BlockHash & ICryptoNotBuildIn {
     protected var ivLength: Int = 0
 
     public init(hashSize: HashSize) {
-        super(Int64(hashSize.getNum()), 32)
+        super(hashSize.getNum(), 32)
     }
 
     protected override func getResult(): Array<UInt8> {
@@ -43,7 +43,7 @@ public abstract class LuffaBase <: BlockHash & ICryptoNotBuildIn {
             }
         }
 
-        return convertUIntsToBytesSwapOrder(result)
+        return convertUInt32sToBytesSwapOrder(result)
     }
 
     protected override func finish() {
