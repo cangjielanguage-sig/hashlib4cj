@@ -13,7 +13,6 @@ func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
 }
 //TODO 1.BlockCopy改造原有函数尚未全部完成 2.调整管理策略
 
-
 public func convertToBytes(inputData: Any): Array<Byte> {
     return match (inputData) {
         case value: Bool => getBytes(value)
@@ -310,6 +309,31 @@ public func convertBytesToUInt64s(bytes: Array<UInt8>, inIndex: Int, length: Int
     let size = length / 8
     let result: Array<UInt64> = Array<UInt64>(size, repeat: 0)
     convertBytesToUInt64s(bytes, inIndex, length, result, 0)
+    return result
+}
+
+@OverflowWrapping
+public func convertUIntsToBytesSwapOrder(inputArray: Array<UInt32>, index!: Int = 0, length!: Int = -1): Array<UInt8> {
+    var _length = length
+    if (length == -1) {
+        _length = inputArray.size
+    }
+    var _index = index
+    var result: Array<UInt8> = Array<UInt8>(_length * 4, repeat: 0)
+
+    var j: Int = 0
+    for (_ in 0.._length) {
+        let value: UInt32 = inputArray[_index]
+        result[j] = UInt8((value >> 24))
+        j += 1
+        result[j] = UInt8((value >> 16))
+        j += 1
+        result[j] = UInt8((value >> 8))
+        j += 1
+        result[j] = UInt8(value)
+        j += 1
+        _index += 1
+    }
     return result
 }
 
