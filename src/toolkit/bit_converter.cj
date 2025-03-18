@@ -13,7 +13,6 @@ func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
 }
 //TODO 1.BlockCopy改造原有函数尚未全部完成 2.调整管理策略
 
-
 public func convertToBytes(inputData: Any): Array<Byte> {
     return match (inputData) {
         case value: Bool => getBytes(value)
@@ -311,6 +310,75 @@ public func convertBytesToUInt64s(bytes: Array<UInt8>, inIndex: Int, length: Int
     let result: Array<UInt64> = Array<UInt64>(size, repeat: 0)
     convertBytesToUInt64s(bytes, inIndex, length, result, 0)
     return result
+}
+
+@OverflowWrapping
+public func convertUInt32sToBytesSwapOrder(
+    inputArray: Array<UInt32>,
+    index!: Int = 0,
+    length!: Int = -1
+): Array<UInt8> {
+    var _length = length
+    if (length == -1) {
+        _length = inputArray.size
+    }
+    var _index = index
+    var result: Array<UInt8> = Array<UInt8>(_length * 4, repeat: 0)
+
+    var j: Int = 0
+    for (_ in 0.._length) {
+        let value: UInt32 = inputArray[_index]
+        result[j] = UInt8((value >> 24) & 0xFF)
+        j += 1
+        result[j] = UInt8((value >> 16) & 0xFF)
+        j += 1
+        result[j] = UInt8((value >> 8) & 0xFF)
+        j += 1
+        result[j] = UInt8(value & 0xFF)
+        j += 1
+        _index += 1
+    }
+    return result
+}
+
+public func convertBytesToUInt32sSwapOrder(inputArray: Array<UInt8>, index: Int, length: Int): Array<UInt32> {
+    // Check(inputArray, 1, 4, index, length)
+    var result: Array<UInt32> = Array<UInt32>(length / 4, repeat: 0)
+    convertBytesToUInt32sSwapOrder(inputArray, index, length, result, 0)
+    return result
+}
+
+public func convertBytesToUInt32sSwapOrder(inputArray: Array<UInt8>, index: Int, length: Int, result: Array<UInt32>,
+    indexOut: Int) {
+    var i = indexOut
+    var _length = length
+    var _index = index
+
+    // 检查输入参数的有效性
+    if (_index < 0 || _index >= inputArray.size) {
+        throw Exception("Invalid index: index is out of range.")
+    }
+    if (_length < 0 || _index + _length > inputArray.size) {
+        throw Exception("Invalid length: length is out of range.")
+    }
+    if (i < 0 || i + (_length / 4) > result.size) {
+        throw Exception("Invalid indexOut: indexOut is out of range.")
+    }
+
+    while (_length > 0) {
+        // 检查剩余长度是否足够组成一个 UInt32
+        if (_length < 4) {
+            throw Exception("Invalid length: not enough bytes to form a UInt32.")
+        }
+
+        // 组合 4 个字节为一个 UInt32
+        result[i] = ((UInt32(inputArray[_index]) << 24) | (UInt32(inputArray[_index + 1]) << 16) | (UInt32(inputArray[_index +
+                2]) << 8) | UInt32(inputArray[_index + 3]))
+
+        i += 1
+        _index += 4
+        _length -= 4
+    }
 }
 
 // public func convertBytesToUInt32s(a_in: Array<UInt8>, a_index: Int, a_length: Int): Array<UInt32> {
