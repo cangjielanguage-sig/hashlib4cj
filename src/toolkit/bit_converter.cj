@@ -11,6 +11,8 @@ func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
         throw Exception("The input data cannot be sliced into the specified number of bytes.")
     }
 }
+//TODO 1.BlockCopy改造原有函数尚未全部完成 2.调整管理策略
+
 
 public func convertToBytes(inputData: Any): Array<Byte> {
     return match (inputData) {
@@ -187,14 +189,13 @@ public func convertUInt64sToBytes(inputArray: Array<UInt64>, index: Int64, lengt
     return result
 }
 
-// TODO 做法有待确认，使用流性能并非最佳，迫于仓颉的unsafe能力有限，有待后续考察
 public func convertUInt8sToBytes(inputArray: Array<UInt8>): Array<Byte> {
     let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt8>()) * inputArray.size)
     ByteBuffer.write(inputArray)
     return ByteBuffer.bytes()
 }
 
-// TODO 使用for循环和getBytes的构建方式存在空间浪费，待考察
+// HACK 用于性能对比
 public func convertUInt16sToBytes(inputArray: Array<UInt16>): Array<Byte> {
     let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt16>()) * inputArray.size)
     for (part in inputArray) {
