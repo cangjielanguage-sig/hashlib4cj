@@ -258,5 +258,83 @@ public class BitConverterTest {
         //@Expect(result, result)
         @Expect(result, expected)
     }
-    
+
+    @TestCase
+    public func testConvertUInt32sToBytesSwapOrder_SingleElement(): Unit {
+        let inputArray: Array<UInt32> = [0x12345678]
+        let result = convertUInt32sToBytesSwapOrder(inputArray)
+        let expected: Array<UInt8> = [0x12, 0x34, 0x56, 0x78]
+        @Expect(result, expected)
+    }
+
+    @TestCase
+    public func testConvertUInt32sToBytesSwapOrder_MultipleElements(): Unit {
+        let inputArray: Array<UInt32> = [0x12345678, 0x9ABCDEF0]
+        let result = convertUInt32sToBytesSwapOrder(inputArray)
+        let expected: Array<UInt8> = [0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0]
+        @Expect(result, expected)
+    }
+
+    @TestCase
+    public func testConvertUInt32sToBytesSwapOrder_EmptyArray(): Unit {
+        let inputArray: Array<UInt32> = []
+        let result = convertUInt32sToBytesSwapOrder(inputArray)
+        let expected: Array<UInt8> = []
+        @Expect(result, expected)
+    }
+
+    @TestCase
+    public func testConvertUInt32sToBytesSwapOrder_IndexOutOfBounds(): Unit {
+        let inputArray: Array<UInt32> = [1, 2, 3]
+        @ExpectThrows({
+            convertUInt32sToBytesSwapOrder(inputArray, index: 3, length: 1)
+        })
+    }
+
+    @TestCase
+    public func testConvertUInt32sToBytesSwapOrder_LengthOutOfBounds(): Unit {
+        let inputArray: Array<UInt32> = [1, 2, 3]
+        @ExpectThrows({
+            convertUInt32sToBytesSwapOrder(inputArray, index: 0, length: 4)
+        })
+    }
+    @TestCase
+    public func testConvertBytesToUInt32sSwapOrder_SingleElement(): Unit {
+        let inputArray: Array<UInt8> = [0x78, 0x56, 0x34, 0x12]
+        let result = convertBytesToUInt32sSwapOrder(inputArray, 0, 4)
+        let expected: Array<UInt32> = [2018915346]
+        @Expect(result, expected)
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt32sSwapOrder_MultipleElements(): Unit {
+        let inputArray: Array<UInt8> = [0x78, 0x56, 0x34, 0x12, 0xF0, 0xDE, 0xBC, 0x9A]
+        let result = convertBytesToUInt32sSwapOrder(inputArray, 0, 8)
+        let expected: Array<UInt32> = [2018915346,4041129114]
+        @Expect(result, expected)
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt32sSwapOrder_EmptyArray(): Unit {
+        let inputArray: Array<UInt8> = []
+        let result = convertBytesToUInt32sSwapOrder(inputArray, 0, 0)
+        let expected: Array<UInt32> = []
+        @Expect(result, expected)
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt32sSwapOrder_IndexOutOfBounds(): Unit {
+        let inputArray: Array<UInt8> = [1, 2, 3, 4, 5, 6, 7, 8]
+        @ExpectThrows({
+            convertBytesToUInt32sSwapOrder(inputArray,  8, 4)
+        })
+    }
+
+    @TestCase
+    public func testConvertBytesToUInt32sSwapOrder_LengthNotMultipleOf4(): Unit {
+        let inputArray: Array<UInt8> = [1, 2, 3, 4, 5, 6, 7]
+        @ExpectThrows({
+            convertBytesToUInt32sSwapOrder(inputArray,  0,  7)
+        })
+    }
 }

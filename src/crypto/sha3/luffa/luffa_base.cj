@@ -21,9 +21,9 @@ public abstract class LuffaBase <: BlockHash & ICryptoNotBuildIn {
         0xb46496ac, 0x6f2d9bc9, 0xd1925ab0, 0x78602649, 0x29131ab6, 0x8edae952, 0x0fc053c3, 0x3b6ba548, 0x3f014f0c,
         0xedae9520, 0xfc053c31]
 
-    protected let state: Array<UInt32> = Array<UInt32>(40, repeat: 0)
-    protected var resultBlocks: Int = 0
-    protected var ivLength: Int = 0
+    public let state: Array<UInt32> = Array<UInt32>(40, repeat: 0)
+    public var resultBlocks: Int = 0
+    public var ivLength: Int = 0
 
     public init(hashSize: HashSize) {
         super(hashSize.getNum(), 32)
@@ -42,7 +42,6 @@ public abstract class LuffaBase <: BlockHash & ICryptoNotBuildIn {
                 result[i] ^= state[(i % 8) + 8 * j]
             }
         }
-
         return convertUInt32sToBytesSwapOrder(result)
     }
 
@@ -52,9 +51,21 @@ public abstract class LuffaBase <: BlockHash & ICryptoNotBuildIn {
         transformBytes(pad, 0, pad.size)
     }
 
-    public override func initialize() {
+    public open override func initialize() {
+        state.fill(0)
         IV.copyTo(state, 0, 0, ivLength)
-
         super.initialize()
     }
+    // public override func computeBytes(data: Array<Byte>): HashResult {
+    //     initialize()
+    //     for (i in 0..ivLength) {
+    //         if(state[i]!=IV[i]){
+    //             println("error in "+i.toString())
+    //         }
+    //     }
+    //     transformBytes(data)
+    //     let result = transformFinal()
+    //     initialize()
+    //     result
+    // }
 }

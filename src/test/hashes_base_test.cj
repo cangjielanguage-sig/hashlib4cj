@@ -72,7 +72,6 @@ public abstract class HashesBaseTest {
 
             let h1: HashResult = hash.computeBytes(v)
             let h2: HashResult = hash2.computeBytes(v)
-
             @Expect(h1,h2)
         }
 
