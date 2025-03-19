@@ -328,21 +328,28 @@ public func convertUInt32sToBytesSwapOrder(
     var j: Int = 0
     for (_ in 0.._length) {
         let value: UInt32 = inputArray[_index]
-        result[j] = UInt8((value >> 24) & 0xFF)
+        result[j] = UInt8(value >> 24)
         j += 1
-        result[j] = UInt8((value >> 16) & 0xFF)
+        result[j] = UInt8(value >> 16)
         j += 1
-        result[j] = UInt8((value >> 8) & 0xFF)
+        result[j] = UInt8(value >> 8)
         j += 1
-        result[j] = UInt8(value & 0xFF)
+        result[j] = UInt8(value)
         j += 1
         _index += 1
     }
     return result
 }
 
-public func convertBytesToUInt32sSwapOrder(inputArray: Array<UInt8>, index: Int, length: Int): Array<UInt32> {
+public func convertBytesToUInt32sSwapOrder(
+    inputArray: Array<UInt8>,
+    index: Int,
+    length: Int
+): Array<UInt32> {
     // Check(inputArray, 1, 4, index, length)
+    if (inputArray.size == 0) {
+        return Array<UInt32>()
+    }
     var result: Array<UInt32> = Array<UInt32>(length / 4, repeat: 0)
     convertBytesToUInt32sSwapOrder(inputArray, index, length, result, 0)
     return result
