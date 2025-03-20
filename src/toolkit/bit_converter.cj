@@ -388,6 +388,43 @@ public func convertBytesToUInt32sSwapOrder(inputArray: Array<UInt8>, index: Int,
     }
 }
 
+@OverflowWrapping
+public func convertUInt64sToBytesSwapOrder(
+    inputArray: Array<UInt64>,
+    index!: Int = 0,
+    length!: Int = -1
+): Array<UInt8> {
+    var _length = length
+    if (length == -1) {
+        _length = inputArray.size
+    }
+    var _index = index
+    var result: Array<UInt8> = Array<UInt8>(_length * 8, repeat: 0)
+
+    var j: Int = 0
+    for (_ in 0.._length) {
+        let value: UInt64 = inputArray[_index]
+        result[j] = UInt8(value >> 56)
+        j += 1
+        result[j] = UInt8(value >> 48)
+        j += 1
+        result[j] = UInt8(value >> 40)
+        j += 1
+        result[j] = UInt8(value >> 32)
+        j += 1
+        result[j] = UInt8(value >> 24)
+        j += 1
+        result[j] = UInt8(value >> 16)
+        j += 1
+        result[j] = UInt8(value >> 8)
+        j += 1
+        result[j] = UInt8(value)
+        j += 1
+        _index += 1
+    }
+    return result
+}
+
 // public func convertBytesToUInt32s(a_in: Array<UInt8>, a_index: Int, a_length: Int): Array<UInt32> {
 //     var length = a_length
 //     if (a_length == -1) {
