@@ -254,7 +254,11 @@ public func convertFloat64sToBytes(inputArray: Array<Float64>): Array<Byte> {
 //     return arr
 // }
 
-public func convertBytesToUInt32s(inputArray: Array<UInt8>, index: Int, length: Int): Array<UInt32> {
+public func convertBytesToUInt32s(
+    inputArray: Array<UInt8>,
+    index: Int,
+    length: Int
+): Array<UInt32> {
     var size = length
     if (size == -1) {
         size = inputArray.size
@@ -277,6 +281,16 @@ public func convertBytesToUInt32s(inputArray: Array<UInt8>, index: Int, length: 
                 2]) << 16) | (UInt32(inputArray[byte_index + 3]) << 24)
     }
     return result
+}
+
+public func convertBytesToUInt32s(
+    inputArray: Array<UInt8>,
+    index: Int,
+    length: Int,
+    outputArray: Array<UInt32>
+): Unit {
+    //TODO Check
+    blockCopy(inputArray, index, outputArray, 0, length)
 }
 
 public func convertBytesToUInt32(bytes: Array<UInt8>, index: Int): UInt32 {

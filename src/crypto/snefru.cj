@@ -5,9 +5,9 @@ import hashlib4cj.toolkit.*
 
 public abstract class Snefru <: BlockHash & ICryptoNotBuildIn {
     //#region 常量定义
-    private static let s_shifts: Array<Int> = [16, 8, 16, 24]
+    private static let shifts: Array<Int> = [16, 8, 16, 24]
 
-    private static let s_boxes: Array<Array<UInt32>> = [
+    private static let boxes: Array<Array<UInt32>> = [
         [0x64F9001B, 0xFEDDCDF6, 0x7C8FF1E2, 0x11D71514, 0x8B8C18D3, 0xDDDF881E, 0x6EAB5056, 0x88CED8E1, 0x49148959,
             0x69C56FD5, 0xB7994F03, 0x0FBCEE3E, 0x3C264940, 0x21557E58, 0xE14B3FC2, 0x2E5CF591, 0xDCEFF8CE, 0x092A1648,
             0xBE812936, 0xFF7B0C6A, 0xD5251037, 0xAFA448F1, 0x7DAFC95A, 0x1EA69C3F, 0xA417ABE7, 0x5890E423, 0xB0CB70C0,
@@ -192,8 +192,8 @@ public abstract class Snefru <: BlockHash & ICryptoNotBuildIn {
         convertBytesToUInt32sSwapOrder(a_data, a_index, blockSize, work, state.size)
 
         for (i in 0..rounds) {
-            let sbox0 = s_boxes[i * 2]
-            let sbox1 = s_boxes[i * 2 + 1]
+            let sbox0 = boxes[i * 2]
+            let sbox1 = boxes[i * 2 + 1]
 
             for (j in 0..4) {
                 work[15] ^= sbox0[Int64(UInt8(work[0]))]
@@ -229,7 +229,7 @@ public abstract class Snefru <: BlockHash & ICryptoNotBuildIn {
                 work[14] ^= sbox1[Int64(UInt8(work[15]))]
                 work[0] ^= sbox1[Int64(UInt8(work[15]))]
 
-                let shift = s_shifts[j]
+                let shift = shifts[j]
 
                 for (k in 0..work.size) {
                     work[k] = (work[k] >> shift) | (work[k] << (32 - shift))
