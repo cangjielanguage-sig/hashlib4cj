@@ -403,6 +403,22 @@ public func convertBytesToUInt32sSwapOrder(inputArray: Array<UInt8>, index: Int,
 }
 
 @OverflowWrapping
+public func convertUInt64ToBytesSwapOrder(
+    input: UInt64,
+    output: Array<UInt8>,
+    index: Int
+): Unit {
+    output[index] = UInt8(input >> 56)
+    output[index + 1] = UInt8(input >> 48)
+    output[index + 2] = UInt8(input >> 40)
+    output[index + 3] = UInt8(input >> 32)
+    output[index + 4] = UInt8(input >> 24)
+    output[index + 5] = UInt8(input >> 16)
+    output[index + 6] = UInt8(input >> 8)
+    output[index + 7] = UInt8(input)
+}
+
+@OverflowWrapping
 public func convertUInt64sToBytesSwapOrder(
     inputArray: Array<UInt64>,
     index!: Int = 0,

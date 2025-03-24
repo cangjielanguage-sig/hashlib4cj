@@ -222,8 +222,6 @@ internal abstract class Tiger <: BlockHash & ICryptoNotBuildIn {
     public init(hashRounds: HashRounds) {
         super(24, 64)
         rounds = hashRounds.getNum()
-        //TODO 
-        //Initialize
     }
 
     protected override func getResult(): Array<UInt8> {

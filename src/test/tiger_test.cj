@@ -13,7 +13,7 @@ class TigerTest <: HashesBaseTest {
     }
     @TestCase
     func tiger4Rounds_test(): Unit {
-        testAll(Tiger4Rounds())
+        testAll(TigerRounds4())
     }
 
         @TestCase
