@@ -164,7 +164,7 @@ public class BitConverterTest {
     public func testConvertBytesToUInt32_LittleEndian(): Unit {
         let testData: UInt32 = 0x12345678
         let bytes: Array<UInt8> = [0x78, 0x56, 0x34, 0x12]
-        let result: UInt32 = convertBytesToUInt32(bytes, 0)
+        let result: UInt32 = convertBytesToUInt32(bytes)
         @Expect(result, testData)
     }
 
@@ -172,7 +172,7 @@ public class BitConverterTest {
     public func testConvertBytesToUInt32_LittleEndian_Boundary(): Unit {
         let testData: UInt32 = 0xFFFFFFFF
         let bytes: Array<UInt8> = [0xFF, 0xFF, 0xFF, 0xFF]
-        let result: UInt32 = convertBytesToUInt32(bytes, 0)
+        let result: UInt32 = convertBytesToUInt32(bytes, index:0)
         @Expect(result, testData)
     }
 
@@ -180,7 +180,7 @@ public class BitConverterTest {
     public func testConvertBytesToUInt32_LittleEndian_Zero(): Unit {
         let testData: UInt32 = 0
         let bytes: Array<UInt8> = [0x00, 0x00, 0x00, 0x00]
-        let result: UInt32 = convertBytesToUInt32(bytes, 0)
+        let result: UInt32 = convertBytesToUInt32(bytes)
         @Expect(result, testData)
     }
 

@@ -293,7 +293,7 @@ public func convertBytesToUInt32s(
     blockCopy(inputArray, index, outputArray, 0, length)
 }
 
-public func convertBytesToUInt32(bytes: Array<UInt8>, index: Int): UInt32 {
+public func convertBytesToUInt32(bytes: Array<UInt8>, index!: Int = 0): UInt32 {
     // Debug.Assert(index >= 0)
     // Debug.Assert(index + 4 <= bytes.Length)
     return (UInt32(bytes[index + 3]) << 24) | (UInt32(bytes[index + 2]) << 16) | (UInt32(bytes[index + 1]) << 8) |
