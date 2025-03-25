@@ -10,8 +10,14 @@ class Hash64Test <: HashesBaseTest {
     func murmur2_64_test(): Unit {
         testAll(Murmur2_64())
     }
+
     @TestCase
     func siphash_test(): Unit {
         testAll(SipHash())
+    }
+
+    @TestCase
+    func fnv64_test(): Unit {
+        testAll(FNV64())
     }
 }
