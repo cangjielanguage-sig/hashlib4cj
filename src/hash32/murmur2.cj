@@ -173,7 +173,7 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     // region 浮点数处理
     @OverflowWrapping
     public func computeFloat32Fast(data: Float32): Int32 {
-        return computeUInt32Fast(convertBytesToUInt32(getBytes(data), 0))
+        return computeUInt32Fast(convertBytesToUInt32(getBytes(data), index: 0))
     }
 
     @OverflowWrapping
@@ -403,7 +403,7 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
 
         for (item in data) {
             let bytes = getBytes(item)
-            let k = convertBytesToUInt32(bytes, 0)
+            let k = convertBytesToUInt32(bytes)
             transformUInt32Fast(k)
         }
 
@@ -445,7 +445,7 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
             getBytes(key)
         }
         set(value) {
-            key = convertBytesToUInt32(value, 0)
+            key = convertBytesToUInt32(value)
         }
     }
 
