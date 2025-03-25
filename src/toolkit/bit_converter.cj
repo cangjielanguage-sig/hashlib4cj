@@ -137,9 +137,19 @@ public func getBytes(value: Float64): Array<Byte> {
     return buffer
 }
 
-public func convertUInt64ToBytes(src: UInt64, dst: Array<UInt8>, index: Int64): Array<Byte> {
+public func convertUInt64ToBytes(
+    src: UInt64,
+    dst: Array<UInt8>,
+    index: Int64
+): Array<Byte> {
     getBytes(src).copyTo(dst, 0, index, 8)
     return dst
+}
+
+public func convertUInt64ToBytes(
+    src: UInt64
+): Array<Byte> {
+    convertUInt64ToBytes(src, Array<UInt8>(8, repeat: 0), 0)
 }
 
 public func convertRunesToBytes(inputArray: Array<Rune>): Array<Byte> {

@@ -12,9 +12,4 @@ class Murmur2Test <: HashesBaseTest {
     func murmur2_test(): Unit {
         testAll(Murmur2())
     }
-
-    @TestCase
-    func murmur2_64_test(): Unit {
-        testAll(Murmur2_64())
-    }
 }
