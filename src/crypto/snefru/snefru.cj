@@ -495,9 +495,9 @@ public abstract class Snefru <: BlockHash & ICryptoNotBuildIn {
     private let rounds: Int
 
     public init(_rounds: HashRounds, hashSize: HashSize) {
-        super(hashSize.getNum(), 64 - hashSize.getNum())
+        super(hashSize.getInt(), 64 - hashSize.getInt())
         rounds = _rounds.getNum()
-        state = Array<UInt32>(hashSize.getNum() / 4, repeat: 0)
+        state = Array<UInt32>(hashSize.getInt() / 4, repeat: 0)
         //TODO initialize()
     }
 

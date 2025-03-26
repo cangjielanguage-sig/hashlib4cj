@@ -26,7 +26,7 @@ public abstract class LuffaBase <: BlockHash & ICryptoNotBuildIn {
     public var ivLength: Int = 0
 
     public init(hashSize: HashSize) {
-        super(hashSize.getNum(), 32)
+        super(hashSize.getInt(), 32)
     }
 
     protected override func getResult(): Array<UInt8> {

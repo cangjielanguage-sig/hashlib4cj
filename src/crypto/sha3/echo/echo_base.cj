@@ -3,7 +3,7 @@ package hashlib4cj.crypto.sha3.echo
 import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
-public abstract class EchoBase <: BlockHash & ICryptoNotBuildIn {
+protected abstract class EchoBase <: BlockHash & ICryptoNotBuildIn {
     protected let T0: Array<UInt32> = [0xa56363c6, 0x847c7cf8, 0x997777ee, 0x8d7b7bf6, 0x0df2f2ff, 0xbd6b6bd6,
         0xb16f6fde, 0x54c5c591, 0x50303060, 0x03010102, 0xa96767ce, 0x7d2b2b56, 0x19fefee7, 0x62d7d7b5, 0xe6abab4d,
         0x9a7676ec, 0x45caca8f, 0x9d82821f, 0x40c9c989, 0x877d7dfa, 0x15fafaef, 0xeb5959b2, 0xc947478e, 0x0bf0f0fb,
@@ -128,7 +128,7 @@ public abstract class EchoBase <: BlockHash & ICryptoNotBuildIn {
     protected var lastBlock: Bool = false
 
     protected init(size: HashSize, blockSize: Int) {
-        super(size.getNum(), blockSize)
+        super(size.getInt(), blockSize)
         // TODO 寻找仓颉的解决方案 
         // super.initialize()
     }
@@ -173,7 +173,7 @@ public abstract class EchoBase <: BlockHash & ICryptoNotBuildIn {
         transformBytes(pad, 0, blockSize - buffer.position)
         processedBytes += UInt64(pad_len)
     }
-    //TODO 在工厂中再调用一次
+    
     public open override func initialize() {
         state.fill(0)
         lastBlock = false

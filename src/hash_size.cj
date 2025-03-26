@@ -8,7 +8,7 @@ public enum HashSize {
     | HashSize256
     | HashSize384
     | HashSize512
-    public func getNum(): Int64 {
+    public func getInt(): Int64 {
         match (this) {
             case HashSize128 => 16
             case HashSize160 => 20
