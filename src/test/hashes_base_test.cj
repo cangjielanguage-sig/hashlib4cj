@@ -348,6 +348,32 @@ public abstract class HashesBaseTest {
                 // areEqual(hashResult5, hashResult6, "${hash.name} stream is not equal")
                 @Expect(hashResult5, hashResult6)
             }
+            for (i in 2..2) {
+                let data = Array<Byte>(i * 13, repeat: 0)
+                random.nextUInt8s(data)
+
+                let stream = ByteBuffer(data)
+                let hashResult1 = hash.computeBytes(data)
+                let hashResult2 = hash.computeStream(stream, length: -1)
+                // areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+                @Expect(hashResult1, hashResult2)
+
+                let hashResult3 = hash.computeBytes(data.subArray(i, i * 7))
+                stream.seek(SeekPosition.Begin(i))
+                let hashResult4 = hash.computeStream(stream, length: i * 7)
+                //areEqual(hashResult3, hashResult4, "${hash.name} stream is not equal")
+                @Expect(hashResult3, hashResult4)
+
+                let hashResult5 = hash.computeBytes(data)
+                hash.initialize()
+                hash.transformBytes(data, i, i * 3)
+                stream.seek(SeekPosition.Begin(i * 3))
+                hash.transformStream(stream, length: i * 2)
+                hash.transformBytes(data, i * 5)
+                let hashResult6 = hash.transformFinal()
+                // areEqual(hashResult5, hashResult6, "${hash.name} stream is not equal")
+                @Expect(hashResult5, hashResult6)
+            }
 
             for (size in [1, 11, 63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1023, 1024, 1025, 4011, 64000,
                     66000, 250000, Hash.BUFFER_SIZE * 20 + 511]) {

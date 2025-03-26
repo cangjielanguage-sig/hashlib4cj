@@ -7,7 +7,7 @@ public abstract class KeccakBase <: BlockHash & ICryptoNotBuildIn {
     private var state: Array<UInt64> = Array<UInt64>(25, repeat: 0)
 
     public init(size: HashSize) {
-        super(size.getNum(), 200 - (size.getNum() * 2))
+        super(size.getInt(), 200 - (size.getInt() * 2))
         //TODO 初始化state
     }
 

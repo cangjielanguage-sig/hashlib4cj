@@ -146,9 +146,7 @@ public func convertUInt64ToBytes(
     return dst
 }
 
-public func convertUInt64ToBytes(
-    src: UInt64
-): Array<Byte> {
+public func convertUInt64ToBytes(src: UInt64): Array<Byte> {
     convertUInt64ToBytes(src, Array<UInt8>(8, repeat: 0), 0)
 }
 
@@ -324,6 +322,12 @@ public func convertBytesToUInt64(bytes: Array<UInt8>, index: Int): UInt64 {
         8) | UInt64(bytes[index])
 }
 
+public func convertBytesToUInt64SwapOrder(bytes: Array<UInt8>, index: Int): UInt64 {
+    return (UInt64(bytes[index]) << 56) | (UInt64(bytes[index + 1]) << 48) | (UInt64(bytes[index + 2]) << 40) | (UInt64(bytes[index +
+            3]) << 32) | (UInt64(bytes[index + 4]) << 24) | (UInt64(bytes[index + 5]) << 16) | (UInt64(bytes[index + 6]) <<
+        8) | UInt64(bytes[index + 7])
+}
+
 public func convertBytesToUInt64s(bytes: Array<UInt8>, inIndex: Int, length: Int, output: Array<UInt64>, outIndex: Int): Unit {
     //TODO debug check
     blockCopy(bytes, inIndex, output, outIndex * 8, length)
@@ -410,6 +414,14 @@ public func convertBytesToUInt32sSwapOrder(inputArray: Array<UInt8>, index: Int,
         _index += 4
         _length -= 4
     }
+}
+
+@OverflowWrapping
+public func convertBytesToUInt32SwapOrder(a_in: Array<Byte>, a_index: Int): UInt32 {
+    // Debug.assert(a_index >= 0)
+    // Debug.assert(a_index + 4 <= a_in.size)
+    return ((UInt32(a_in[a_index]) << 24) | (UInt32(a_in[a_index + 1]) << 16) | (UInt32(a_in[a_index + 2]) << 8) |
+        UInt32(a_in[a_index + 3]))
 }
 
 @OverflowWrapping
