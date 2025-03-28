@@ -91,9 +91,12 @@ public class BlockCopyTest {
     public func testBlockCopy_EmptySourceArray(): Unit {
         let srcArray: Array<Int32> = []
         let dstArray: Array<UInt8> = Array<UInt8>(0, repeat: 0)
-        @ExpectThrows({
-            blockCopy(srcArray, 0, dstArray, 0, 0)
-        })
+        let tempDst = dstArray.clone()
+        blockCopy(srcArray, 0, dstArray, 0, 0)
+        @Expect(dstArray, tempDst)
+        // @ExpectThrows({
+        //     blockCopy(srcArray, 0, dstArray, 0, 0)
+        // })
     }
 
     @TestCase

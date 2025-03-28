@@ -5,7 +5,8 @@ foreign func memcpy(dest: CPointer<Unit>, src: CPointer<Unit>, count: UIntNative
 public func blockCopy<T, U>(srcArray: Array<T>, srcOffset: Int, dstArray: Array<U>, dstOffset: Int, count: Int) where T <: CType,
     U <: CType {
     if (srcArray.size <= 0) {
-        throw IllegalArgumentException("Source array is empty")
+        // throw IllegalArgumentException("Source array is empty")
+        return dstArray
     }
 
     if (dstArray.size <= 0) {

@@ -1,4 +1,4 @@
-package hashlib4cj.hash_factory
+package hashlib4cj.hashfactory
 
 import hashlib4cj.crypto.Gost
 import hashlib4cj.IHash
