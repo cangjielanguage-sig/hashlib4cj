@@ -274,12 +274,12 @@ public func convertBytesToUInt32s(
 
     // 检查参数有效性
     if (index < 0 || index >= inputArray.size || size < 0 || index + size > inputArray.size) {
-        throw IllegalArgumentException("Invalid parameters")
+        throw IllegalArgumentException("Invalid parameters,index: ${index}, length: ${length}, inputArray.size: ${inputArray.size}.")
     }
 
     let resultLength = size / 4
     if (resultLength * 4 != size) {
-        throw IllegalArgumentException("a_length must be a multiple of 4")
+        throw IllegalArgumentException("length must be a multiple of 4")
     }
 
     let result: Array<UInt32> = Array<UInt32>(resultLength, repeat: 0)
