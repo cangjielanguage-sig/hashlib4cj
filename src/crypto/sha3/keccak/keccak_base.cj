@@ -3,7 +3,7 @@ package hashlib4cj.crypto.sha3.keccak
 import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
-public abstract class KeccakBase <: BlockHash & ICryptoNotBuildIn {
+internal abstract class KeccakBase <: BlockHash & ICryptoNotBuildIn {
     private var state: Array<UInt64> = Array<UInt64>(25, repeat: 0)
 
     public init(size: HashSize) {

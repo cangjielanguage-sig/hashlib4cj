@@ -2,14 +2,15 @@ package hashlib4cj.crypto.sha3.echo
 
 import hashlib4cj.*
 import hashlib4cj.toolkit.*
+
 public class Echo512 <: Echo256Base {
     public init() {
         super(HashSize512)
         initialize()
     }
 }
-
-public abstract class Echo512Base <: EchoBase {
+//TODO 修改填充
+internal abstract class Echo512Base <: EchoBase {
     public init(size: HashSize) {
         super(size, 128)
     }

@@ -428,54 +428,54 @@ public abstract class HashesBaseTest {
         }
     }
 
-    public func testKey(hash: IHash): Unit {
-        match (hash) {
-            case _hash: IHashWithKey =>
-                let keyLength = match (_hash.keyLength) {
+    public func testKey(inputHash: IHash): Unit {
+        match (inputHash) {
+            case hash: IHashWithKey =>
+                let keyLength = match (hash.keyLength) {
                     case Some(value) => value
                     case None => 251
                 }
                 let key: Array<Byte> = random.nextBytes(keyLength)
                 key[0] = 11
 
-                _hash.Key = key
-                @Expect(key, _hash.Key)
+                hash.Key = key
+                @Expect(key, hash.Key)
 
-                _hash.Key[0] = 12
-                @Expect(key, _hash.Key)
+                hash.Key[0] = 12
+                @Expect(key, hash.Key)
 
                 key[0] = 12
-                @Expect(key!=_hash.Key)
+                @Expect(key!=hash.Key)
 
                 key[0] = 11
-                @Expect(key, _hash.Key)
+                @Expect(key, hash.Key)
 
-                _hash.initialize()
-                @Expect(key, _hash.Key)
+                hash.initialize()
+                @Expect(key, hash.Key)
 
-                _hash.computeByte(56)
-                @Expect(key, _hash.Key)
+                hash.computeByte(56)
+                @Expect(key, hash.Key)
 
-                _hash.computeBytes(key)
-                @Expect(key, _hash.Key)
+                hash.computeBytes(key)
+                @Expect(key, hash.Key)
 
-                _hash.initialize()
-                _hash.transformBytes(key)
-                _hash.transformFinal()
-                @Expect(key, _hash.Key)
+                hash.initialize()
+                hash.transformBytes(key)
+                hash.transformFinal()
+                @Expect(key, hash.Key)
 
-                _hash.initialize()
-                _hash.transformBytes(key)
-                _hash.transformBytes(key)
-                let res1 = _hash.transformFinal()
+                hash.initialize()
+                hash.transformBytes(key)
+                hash.transformBytes(key)
+                let res1 = hash.transformFinal()
 
-                _hash.initialize()
-                _hash.transformBytes(key)
+                hash.initialize()
+                hash.transformBytes(key)
                 key[0] = 12
-                _hash.Key = key
+                hash.Key = key
                 key[0] = 11
-                _hash.transformBytes(key)
-                let res2 = _hash.transformFinal()
+                hash.transformBytes(key)
+                let res2 = hash.transformFinal()
                 // areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
                 @Expect(res1, res2)
             case _ => ()
