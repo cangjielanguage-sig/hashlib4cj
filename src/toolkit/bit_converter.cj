@@ -196,6 +196,16 @@ public func convertUInt64sToBytes(inputArray: Array<UInt64>, index: Int64, lengt
     return result
 }
 
+public func convertUInt32sToBytes(
+    inputArray: Array<UInt32>,
+    index!: Int64 = 0,
+    length!: Int64 = inputArray.size
+): Array<Byte> {
+    var result = Array<Byte>(length * 4, repeat: 0)
+    blockCopy(inputArray, index * 4, result, 0, length * 4)
+    return result
+}
+
 public func convertUInt8sToBytes(inputArray: Array<UInt8>): Array<Byte> {
     let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt8>()) * inputArray.size)
     ByteBuffer.write(inputArray)
@@ -211,13 +221,13 @@ public func convertUInt16sToBytes(inputArray: Array<UInt16>): Array<Byte> {
     return ByteBuffer.bytes()
 }
 
-public func convertUInt32sToBytes(inputArray: Array<UInt32>): Array<Byte> {
-    let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt32>()) * inputArray.size)
-    for (part in inputArray) {
-        ByteBuffer.write(getBytes(part))
-    }
-    return ByteBuffer.bytes()
-}
+// public func convertUInt32sToBytes(inputArray: Array<UInt32>): Array<Byte> {
+//     let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt32>()) * inputArray.size)
+//     for (part in inputArray) {
+//         ByteBuffer.write(getBytes(part))
+//     }
+//     return ByteBuffer.bytes()
+// }
 
 public func convertUInt64sToBytes(inputArray: Array<UInt64>): Array<Byte> {
     let ByteBuffer = ByteBuffer(Int64(sizeOf<UInt64>()) * inputArray.size)
@@ -274,7 +284,8 @@ public func convertBytesToUInt32s(
 
     // 检查参数有效性
     if (index < 0 || index >= inputArray.size || size < 0 || index + size > inputArray.size) {
-        throw IllegalArgumentException("Invalid parameters,index: ${index}, length: ${length}, inputArray.size: ${inputArray.size}.")
+        throw IllegalArgumentException(
+            "Invalid parameters,index: ${index}, length: ${length}, inputArray.size: ${inputArray.size}.")
     }
 
     let resultLength = size / 4

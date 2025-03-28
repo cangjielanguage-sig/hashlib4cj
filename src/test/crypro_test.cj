@@ -4,6 +4,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import hashlib4cj.crypto.sha3.blake.*
 import hashlib4cj.crypto.sha3.blue_midnight_wish.*
+import hashlib4cj.crypto.sha3.cube_hash.*
 
 @Test
 class CryptoTest <: HashesBaseTest {
@@ -45,5 +46,25 @@ class CryptoTest <: HashesBaseTest {
     @TestCase
     func crypto_sha3_blueMidnightWish512_test(): Unit {
         testAll(BlueMidnightWish512())
+    }
+
+    @TestCase
+    func crypto_sha3_cubeHash224_test(): Unit {
+        testAll(CubeHash224())
+    }
+
+    @TestCase
+    func crypto_sha3_cubeHash256_test(): Unit {
+        testAll(CubeHash256())
+    }
+
+    @TestCase
+    func crypto_sha3_cubeHash384_test(): Unit {
+        testAll(CubeHash384())
+    }
+
+    @TestCase
+    func crypto_sha3_cubeHash512_test(): Unit {
+        testAll(CubeHash512())
     }
 }
