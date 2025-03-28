@@ -1,7 +1,7 @@
 package hashlib4cj.hashfactory.crypto
 
 import hashlib4cj.crypto.sha3.echo.*
-import hashlib4cj.crypto.cube_hash.*
+import hashlib4cj.crypto.sha3.cube_hash.*
 import hashlib4cj.Hash
 
 public class SHA3 {

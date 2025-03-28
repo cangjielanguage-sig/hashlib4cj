@@ -1,4 +1,4 @@
-package hashlib4cj.crypto.cube_hash
+package hashlib4cj.crypto.sha3.cube_hash
 
 import hashlib4cj.*
 import hashlib4cj.toolkit.*

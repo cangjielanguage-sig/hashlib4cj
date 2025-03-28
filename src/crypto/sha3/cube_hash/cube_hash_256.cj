@@ -1,4 +1,4 @@
-package hashlib4cj.crypto.cube_hash
+package hashlib4cj.crypto.sha3.cube_hash
 
 public class CubeHash256 <: CubeHashBase {
     public init() {
