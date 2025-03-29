@@ -137,6 +137,7 @@ public abstract class HashesBaseTest {
         hash.transformByte(0xA3)
         let h4: HashResult = hash.transformFinal()
         @Expect(h3 != h4)
+        //arrayAreNotEqual(h3.getBytes(), h4.getBytes())
         if (hash is IFastHash32) {
             let fastHash: IFastHash32 = (hash as IFastHash32).getOrThrow()
             let fastList: ArrayList<() -> Unit> = ArrayList<() -> Unit>(
