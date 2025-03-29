@@ -52,9 +52,10 @@ public func arrayAreNotEqual<T>(expected: Array<T>, actual: Array<T>): Unit wher
     if (expected.size != actual.size) {
         return
     }
-    for (i in 0..expected.size where expected[i] == actual[i]) {
-        throw Exception("${expected[i]} is equal to ${actual[i]}")
+    for (i in 0..expected.size where expected[i] != actual[i]) {
+        return
     }
+    throw Exception("arrayAreEqual"+actual.toString())
 }
 
 public func arrayAreNotEqual<T>(expected: Array<T>, actual: Array<T>, messsage: String): Unit where T <: Equatable<T> & ToString {
