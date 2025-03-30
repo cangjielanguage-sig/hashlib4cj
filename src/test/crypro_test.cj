@@ -8,6 +8,7 @@ import hashlib4cj.crypto.sha3.cube_hash.*
 import hashlib4cj.crypto.sha3.groestl.*
 import hashlib4cj.crypto.sha3.jh.*
 import hashlib4cj.crypto.sha3.shabal.*
+import hashlib4cj.crypto.sha3.hamsi.*
 
 @Test
 class CryptoTest <: HashesBaseTest {
@@ -128,5 +129,24 @@ class CryptoTest <: HashesBaseTest {
     @TestCase
     func crypto_sha3_shabal512_test(): Unit {
         testAll(Shabal512())
+    }
+
+    @TestCase
+    func crypto_sha3_hamsi224_test(): Unit {
+        testAll(Hamsi224())
+    }
+
+    @TestCase
+    func crypto_sha3_hamsi256_test(): Unit {
+        testAll(Hamsi256())
+    }
+
+        @TestCase
+    func crypto_sha3_hamsi384_test(): Unit {
+        testAll(Hamsi384())
+    }
+        @TestCase
+    func crypto_sha3_hamsi512_test(): Unit {
+        testAll(Hamsi512())
     }
 }
