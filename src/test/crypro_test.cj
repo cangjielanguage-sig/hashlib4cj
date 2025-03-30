@@ -9,7 +9,7 @@ import hashlib4cj.crypto.sha3.groestl.*
 import hashlib4cj.crypto.sha3.jh.*
 import hashlib4cj.crypto.sha3.shabal.*
 import hashlib4cj.crypto.sha3.hamsi.*
-
+import hashlib4cj.crypto.sha3.simd.*
 @Test
 class CryptoTest <: HashesBaseTest {
     @TestCase
@@ -141,12 +141,33 @@ class CryptoTest <: HashesBaseTest {
         testAll(Hamsi256())
     }
 
-        @TestCase
+    @TestCase
     func crypto_sha3_hamsi384_test(): Unit {
         testAll(Hamsi384())
     }
-        @TestCase
+    @TestCase
     func crypto_sha3_hamsi512_test(): Unit {
         testAll(Hamsi512())
+    }
+
+
+    @TestCase
+    func crypto_sha3_simd224_test(): Unit {
+        testAll(SIMD224())
+    }
+
+        @TestCase
+    func crypto_sha3_simd256_test(): Unit {
+        testAll(SIMD256())
+    }
+
+        @TestCase
+    func crypto_sha3_simd384_test(): Unit {
+        testAll(SIMD384())
+    }
+
+        @TestCase
+    func crypto_sha3_simd512_test(): Unit {
+        testAll(SIMD512())
     }
 }
