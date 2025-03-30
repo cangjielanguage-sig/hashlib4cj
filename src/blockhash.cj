@@ -5,6 +5,7 @@ abstract class BlockHash <: Hash & IBlockHash {
     protected var processedBytes: UInt64
 
     protected init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = -1) {
+        //默认值可以调整
         super(hashSize, blockSize)
         buffer = HashBuffer(match (bufferSize) {
             case -1 => blockSize
@@ -14,7 +15,7 @@ abstract class BlockHash <: Hash & IBlockHash {
     }
 
     @OverflowWrapping
-    public override func transformBytes(
+    public override open func transformBytes(
         data: Array<UInt8>,
         index: Int,
         length: Int

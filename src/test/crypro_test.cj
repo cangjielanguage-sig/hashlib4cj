@@ -70,7 +70,22 @@ class CryptoTest <: HashesBaseTest {
     }
 
     @TestCase
+    func crypto_sha3_groestl224__test(): Unit {
+        testAll(Groestl224())
+    }
+
+    @TestCase
     func crypto_sha3_groestl256__test(): Unit {
         testAll(Groestl256())
+    }
+
+    @TestCase
+    func crypto_sha3_groestl384__test(): Unit {
+        testAll(Groestl384())
+    }
+
+    @TestCase
+    func crypto_sha3_groestl512__test(): Unit {
+        testAll(Groestl512())
     }
 }
