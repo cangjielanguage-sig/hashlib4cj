@@ -6,6 +6,7 @@ import hashlib4cj.crypto.sha3.blake.*
 import hashlib4cj.crypto.sha3.blue_midnight_wish.*
 import hashlib4cj.crypto.sha3.cube_hash.*
 import hashlib4cj.crypto.sha3.groestl.*
+import hashlib4cj.crypto.sha3.jh.*
 
 @Test
 class CryptoTest <: HashesBaseTest {
@@ -87,5 +88,25 @@ class CryptoTest <: HashesBaseTest {
     @TestCase
     func crypto_sha3_groestl512__test(): Unit {
         testAll(Groestl512())
+    }
+
+    @TestCase
+    func crypto_sha3_JH224__test(): Unit {
+        testAll(JH224())
+    }
+
+    @TestCase
+    func crypto_sha3_JH256__test(): Unit {
+        testAll(JH256())
+    }
+
+    @TestCase
+    func crypto_sha3_JH384__test(): Unit {
+        testAll(JH384())
+    }
+
+    @TestCase
+    func crypto_sha3_JH512__test(): Unit {
+        testAll(JH512())
     }
 }

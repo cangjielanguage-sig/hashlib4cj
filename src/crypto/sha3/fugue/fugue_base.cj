@@ -5,7 +5,7 @@ import hashlib4cj.toolkit.*
 
 internal abstract class FugueBase <: BlockHash & ICryptoNotBuildIn {
     protected var base: Int32 = 0
-    protected let state: Array<UInt32> = Array<UInt32>(36, repeat: 0)
+    protected var state: Array<UInt32> = Array<UInt32>(36, repeat: 0)
 
     public init(size: HashSize, blockSize: Int) {
         super(size.getInt(), blockSize, bufferSize: 4)
