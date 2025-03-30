@@ -6,6 +6,8 @@ import hashlib4cj.crypto.sha3.blake.*
 import hashlib4cj.crypto.sha3.blue_midnight_wish.*
 import hashlib4cj.crypto.sha3.cube_hash.*
 import hashlib4cj.crypto.sha3.groestl.*
+import hashlib4cj.crypto.sha3.jh.*
+import hashlib4cj.crypto.sha3.shabal.*
 
 @Test
 class CryptoTest <: HashesBaseTest {
@@ -70,7 +72,61 @@ class CryptoTest <: HashesBaseTest {
     }
 
     @TestCase
-    func crypto_sha3_groestl256__test(): Unit {
+    func crypto_sha3_groestl224_test(): Unit {
+        testAll(Groestl224())
+    }
+
+    @TestCase
+    func crypto_sha3_groestl256_test(): Unit {
         testAll(Groestl256())
+    }
+
+    @TestCase
+    func crypto_sha3_groestl384_test(): Unit {
+        testAll(Groestl384())
+    }
+
+    @TestCase
+    func crypto_sha3_groestl512_test(): Unit {
+        testAll(Groestl512())
+    }
+
+    @TestCase
+    func crypto_sha3_JH224_test(): Unit {
+        testAll(JH224())
+    }
+
+    @TestCase
+    func crypto_sha3_JH256_test(): Unit {
+        testAll(JH256())
+    }
+
+    @TestCase
+    func crypto_sha3_JH384_test(): Unit {
+        testAll(JH384())
+    }
+
+    @TestCase
+    func crypto_sha3_JH512_test(): Unit {
+        testAll(JH512())
+    }
+
+    @TestCase
+    func crypto_sha3_shabal224_test(): Unit {
+        testAll(Shabal224())
+    }
+    @TestCase
+    func crypto_sha3_shabal256_test(): Unit {
+        testAll(Shabal256())
+    }
+
+    @TestCase
+    func crypto_sha3_shabal384_test(): Unit {
+        testAll(Shabal384())
+    }
+
+    @TestCase
+    func crypto_sha3_shabal512_test(): Unit {
+        testAll(Shabal512())
     }
 }

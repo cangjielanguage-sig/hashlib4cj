@@ -129,13 +129,7 @@ internal abstract class EchoBase <: BlockHash & ICryptoNotBuildIn {
 
     protected init(size: HashSize, blockSize: Int) {
         super(size.getInt(), blockSize)
-        // TODO 寻找仓颉的解决方案 
-        // super.initialize()
     }
-    // public func GetEchoBase(size: HashSize, blockSize: Int): EchoBase {
-    //     initialize()
-    //     this
-    // }
 
     protected override func getResult(): Array<UInt8> {
         return convertUInt64sToBytes(state, 0, (hashSize + 7) / 8).slice(0, hashSize)
@@ -179,7 +173,4 @@ internal abstract class EchoBase <: BlockHash & ICryptoNotBuildIn {
         lastBlock = false
         super.initialize()
     }
-    // public static func update(): Unit {
-    //     Array<UInt64>(32, repeat: 0)
-    // }
 }
