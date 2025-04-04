@@ -352,49 +352,58 @@ public abstract class Hash <: IHash {
         let queue = BlockingQueue<Array<Byte>>()
         let readerSpawn = spawn {
             var total: Int64 = 0
-            while (true) {
-                var data = Array<Byte>(BUFFER_SIZE, repeat: 0)
-                let readed = dataStream.read(data)
-                if (readed == 0) {
-                    break
-                }
-
-                let chunk: Array<Byte>
-                if (length == -1) {
-                    chunk = data[0..readed]
-                } else {
-                    let remaining = length - total
-                    let cut = min(readed, remaining)
-                    chunk = data[0..cut]
-                    total += cut
-                    if (total >= length) {
+            try {
+                while (true) {
+                    var data = Array<Byte>(BUFFER_SIZE, repeat: 0)
+                    let readed = dataStream.read(data)
+                    if (readed == 0) {
                         break
                     }
+
+                    var chunk: Array<Byte>
+                    if (length == -1) {
+                        chunk = data[0..readed]
+                        queue.enqueue(chunk)
+                    } else {
+                        let remaining = length - total
+                        let cut = min(readed, remaining)
+                        chunk = data[0..cut]
+                        total += cut
+                        queue.enqueue(chunk)
+                        if (total >= length) {
+                            break
+                        }
+                    }
                 }
-                queue.enqueue(chunk)
+            } finally {
+                queue.enqueue(Array<Byte>())
             }
         }
+
         let hasherSpawn = spawn {
             let hash: Hash = this
             var total: Int64 = 0
-            while (true) {
+            var shouldExit = false
+            while (!shouldExit) {
                 match (queue.dequeue(Duration.second)) {
                     case Some(data) =>
-                        total += data.size
-                        if (length == -1 || total < length) {
-                            hash.transformBytes(data, 0, data.size)
+                        if (data.isEmpty()) {
+                            shouldExit = true
                         } else {
-                            var readed = data.size
-                            readed = readed - (total - length)
-                            hash.transformBytes(data, 0, readed)
+                            let remaining = match (length) {
+                                case -1 => data.size
+                                case _ => max(length - total, 0)
+                            }
+                            let toProcess = min(data.size, remaining)
+                            if (toProcess > 0) {
+                                hash.transformBytes(data, 0, toProcess)
+                                total += toProcess
+                            }
+                            if (length != -1 && total >= length) {
+                                shouldExit = true
+                            }
                         }
-                        match {
-                            case length == -1 && data.size != BUFFER_SIZE => break
-                            case total == length => break
-                            case data.size != BUFFER_SIZE => throw Exception("EndofStreamException")
-                            case _ => ()
-                        }
-                    case None => continue
+                    case None => ()
                 }
             }
         }
