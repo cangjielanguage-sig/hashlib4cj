@@ -5,14 +5,13 @@ import std.unittest.testmacro.*
 import hashlib4cj.hash32.*
 import hashlib4cj.*
 
-
 @Test
 class Hash32Test <: HashesBaseTest {
     @TestCase
     func test_hash32_ap(): Unit {
         testAll(AP())
     }
-    
+
     @TestCase
     func test_hash32_bernstein(): Unit {
         testAll(Bernstein())
@@ -67,7 +66,7 @@ class Hash32Test <: HashesBaseTest {
     func test_hash32_shiftandxor(): Unit {
         testAll(ShiftAndXor())
     }
-            @TestCase
+    @TestCase
     func test_hash32_murmur2(): Unit {
         testAll(Murmur2())
     }

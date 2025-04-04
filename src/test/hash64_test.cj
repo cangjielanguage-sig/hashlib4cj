@@ -14,6 +14,7 @@ class Hash64Test <: HashesBaseTest {
     func test_hash64_fnv64(): Unit {
         testAll(FNV64())
     }
+
     @TestCase
     func test_hash64_murmur2_64(): Unit {
         testAll(Murmur2_64())
