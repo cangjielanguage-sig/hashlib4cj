@@ -13,7 +13,7 @@ import hashlib4cj.crypto.sha3.simd.*
 import hashlib4cj.crypto.sha3.echo.*
 import hashlib4cj.crypto.sha3.keccak.*
 import hashlib4cj.crypto.sha3.luffa.*
-// import hashlib4cj.crypto.sha3.skein.*
+import hashlib4cj.crypto.ripemd.*
 import hashlib4cj.crypto.snefru.*
 import hashlib4cj.crypto.tiger.*
 import hashlib4cj.crypto.*
@@ -287,6 +287,30 @@ class CryptoTest <: HashesBaseTest {
         testAll(Whirlpool())
     }
 
+    @TestCase
+    func test_crypto_ripemd(): Unit {
+        testAll(RIPEMD())
+    }
+
+    @TestCase
+    func test_crypto_ripemd128(): Unit {
+        testAll(RIPEMD128())
+    }
+
+    @TestCase
+    func test_crypto_ripemd160(): Unit {
+        testAll(RIPEMD160())
+    }
+    
+    @TestCase
+    func test_crypto_ripemd256(): Unit {
+        testAll(RIPEMD256())
+    }
+
+    @TestCase
+    func test_crypto_ripemd320(): Unit {
+        testAll(RIPEMD320())
+    }
 
     // @TestCase
     // func test_crypto_skein_256(): Unit {
