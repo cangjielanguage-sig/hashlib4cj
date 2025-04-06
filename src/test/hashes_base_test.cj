@@ -264,6 +264,7 @@ public abstract class HashesBaseTest {
                 hash.transformAny(tempAny)
             }
             let res2 = hash.transformFinal()
+            @Expect(res1, res2)
             areEqual(res1, res2, "${hash.name},${i} multiple transforms with random data are not equal")
         }
     }
@@ -330,7 +331,7 @@ public abstract class HashesBaseTest {
                 let stream = ByteBuffer(data)
                 let hashResult1 = hash.computeBytes(data)
                 let hashResult2 = hash.computeStream(stream, length: -1)
-                // areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+                areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
                 @Expect(hashResult1, hashResult2)
 
                 let hashResult3 = hash.computeBytes(data.slice(i, i * 7))
@@ -357,7 +358,7 @@ public abstract class HashesBaseTest {
                 let stream = ByteBuffer(data)
                 let hashResult1 = hash.computeBytes(data)
                 let hashResult2 = hash.computeStream(stream, length: -1)
-                // areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
+                areEqual(hashResult1, hashResult2, "${hash.name} stream is not equal")
                 @Expect(hashResult1, hashResult2)
             }
 
