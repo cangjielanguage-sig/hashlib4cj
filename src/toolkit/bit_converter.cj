@@ -488,44 +488,70 @@ public func convertUInt64sToBytesSwapOrder(
     return result
 }
 
-// public func convertBytesToUInt32s(a_in: Array<UInt8>, a_index: Int, a_length: Int): Array<UInt32> {
-//     var length = a_length
-//     if (a_length == -1) {
-//         length = a_in.size
-//     }
+@OverflowWrapping
+public func convertBytesToUInt64sSwapOrder(
+    inputArray: Array<UInt8>,
+    index: Int,
+    length: Int
+): Array<UInt64> {
+    // 参数检查
+    if (inputArray.size == 0) {
+        return Array<UInt64>()
+    }
+    if (length % 8 != 0) {
+        throw Exception("Invalid length: must be multiple of 8")
+    }
+    
+    let size = length / 8
+    var result = Array<UInt64>(size, repeat: 0u64)
+    convertBytesToUInt64sSwapOrder(inputArray, index, length, result, 0)
+    return result
+}
 
-//     // 检查参数有效性
-//     if (a_index < 0 || a_index >= a_in.size || length < 0 || a_index + length > a_in.size) {
-//         throw IllegalArgumentException("Invalid parameters")
-//     }
+@OverflowWrapping
+public func convertBytesToUInt64sSwapOrder(
+    inputArray: Array<UInt8>,
+    indexIn: Int,
+    length: Int,
+    output: Array<UInt64>,
+    indexOut: Int
+): Unit {
+    // 参数校验
+    if (indexIn < 0 || indexIn + length > inputArray.size) {
+        throw Exception("Input index out of range")
+    }
+    if (indexOut < 0 || indexOut + (length / 8) > output.size) {
+        throw Exception("Output index out of range")
+    }
+    if (length % 8 != 0) {
+        throw Exception("Length must be multiple of 8")
+    }
 
-//     if (length % 4 != 0) {
-//         throw IllegalArgumentException("length must be a multiple of 4")
-//     }
+    var i = indexIn
+    var j = indexOut
+    let end = indexIn + length
+    
+    // 手动处理字节序
+    while (i < end) {
+        output[j] = convertBytesToUInt64SwapOrder(inputArray, i)
+        i += 8
+        j += 1
+    }
+}
 
-//     let result_length = length / 4
-//     let result: Array<UInt32> = Array<UInt32>(result_length, repeat: 0)
-//     convertBytesToUInts(a_in, a_index, length, result)
-//     return result
-// }
-
-// public func convertBytesToUInts(a_in: Array<UInt8>, a_index: Int, a_length: Int, a_out: Array<UInt32>): Unit {
-//     // 检查参数有效性
-//     if (a_index < 0 || a_index >= a_in.size || a_length < 0 || a_index + a_length > a_in.size) {
-//         throw IllegalArgumentException("Invalid parameters")
+// @OverflowWrapping
+// public func convertBytesToUInt64SwapOrder(bytes: Array<UInt8>, index: Int): UInt64 {
+//     // 边界检查
+//     if (index < 0 || index + 8 > bytes.size) {
+//         throw Exception("Index out of range")
 //     }
-
-//     if (a_length % 4 != 0) {
-//         throw IllegalArgumentException("a_length must be a multiple of 4")
-//     }
-
-//     if (a_out.size != a_length / 4) {
-//         throw IllegalArgumentException("a_out size mismatch")
-//     }
-
-//     for (i in 0..a_out.size) {
-//         let byte_index = a_index + i * 4
-//         a_out[i] = UInt32(a_in[byte_index]) | (UInt32(a_in[byte_index + 1]) << 8) | (UInt32(a_in[byte_index + 2]) << 16) |
-//             (UInt32(a_in[byte_index + 3]) << 24)
-//     }
+    
+//     return (UInt64(bytes[index]) << 56) |
+//            (UInt64(bytes[index + 1]) << 48) |
+//            (UInt64(bytes[index + 2]) << 40) |
+//            (UInt64(bytes[index + 3]) << 32) |
+//            (UInt64(bytes[index + 4]) << 24) |
+//            (UInt64(bytes[index + 5]) << 16) |
+//            (UInt64(bytes[index + 6]) << 8) |
+//            UInt64(bytes[index + 7])
 // }

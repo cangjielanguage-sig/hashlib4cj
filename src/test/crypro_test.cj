@@ -282,6 +282,11 @@ class CryptoTest <: HashesBaseTest {
         testAll(RadioGatun64())
     }
 
+    @TestCase
+    func test_crypto_whirlpool(): Unit {
+        testAll(Whirlpool())
+    }
+
 
     // @TestCase
     // func test_crypto_skein_256(): Unit {
