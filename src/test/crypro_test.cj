@@ -13,6 +13,7 @@ import hashlib4cj.crypto.sha3.simd.*
 import hashlib4cj.crypto.sha3.echo.*
 import hashlib4cj.crypto.sha3.keccak.*
 import hashlib4cj.crypto.sha3.luffa.*
+import hashlib4cj.crypto.sha3.skein.*
 import hashlib4cj.crypto.snefru.*
 import hashlib4cj.crypto.tiger.*
 import hashlib4cj.crypto.*
@@ -265,4 +266,13 @@ class CryptoTest <: HashesBaseTest {
     func test_crypto_tiger2(): Unit {
         testAll(Tiger2())
     }
+
+    @TestCase
+    func test_crypto_panama(): Unit {
+        testAll(Panama())
+    }
+    // @TestCase
+    // func test_crypto_skein_256(): Unit {
+    //     testMultipleTransformsWithRandomData(Skein256())
+    // }
 }
