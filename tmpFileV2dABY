@@ -1,0 +1,38 @@
+{"tag":1,"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"step":0,"startTime":"2025-04-07T05:47:56.436403499+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"lifecycle":0},"info":{"test":0},"startTime":1743976076436478192,"checksPassed":0,"duration":8738,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"BeforeAll","isBench":false},"renderOptions":{"baseline":null},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blake224","isBench":false},"startTime":"2025-04-07T05:47:56.436552511+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"args":null,"seed":1743976076436541490,"step":0,"reduction":0},"info":{"test":2},"startTime":1743976076436575140,"checksPassed":456,"duration":340007808,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blake224","isBench":false},"renderOptions":{"baseline":null,"conversionTable":{"left":[1,1000,1000000,1000000000],"right":["ns","us","ms","s"]},"name":"Duration","textDescription":"Measures execution time using std.time.DateTime"},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blake256","isBench":false},"startTime":"2025-04-07T05:47:56.776739202+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"args":null,"seed":1743976076776726951,"step":0,"reduction":0},"info":{"test":2},"startTime":1743976076776765904,"checksPassed":456,"duration":272726848,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blake256","isBench":false},"renderOptions":{"baseline":null,"conversionTable":{"left":[1,1000,1000000,1000000000],"right":["ns","us","ms","s"]},"name":"Duration","textDescription":"Measures execution time using std.time.DateTime"},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blake384","isBench":false},"startTime":"2025-04-07T05:47:57.049603767+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"args":null,"seed":1743976077049595450,"step":0,"reduction":0},"info":{"test":2},"startTime":1743976077049632169,"checksPassed":648,"duration":212527088,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blake384","isBench":false},"renderOptions":{"baseline":null,"conversionTable":{"left":[1,1000,1000000,1000000000],"right":["ns","us","ms","s"]},"name":"Duration","textDescription":"Measures execution time using std.time.DateTime"},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blake512","isBench":false},"startTime":"2025-04-07T05:47:57.262267445+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"args":null,"seed":1743976077262259929,"step":0,"reduction":0},"info":{"test":2},"startTime":1743976077262290315,"checksPassed":648,"duration":207240061,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blake512","isBench":false},"renderOptions":{"baseline":null,"conversionTable":{"left":[1,1000,1000000,1000000000],"right":["ns","us","ms","s"]},"name":"Duration","textDescription":"Measures execution time using std.time.DateTime"},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blueMidnightWish224","isBench":false},"startTime":"2025-04-07T05:47:57.469631834+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"args":null,"seed":1743976077469624592,"step":0,"reduction":0},"info":{"test":2},"startTime":1743976077469653333,"checksPassed":456,"duration":370142932,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blueMidnightWish224","isBench":false},"renderOptions":{"baseline":null,"conversionTable":{"left":[1,1000,1000000,1000000000],"right":["ns","us","ms","s"]},"name":"Duration","textDescription":"Measures execution time using std.time.DateTime"},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blueMidnightWish256","isBench":false},"startTime":"2025-04-07T05:47:57.839922908+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"args":null,"seed":1743976077839914571,"step":0,"reduction":0},"info":{"test":2},"startTime":1743976077839954676,"checksPassed":456,"duration":397199256,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blueMidnightWish256","isBench":false},"renderOptions":{"baseline":null,"conversionTable":{"left":[1,1000,1000000,1000000000],"right":["ns","us","ms","s"]},"name":"Duration","textDescription":"Measures execution time using std.time.DateTime"},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blueMidnightWish384","isBench":false},"startTime":"2025-04-07T05:47:58.23727891+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"args":null,"seed":1743976078237269587,"step":0,"reduction":0},"info":{"test":2},"startTime":1743976078237314750,"checksPassed":456,"duration":368368563,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blueMidnightWish384","isBench":false},"renderOptions":{"baseline":null,"conversionTable":{"left":[1,1000,1000000,1000000000],"right":["ns","us","ms","s"]},"name":"Duration","textDescription":"Measures execution time using std.time.DateTime"},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blueMidnightWish512","isBench":false},"startTime":"2025-04-07T05:47:58.60579061+08:00"}
+	<-%#&->	
+{"tag":2,"stepResult":{"subResults":[{"stepKind":{"args":null,"seed":1743976078605782816,"step":0,"reduction":0},"info":{"test":2},"startTime":1743976078605820659,"checksPassed":648,"duration":212401083,"kind":"step"}],"id":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_blueMidnightWish512","isBench":false},"renderOptions":{"baseline":null,"conversionTable":{"left":[1,1000,1000000,1000000000],"right":["ns","us","ms","s"]},"name":"Duration","textDescription":"Measures execution time using std.time.DateTime"},"kind":"case"}}
+	<-%#&->	
+{"tag":0,"caseId":{"suiteId":{"groupName":"hashlib4cj.test","suiteName":"CryptoTest"},"caseName":"test_crypto_sha3_cubeHash224","isBench":false},"startTime":"2025-04-07T05:47:58.818344755+08:00"}
+	<-%#&->	
