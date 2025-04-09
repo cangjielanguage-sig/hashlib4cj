@@ -8,15 +8,15 @@ public class Murmur2_64 <: MultipleTransformNonBlock & IHash64 & IHashWithKey {
     protected let M: UInt64 = 0xC6A4A7935BD1E995
     protected let R: Int = 47
 
-    private var _key: UInt32 = KEY
-    private var _workingKey: ?UInt32 = None
+    private var key: UInt32 = KEY
+    private var workingKey: ?UInt32 = None
 
     public init() {
         super(8, 8)
     }
 
     public override func initialize() {
-        _workingKey = _key
+        workingKey = key
         super.initialize()
     }
 
@@ -28,7 +28,7 @@ public class Murmur2_64 <: MultipleTransformNonBlock & IHash64 & IHashWithKey {
             return HashResult(UInt64(0))
         }
 
-        var h = UInt64(_workingKey.getOrThrow()) ^ UInt64(length)
+        var h = UInt64(workingKey.getOrThrow()) ^ UInt64(length)
         var current_index = 0
 
         while (length >= 8) {
@@ -99,10 +99,10 @@ public class Murmur2_64 <: MultipleTransformNonBlock & IHash64 & IHashWithKey {
 
     public mut prop Key: Array<Byte> {
         get() {
-            return getBytes(_key)
+            return getBytes(key)
         }
         set(value) {
-            _key = convertBytesToUInt32(value)
+            key = convertBytesToUInt32(value)
         }
     }
 
