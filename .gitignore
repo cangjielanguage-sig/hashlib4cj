@@ -5,3 +5,4 @@ cjpm.lock
 .idea/
 *.macrocall
 test_data/
+tree.txt
