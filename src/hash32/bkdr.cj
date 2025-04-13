@@ -23,11 +23,11 @@ public class BKDR <: Hash & IHash32 & IBlockHash {
         if (index < 0 || length < 0 || index + length > bytes.size || index + length < 0) {
             throw Exception("Invalid index or length")
         }
-        var _index = index
+        var i = index
         for (_ in 0..length) {
-            let temp = UInt64(bkdrHash) * seed + UInt64(bytes[_index])
+            let temp = UInt64(bkdrHash) * seed + UInt64(bytes[i])
             bkdrHash = UInt32(temp & 0xFFFFFFFF)
-            _index++
+            i++
         }
         // try {
 

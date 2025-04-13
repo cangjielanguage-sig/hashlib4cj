@@ -324,7 +324,7 @@ public abstract class HashesBaseTest {
     public func testHashStream(hash: IHash, blockSize: Int64): Unit {
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
             //HACK 一个循环以上的测试，是否能够完成测试存疑
-            for (i in 1..2) {
+            for (i in 0..2) {
                 let data = Array<Byte>(i * 13, repeat: 0)
                 random.nextUInt8s(data)
 
@@ -465,7 +465,7 @@ public abstract class HashesBaseTest {
         }
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
             //HACK 一个循环以上的测试，是否能够完成测试存疑
-            for (i in 2..2) {
+            for (i in 0..2) {
                 let tempData = Array<Byte>(i * 13, repeat: 0)
                 random.nextUInt8s(tempData)
                 try (tempFile = File(filePath, Write)) {
