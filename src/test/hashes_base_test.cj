@@ -11,6 +11,7 @@ import hashlib4cj.toolkit.*
 import std.io.*
 import std.fs.*
 import std.reflect.*
+import encoding.hex.*
 
 @TestTemplate
 public abstract class HashesBaseTest {
@@ -45,27 +46,27 @@ public abstract class HashesBaseTest {
         )
     }
 
-    public func testAll(hash: Hash): Unit {
+    public func testAll(hash: IHash): Unit {
         testHashSize(hash)
         testInitialization(hash)
         testComputeforms(hash)
         testHashResult(hash)
         testMultipleTransformsWithRandomData(hash)
-
         testHashStream(hash, 26)
         testHashStream(hash, Hash.BUFFER_SIZE)
-        //testAgainstTestFile(hash)
+        testAgainstTestFile(hash)
         testHashFile(hash, 26)
         testHashFile(hash, Hash.BUFFER_SIZE)
         testFastHash32(hash)
         testKey(hash)
     }
 
-    protected func testHashSize(hash: Hash): Unit {
+    protected func testHashSize(hash: IHash): Unit {
         @Expect(hash.hashSize, hash.computeBytes(Array<Byte>(0, repeat: 0)).getBytes().size)
     }
 
-    protected func testInitialization(hash: Hash) {
+    protected func testInitialization(iHash: IHash) {
+        let hash = (iHash as Hash).getOrThrow()
         for (i in 0..(hash.blockSize * 3 + 1)) {
             let hash2 = (ClassTypeInfo.of(hash).construct([]) as Hash).getOrThrow()
             let v: Array<Byte> = random.nextBytes(i)
@@ -324,7 +325,7 @@ public abstract class HashesBaseTest {
     public func testHashStream(hash: IHash, blockSize: Int64): Unit {
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
             //HACK 一个循环以上的测试，是否能够完成测试存疑
-            for (i in 1..2) {
+            for (i in 0..2) {
                 let data = Array<Byte>(i * 13, repeat: 0)
                 random.nextUInt8s(data)
 
@@ -404,58 +405,111 @@ public abstract class HashesBaseTest {
         }
     }
 
-    public func testKey(inputHash: IHash): Unit {
-        match (inputHash) {
-            case hash: IHashWithKey =>
-                let keyLength = match (hash.keyLength) {
+    public func testKey(hash: IHash): Unit {
+        ifSome(
+            hash as IHashWithKey,
+            {
+                keyedHash =>
+                let keyLength = match (keyedHash.keyLength) {
                     case Some(value) => value
                     case None => 251
                 }
                 let key: Array<Byte> = random.nextBytes(keyLength)
                 key[0] = 11
 
-                hash.Key = key
-                @Expect(key, hash.Key)
+                keyedHash.Key = key
+                @Expect(key, keyedHash.Key)
 
-                hash.Key[0] = 12
-                @Expect(key, hash.Key)
+                keyedHash.Key[0] = 12
+                @Expect(key, keyedHash.Key)
 
                 key[0] = 12
-                @Expect(key!=hash.Key)
+                @Expect(key!=keyedHash.Key)
 
                 key[0] = 11
-                @Expect(key, hash.Key)
+                @Expect(key, keyedHash.Key)
 
-                hash.initialize()
-                @Expect(key, hash.Key)
+                keyedHash.initialize()
+                @Expect(key, keyedHash.Key)
 
-                hash.computeByte(56)
-                @Expect(key, hash.Key)
+                keyedHash.computeByte(56)
+                @Expect(key, keyedHash.Key)
 
-                hash.computeBytes(key)
-                @Expect(key, hash.Key)
+                keyedHash.computeBytes(key)
+                @Expect(key, keyedHash.Key)
 
-                hash.initialize()
-                hash.transformBytes(key)
-                hash.transformFinal()
-                @Expect(key, hash.Key)
+                keyedHash.initialize()
+                keyedHash.transformBytes(key)
+                keyedHash.transformFinal()
+                @Expect(key, keyedHash.Key)
 
-                hash.initialize()
-                hash.transformBytes(key)
-                hash.transformBytes(key)
-                let res1 = hash.transformFinal()
+                keyedHash.initialize()
+                keyedHash.transformBytes(key)
+                keyedHash.transformBytes(key)
+                let res1 = keyedHash.transformFinal()
 
-                hash.initialize()
-                hash.transformBytes(key)
+                keyedHash.initialize()
+                keyedHash.transformBytes(key)
                 key[0] = 12
-                hash.Key = key
+                keyedHash.Key = key
                 key[0] = 11
-                hash.transformBytes(key)
-                let res2 = hash.transformFinal()
+                keyedHash.transformBytes(key)
+                let res2 = keyedHash.transformFinal()
                 // areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
                 @Expect(res1, res2)
-            case _ => ()
-        }
+            }
+        )
+        // match (inputHash) {
+        //     case hash: IHashWithKey =>
+        //         let keyLength = match (hash.keyLength) {
+        //             case Some(value) => value
+        //             case None => 251
+        //         }
+        //         let key: Array<Byte> = random.nextBytes(keyLength)
+        //         key[0] = 11
+
+        //         hash.Key = key
+        //         @Expect(key, hash.Key)
+
+        //         hash.Key[0] = 12
+        //         @Expect(key, hash.Key)
+
+        //         key[0] = 12
+        //         @Expect(key!=hash.Key)
+
+        //         key[0] = 11
+        //         @Expect(key, hash.Key)
+
+        //         hash.initialize()
+        //         @Expect(key, hash.Key)
+
+        //         hash.computeByte(56)
+        //         @Expect(key, hash.Key)
+
+        //         hash.computeBytes(key)
+        //         @Expect(key, hash.Key)
+
+        //         hash.initialize()
+        //         hash.transformBytes(key)
+        //         hash.transformFinal()
+        //         @Expect(key, hash.Key)
+
+        //         hash.initialize()
+        //         hash.transformBytes(key)
+        //         hash.transformBytes(key)
+        //         let res1 = hash.transformFinal()
+
+        //         hash.initialize()
+        //         hash.transformBytes(key)
+        //         key[0] = 12
+        //         hash.Key = key
+        //         key[0] = 11
+        //         hash.transformBytes(key)
+        //         let res2 = hash.transformFinal()
+        //         // areEqual(res1, res2, "${hash.name} computeAny and computeBytes are not equal")
+        //         @Expect(res1, res2)
+        //     case _ => ()
+        // }
     }
 
     public func testHashFile(hash: IHash, blockSize: Int64): Unit {
@@ -465,7 +519,7 @@ public abstract class HashesBaseTest {
         }
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
             //HACK 一个循环以上的测试，是否能够完成测试存疑
-            for (i in 2..2) {
+            for (i in 0..2) {
                 let tempData = Array<Byte>(i * 13, repeat: 0)
                 random.nextUInt8s(tempData)
                 try (tempFile = File(filePath, Write)) {
@@ -543,101 +597,115 @@ public abstract class HashesBaseTest {
             remove(filePath)
         }
     }
+    public func testAgainstTestFile(hash: IHash) {
+        let testData = TestDataProvider.loadFile(hash)
+        for (i in 0..testData.count) {
+            let outputArray = toHexString(testData.getHash(i)).toAsciiUpper()
+            if (testData.getRepeat(i) != 1) {
+                continue
+            }
+            ifSome(hash as IWithKey, {v => v.Key = testData.getKey(i)})
+            @Expect(outputArray, hash.computeBytes(testData.getData(i)).toString())
+        }
+    }
 
     public func testFastHash32(hash: IHash): Unit {
-        match (hash) {
-            case _fastHash: IFastHash32 => for (i in 0..10) {
-                // Bytes测试
-                var data1: Array<Byte> = random.nextBytes(
-                    match (i) {
+        ifSome(
+            hash as IFastHash32,
+            {
+                fastHash => for (i in 0..10) {
+                    // Bytes测试
+                    var data1: Array<Byte> = random.nextBytes(
+                        match (i) {
+                            case 0 => 0
+                            case _ => Int64(random.nextUInt32() % 200)
+                        })
+                    let res1 = fastHash.computeBytesFast(data1)
+                    let res2 = hash.computeBytes(data1)
+                    @Expect(res1, res2.getInt32())
+
+                    // UInt32测试
+                    let data2 = random.nextUInt32()
+                    let res3 = fastHash.computeUInt32Fast(data2)
+                    let res4 = hash.computeUInt32(data2)
+                    @Expect(res3, res4.getInt32())
+
+                    // Byte测试
+                    let data3 = random.nextUInt8()
+                    let res5 = fastHash.computeByteFast(data3)
+                    let res6 = hash.computeByte(data3)
+                    @Expect(res5, res6.getInt32())
+
+                    // Int32测试
+                    let data4 = random.nextInt32()
+                    let res7 = fastHash.computeInt32Fast(data4)
+                    let res8 = hash.computeInt32(data4)
+                    @Expect(res7, res8.getInt32())
+
+                    // Float64测试
+                    let data5 = random.nextFloat64()
+                    let res9 = fastHash.computeFloat64Fast(data5)
+                    let res10 = hash.computeFloat64(data5)
+                    @Expect(res9, res10.getInt32())
+
+                    // Int64测试
+                    let data6 = random.nextInt64()
+                    let res11 = fastHash.computeInt64Fast(data6)
+                    let res12 = hash.computeInt64(data6)
+                    @Expect(res11, res12.getInt32())
+
+                    // 数组类测试模板
+                    func testArray<T>(gen: (Int) -> Array<T>, fast: (Array<T>) -> Int32,
+                        normal: (Array<T>) -> HashResult) {
+                        let arr = gen(match (i) {
+                            case 0 => 0
+                            case _ => Int64(random.nextUInt32() % 200)
+                        })
+
+                        @Expect(fast(arr), normal(arr).getInt32())
+                    }
+                    // let arr = random.nextUInt32s(match (i) {
+                    //     case 0 => 0
+                    //     case _ => Int64(random.nextUInt32() % 200)
+                    // })
+                    // let res14 = _fastHash.computeUInt32sFast(arr)
+                    // let res15 = hash.computeUInt32s(arr)
+                    // println("这是第"+i.toString())
+                    // println("arr:"+arr.toString())
+                    // println("res14:"+res14.toString())
+                    // println("res15:"+res15.getInt32().toString())
+                    // @Expect(res14, res15.getInt32())
+
+                    // // UInt32数组
+                    testArray(
+                        random.nextUInt32s,
+                        fastHash.computeUInt32sFast,
+                        hash.computeUInt32s
+                    )
+
+                    // Float32数组
+                    testArray(
+                        random.nextFloat32s,
+                        fastHash.computeFloat32sFast,
+                        hash.computeFloat32s
+                    )
+
+                    //字符串测试
+                    let strData = random.nextString(match (i) {
                         case 0 => 0
                         case _ => Int64(random.nextUInt32() % 200)
                     })
-                let res1 = _fastHash.computeBytesFast(data1)
-                let res2 = hash.computeBytes(data1)
-                @Expect(res1, res2.getInt32())
+                    let res13 = fastHash.computeStringFast(strData)
+                    let res14 = hash.computeStringUTF8(strData)
+                    @Expect(res13, res14.getInt32())
 
-                // UInt32测试
-                let data2 = random.nextUInt32()
-                let res3 = _fastHash.computeUInt32Fast(data2)
-                let res4 = hash.computeUInt32(data2)
-                @Expect(res3, res4.getInt32())
-
-                // Byte测试
-                let data3 = random.nextUInt8()
-                let res5 = _fastHash.computeByteFast(data3)
-                let res6 = hash.computeByte(data3)
-                @Expect(res5, res6.getInt32())
-
-                // Int32测试
-                let data4 = random.nextInt32()
-                let res7 = _fastHash.computeInt32Fast(data4)
-                let res8 = hash.computeInt32(data4)
-                @Expect(res7, res8.getInt32())
-
-                // Float64测试
-                let data5 = random.nextFloat64()
-                let res9 = _fastHash.computeFloat64Fast(data5)
-                let res10 = hash.computeFloat64(data5)
-                @Expect(res9, res10.getInt32())
-
-                // Int64测试
-                let data6 = random.nextInt64()
-                let res11 = _fastHash.computeInt64Fast(data6)
-                let res12 = hash.computeInt64(data6)
-                @Expect(res11, res12.getInt32())
-
-                // 数组类测试模板
-                func testArray<T>(gen: (Int) -> Array<T>, fast: (Array<T>) -> Int32, normal: (Array<T>) -> HashResult) {
-                    let arr = gen(match (i) {
-                        case 0 => 0
-                        case _ => Int64(random.nextUInt32() % 200)
-                    })
-
-                    @Expect(fast(arr), normal(arr).getInt32())
+                    // Rune测试
+                    let runeData = random.nextRune()
+                    let res15 = fastHash.computeRuneFast(runeData)
+                    let res16 = hash.computeRune(runeData)
+                    @Expect(res15, res16.getInt32())
                 }
-                // let arr = random.nextUInt32s(match (i) {
-                //     case 0 => 0
-                //     case _ => Int64(random.nextUInt32() % 200)
-                // })
-                // let res14 = _fastHash.computeUInt32sFast(arr)
-                // let res15 = hash.computeUInt32s(arr)
-                // println("这是第"+i.toString())
-                // println("arr:"+arr.toString())
-                // println("res14:"+res14.toString())
-                // println("res15:"+res15.getInt32().toString())
-                // @Expect(res14, res15.getInt32())
-
-                // // UInt32数组
-                testArray(
-                    random.nextUInt32s,
-                    _fastHash.computeUInt32sFast,
-                    hash.computeUInt32s
-                )
-
-                // Float32数组
-                testArray(
-                    random.nextFloat32s,
-                    _fastHash.computeFloat32sFast,
-                    hash.computeFloat32s
-                )
-
-                //字符串测试
-                let strData = random.nextString(match (i) {
-                    case 0 => 0
-                    case _ => Int64(random.nextUInt32() % 200)
-                })
-                let res13 = _fastHash.computeStringFast(strData)
-                let res14 = hash.computeStringUTF8(strData)
-                @Expect(res13, res14.getInt32())
-
-                // Rune测试
-                let runeData = random.nextRune()
-                let res15 = _fastHash.computeRuneFast(runeData)
-                let res16 = hash.computeRune(runeData)
-                @Expect(res15, res16.getInt32())
             }
-            case _ => ()
-        }
+        )
     }
 }

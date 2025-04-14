@@ -425,4 +425,5 @@ public abstract class Hash <: IHash {
         }
         transformBytes(data, index, length)
     }
+    
 }
