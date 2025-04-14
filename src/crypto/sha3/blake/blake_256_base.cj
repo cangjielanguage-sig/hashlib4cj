@@ -4,16 +4,12 @@ import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
 internal abstract class Blake256Base <: BlakeBase {
-    //#region 常量定义
     private static let initialState256: Array<UInt32> = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F,
         0x9B05688C, 0x1F83D9AB, 0x5BE0CD19]
-
     private static let initialState224: Array<UInt32> = [0xC1059ED8, 0x367CD507, 0x3070DD17, 0xF70E5939, 0xFFC00B31,
         0x68581511, 0x64F98FA7, 0xBEFA4FA4]
-    //#endregion
-
     private var state: Array<UInt32> = Array<UInt32>(8, repeat: 0)
-
+    
     public init(hashSize: HashSize) {
         super(hashSize, 64)
     }

@@ -275,21 +275,21 @@ public func convertFloat64sToBytes(inputArray: Array<Float64>): Array<Byte> {
 public func convertBytesToUInt32s(
     inputArray: Array<UInt8>,
     index: Int,
-    length: Int
+    length!: Int = inputArray.size
 ): Array<UInt32> {
-    var size = length
-    if (size == -1) {
-        size = inputArray.size
-    }
+    // var length = length
+    // if (length == -1) {
+    //     length = inputArray.size
+    // }
 
     // 检查参数有效性
-    if (index < 0 || index >= inputArray.size || size < 0 || index + size > inputArray.size) {
+    if (index < 0 || index >= inputArray.size || length < 0 || index + length > inputArray.size) {
         throw IllegalArgumentException(
             "Invalid parameters,index: ${index}, length: ${length}, inputArray.size: ${inputArray.size}.")
     }
 
-    let resultLength = size / 4
-    if (resultLength * 4 != size) {
+    let resultLength = length / 4
+    if (resultLength * 4 != length) {
         throw IllegalArgumentException("length must be a multiple of 4")
     }
 
@@ -355,17 +355,17 @@ public func convertBytesToUInt64s(bytes: Array<UInt8>, inIndex: Int, length: Int
 public func convertUInt32sToBytesSwapOrder(
     inputArray: Array<UInt32>,
     index!: Int = 0,
-    length!: Int = -1
+    length!: Int = inputArray.size
 ): Array<UInt8> {
-    var _length = length
-    if (length == -1) {
-        _length = inputArray.size
-    }
+    // var length = length
+    // if (length == -1) {
+    //     length = inputArray.size
+    // }
     var _index = index
-    var result: Array<UInt8> = Array<UInt8>(_length * 4, repeat: 0)
+    var result: Array<UInt8> = Array<UInt8>(length * 4, repeat: 0)
 
     var j: Int = 0
-    for (_ in 0.._length) {
+    for (_ in 0..length) {
         let value: UInt32 = inputArray[_index]
         result[j] = UInt8(value >> 24)
         j += 1
@@ -455,17 +455,17 @@ public func convertUInt64ToBytesSwapOrder(
 public func convertUInt64sToBytesSwapOrder(
     inputArray: Array<UInt64>,
     index!: Int = 0,
-    length!: Int = -1
+    length!: Int = inputArray.size
 ): Array<UInt8> {
-    var _length = length
-    if (length == -1) {
-        _length = inputArray.size
-    }
+    // var length = length
+    // if (length == -1) {
+    //     length = inputArray.size
+    // }
     var _index = index
-    var result: Array<UInt8> = Array<UInt8>(_length * 8, repeat: 0)
+    var result: Array<UInt8> = Array<UInt8>(length * 8, repeat: 0)
 
     var j: Int = 0
-    for (_ in 0.._length) {
+    for (_ in 0..length) {
         let value: UInt64 = inputArray[_index]
         result[j] = UInt8(value >> 56)
         j += 1

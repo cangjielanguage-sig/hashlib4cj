@@ -262,14 +262,14 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
     }
 
     @OverflowWrapping
-    protected override func transformBlock(a_data: Array<UInt8>, a_index: Int) {
-        if (a_data.size == 0) {
+    protected override func transformBlock(inputData: Array<UInt8>, index: Int) {
+        if (inputData.size == 0) {
             return
         }
         let m: Array<UInt32> = Array<UInt32>(8, repeat: 0)
         var c = UInt32(0)
         //TODO 完成转换
-        let data: Array<UInt32> = convertBytesToUInt32s(a_data, a_index, 32)
+        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index, length: 32)
         //println("data: ${data}")
         for (i in 0..8) {
             let a = data[i]
