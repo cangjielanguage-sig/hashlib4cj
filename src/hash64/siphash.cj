@@ -62,8 +62,8 @@ public class SipHash <: BlockHash & IHash64 & IHashWithKey {
     }
 
     @OverflowWrapping
-    protected override func transformBlock(a_data: Array<Byte>, a_index: Int) {
-        let m = convertBytesToUInt64(a_data, a_index)
+    protected override func transformBlock(data: Array<Byte>, a_index: Int) {
+        let m = convertBytesToUInt64(data, a_index)
 
         _v3 ^= m
 

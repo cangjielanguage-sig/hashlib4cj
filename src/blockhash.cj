@@ -4,13 +4,10 @@ abstract class BlockHash <: Hash & IBlockHash {
     protected let buffer: HashBuffer
     protected var processedBytes: UInt64
 
-    protected init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = -1) {
+    protected init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = blockSize) {
         //默认值可以调整
         super(hashSize, blockSize)
-        buffer = HashBuffer(match (bufferSize) {
-            case -1 => blockSize
-            case _ => bufferSize
-        })
+        buffer = HashBuffer(bufferSize)
         processedBytes = 0
     }
 

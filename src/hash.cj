@@ -12,7 +12,7 @@ import hashlib4cj.extensions.*
 public abstract class Hash <: IHash {
     public static var BUFFER_SIZE: Int64 = 64 * 1024
 
-    public Hash(private let _hashSize: Int64, private let _blockSize: Int64) {}
+    public Hash(private let hashSize_: Int64, private let blockSize_: Int64) {}
 
     public prop name: String {
         get() {
@@ -22,13 +22,13 @@ public abstract class Hash <: IHash {
 
     public prop hashSize: Int64 {
         get() {
-            _hashSize
+            hashSize_
         }
     }
 
     public prop blockSize: Int64 {
         get() {
-            _blockSize
+            blockSize_
         }
     }
 
