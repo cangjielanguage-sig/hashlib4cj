@@ -44,24 +44,24 @@ public class HAS160 <: BlockHash & ICryptoNotBuildIn {
     }
     
     @OverflowWrapping
-    protected override func transformBlock(inputData: Array<UInt8>, _index: Int) {
+    protected override func transformBlock(inputData: Array<UInt8>, inputIndex: Int) {
         var A = hash[0]
         var B = hash[1]
         var C = hash[2]
         var D = hash[3]
         var E = hash[4]
 
-        let _data = Array<UInt32>(20, repeat: 0)
+        let data = Array<UInt32>(20, repeat: 0)
         //TODO
-        convertBytesToUInt32s(inputData, _index, blockSize, _data)
+        convertBytesToUInt32s(inputData, inputIndex, blockSize, data)
 
-        _data[16] = _data[0] ^ _data[1] ^ _data[2] ^ _data[3]
-        _data[17] = _data[4] ^ _data[5] ^ _data[6] ^ _data[7]
-        _data[18] = _data[8] ^ _data[9] ^ _data[10] ^ _data[11]
-        _data[19] = _data[12] ^ _data[13] ^ _data[14] ^ _data[15]
+        data[16] = data[0] ^ data[1] ^ data[2] ^ data[3]
+        data[17] = data[4] ^ data[5] ^ data[6] ^ data[7]
+        data[18] = data[8] ^ data[9] ^ data[10] ^ data[11]
+        data[19] = data[12] ^ data[13] ^ data[14] ^ data[15]
 
         for (r in 0..20) {
-            let T = _data[index[r]] + ((A << rot[r]) | (A >> tor[r])) + ((B & C) | ((!B) & D)) + E
+            let T = data[index[r]] + ((A << rot[r]) | (A >> tor[r])) + ((B & C) | ((!B) & D)) + E
             E = D
             D = C
             C = (B << 10) | (B >> 22)
@@ -69,13 +69,13 @@ public class HAS160 <: BlockHash & ICryptoNotBuildIn {
             A = T
         }
 
-        _data[16] = _data[3] ^ _data[6] ^ _data[9] ^ _data[12]
-        _data[17] = _data[2] ^ _data[5] ^ _data[8] ^ _data[15]
-        _data[18] = _data[1] ^ _data[4] ^ _data[11] ^ _data[14]
-        _data[19] = _data[0] ^ _data[7] ^ _data[10] ^ _data[13]
+        data[16] = data[3] ^ data[6] ^ data[9] ^ data[12]
+        data[17] = data[2] ^ data[5] ^ data[8] ^ data[15]
+        data[18] = data[1] ^ data[4] ^ data[11] ^ data[14]
+        data[19] = data[0] ^ data[7] ^ data[10] ^ data[13]
 
         for (r in 20..40) {
-            let T = _data[index[r]] + 0x5A827999 + ((A << rot[r - 20]) | (A >> tor[r - 20])) + (B ^ C ^ D) + E
+            let T = data[index[r]] + 0x5A827999 + ((A << rot[r - 20]) | (A >> tor[r - 20])) + (B ^ C ^ D) + E
             E = D
             D = C
             C = (B << 17) | (B >> 15)
@@ -83,13 +83,13 @@ public class HAS160 <: BlockHash & ICryptoNotBuildIn {
             A = T
         }
 
-        _data[16] = _data[5] ^ _data[7] ^ _data[12] ^ _data[14]
-        _data[17] = _data[0] ^ _data[2] ^ _data[9] ^ _data[11]
-        _data[18] = _data[4] ^ _data[6] ^ _data[13] ^ _data[15]
-        _data[19] = _data[1] ^ _data[3] ^ _data[8] ^ _data[10]
+        data[16] = data[5] ^ data[7] ^ data[12] ^ data[14]
+        data[17] = data[0] ^ data[2] ^ data[9] ^ data[11]
+        data[18] = data[4] ^ data[6] ^ data[13] ^ data[15]
+        data[19] = data[1] ^ data[3] ^ data[8] ^ data[10]
 
         for (r in 40..60) {
-            let T = _data[index[r]] + 0x6ED9EBA1 + ((A << rot[r - 40]) | (A >> tor[r - 40])) + (C ^ (B | !D)) + E
+            let T = data[index[r]] + 0x6ED9EBA1 + ((A << rot[r - 40]) | (A >> tor[r - 40])) + (C ^ (B | !D)) + E
             E = D
             D = C
             C = (B << 25) | (B >> 7)
@@ -97,13 +97,13 @@ public class HAS160 <: BlockHash & ICryptoNotBuildIn {
             A = T
         }
 
-        _data[16] = _data[2] ^ _data[7] ^ _data[8] ^ _data[13]
-        _data[17] = _data[3] ^ _data[4] ^ _data[9] ^ _data[14]
-        _data[18] = _data[0] ^ _data[5] ^ _data[10] ^ _data[15]
-        _data[19] = _data[1] ^ _data[6] ^ _data[11] ^ _data[12]
+        data[16] = data[2] ^ data[7] ^ data[8] ^ data[13]
+        data[17] = data[3] ^ data[4] ^ data[9] ^ data[14]
+        data[18] = data[0] ^ data[5] ^ data[10] ^ data[15]
+        data[19] = data[1] ^ data[6] ^ data[11] ^ data[12]
 
         for (r in 60..80) {
-            let T = _data[index[r]] + 0x8F1BBCDC + ((A << rot[r - 60]) | (A >> tor[r - 60])) + (B ^ C ^ D) + E
+            let T = data[index[r]] + 0x8F1BBCDC + ((A << rot[r - 60]) | (A >> tor[r - 60])) + (B ^ C ^ D) + E
             E = D
             D = C
             C = (B << 30) | (B >> 2)
@@ -124,7 +124,6 @@ public class HAS160 <: BlockHash & ICryptoNotBuildIn {
         hash[2] = 0x98BADCFE
         hash[3] = 0x10325476
         hash[4] = 0xC3D2E1F0
-
         super.initialize()
     }
 }

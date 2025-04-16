@@ -6,11 +6,9 @@ import hashlib4cj.Hash
 
 public class SHA3 {
     public static func creatEcho256(): Hash {
-        // let echo256 = Echo256()
-        // echo256.initialize()
-        // return echo256
         Echo256()
     }
+    
     public static func creatCubeHash(): Hash {
         CubeHash256()
     }
