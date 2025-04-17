@@ -12,17 +12,17 @@ public class SipHash <: BlockHash & IHash64 & IHashWithKey {
     private let KEY0: UInt64 = 0x0706050403020100
     private let KEY1: UInt64 = 0x0F0E0D0C0B0A0908
 
-    private var _v0: UInt64 = 0
-    private var _v1: UInt64 = 0
-    private var _v2: UInt64 = 0
-    private var _v3: UInt64 = 0
-    private var _key0: UInt64
-    private var _key1: UInt64
+    private var v0: UInt64 = 0
+    private var v1: UInt64 = 0
+    private var v2: UInt64 = 0
+    private var v3: UInt64 = 0
+    private var key0: UInt64
+    private var key1: UInt64
 
     public init() {
         super(8, 8)
-        _key0 = KEY0
-        _key1 = KEY1
+        key0 = KEY0
+        key1 = KEY1
         initialize()
     }
 
@@ -32,76 +32,76 @@ public class SipHash <: BlockHash & IHash64 & IHashWithKey {
         }
     }
 
-    public mut prop Key: Array<Byte> {
+    public mut prop key: Array<Byte> {
         get() {
             let key = Array<Byte>(keyLength.getOrThrow(), repeat: 0)
 
-            convertUInt64ToBytes(_key0, key, 0)
-            convertUInt64ToBytes(_key1, key, 8)
+            convertUInt64ToBytes(key0, key, 0)
+            convertUInt64ToBytes(key1, key, 8)
 
             return key
         }
         set(value) {
-            _key0 = convertBytesToUInt64(value, 0)
-            _key1 = convertBytesToUInt64(value, 8)
+            key0 = convertBytesToUInt64(value, 0)
+            key1 = convertBytesToUInt64(value, 8)
         }
     }
 
     public override func initialize() {
         super.initialize()
 
-        _v0 = V0
-        _v1 = V1
-        _v2 = V2
-        _v3 = V3
+        v0 = V0
+        v1 = V1
+        v2 = V2
+        v3 = V3
 
-        _v3 ^= _key1
-        _v2 ^= _key0
-        _v1 ^= _key1
-        _v0 ^= _key0
+        v3 ^= key1
+        v2 ^= key0
+        v1 ^= key1
+        v0 ^= key0
     }
 
     @OverflowWrapping
-    protected override func transformBlock(data: Array<Byte>, a_index: Int) {
-        let m = convertBytesToUInt64(data, a_index)
+    protected override func transformBlock(data: Array<Byte>, index: Int) {
+        let m = convertBytesToUInt64(data, index)
 
-        _v3 ^= m
+        v3 ^= m
 
-        _v0 += _v1
-        _v1 = (_v1 << 13) | (_v1 >> (64 - 13))
-        _v1 ^= _v0
-        _v0 = (_v0 << 32) | (_v0 >> (64 - 32))
-        _v2 += _v3
-        _v3 = (_v3 << 16) | (_v3 >> (64 - 16))
-        _v3 ^= _v2
-        _v0 += _v3
-        _v3 = (_v3 << 21) | (_v3 >> (64 - 21))
-        _v3 ^= _v0
-        _v2 += _v1
-        _v1 = (_v1 << 17) | (_v1 >> (64 - 17))
-        _v1 ^= _v2
-        _v2 = (_v2 << 32) | (_v2 >> (64 - 32))
+        v0 += v1
+        v1 = (v1 << 13) | (v1 >> (64 - 13))
+        v1 ^= v0
+        v0 = (v0 << 32) | (v0 >> (64 - 32))
+        v2 += v3
+        v3 = (v3 << 16) | (v3 >> (64 - 16))
+        v3 ^= v2
+        v0 += v3
+        v3 = (v3 << 21) | (v3 >> (64 - 21))
+        v3 ^= v0
+        v2 += v1
+        v1 = (v1 << 17) | (v1 >> (64 - 17))
+        v1 ^= v2
+        v2 = (v2 << 32) | (v2 >> (64 - 32))
 
-        _v0 += _v1
-        _v1 = (_v1 << 13) | (_v1 >> (64 - 13))
-        _v1 ^= _v0
-        _v0 = (_v0 << 32) | (_v0 >> (64 - 32))
-        _v2 += _v3
-        _v3 = (_v3 << 16) | (_v3 >> (64 - 16))
-        _v3 ^= _v2
-        _v0 += _v3
-        _v3 = (_v3 << 21) | (_v3 >> (64 - 21))
-        _v3 ^= _v0
-        _v2 += _v1
-        _v1 = (_v1 << 17) | (_v1 >> (64 - 17))
-        _v1 ^= _v2
-        _v2 = (_v2 << 32) | (_v2 >> (64 - 32))
+        v0 += v1
+        v1 = (v1 << 13) | (v1 >> (64 - 13))
+        v1 ^= v0
+        v0 = (v0 << 32) | (v0 >> (64 - 32))
+        v2 += v3
+        v3 = (v3 << 16) | (v3 >> (64 - 16))
+        v3 ^= v2
+        v0 += v3
+        v3 = (v3 << 21) | (v3 >> (64 - 21))
+        v3 ^= v0
+        v2 += v1
+        v1 = (v1 << 17) | (v1 >> (64 - 17))
+        v1 ^= v2
+        v2 = (v2 << 32) | (v2 >> (64 - 32))
 
-        _v0 ^= m
+        v0 ^= m
     }
 
     protected override func getResult(): Array<Byte> {
-        let b = _v0 ^ _v1 ^ _v2 ^ _v3
+        let b = v0 ^ v1 ^ v2 ^ v3
         return convertUInt64ToBytes(b)
     }
 
@@ -113,99 +113,99 @@ public class SipHash <: BlockHash & IHash64 & IHashWithKey {
         let buffer = super.buffer.getBytesZeroPadded()
         b |= convertBytesToUInt64(buffer, 0)
 
-        _v3 ^= b
+        v3 ^= b
 
-        _v0 += _v1
-        _v1 = (_v1 << 13) | (_v1 >> (64 - 13))
-        _v1 ^= _v0
-        _v0 = (_v0 << 32) | (_v0 >> (64 - 32))
-        _v2 += _v3
-        _v3 = (_v3 << 16) | (_v3 >> (64 - 16))
-        _v3 ^= _v2
-        _v0 += _v3
-        _v3 = (_v3 << 21) | (_v3 >> (64 - 21))
-        _v3 ^= _v0
-        _v2 += _v1
-        _v1 = (_v1 << 17) | (_v1 >> (64 - 17))
-        _v1 ^= _v2
-        _v2 = (_v2 << 32) | (_v2 >> (64 - 32))
+        v0 += v1
+        v1 = (v1 << 13) | (v1 >> (64 - 13))
+        v1 ^= v0
+        v0 = (v0 << 32) | (v0 >> (64 - 32))
+        v2 += v3
+        v3 = (v3 << 16) | (v3 >> (64 - 16))
+        v3 ^= v2
+        v0 += v3
+        v3 = (v3 << 21) | (v3 >> (64 - 21))
+        v3 ^= v0
+        v2 += v1
+        v1 = (v1 << 17) | (v1 >> (64 - 17))
+        v1 ^= v2
+        v2 = (v2 << 32) | (v2 >> (64 - 32))
 
-        _v0 += _v1
-        _v1 = (_v1 << 13) | (_v1 >> (64 - 13))
-        _v1 ^= _v0
-        _v0 = (_v0 << 32) | (_v0 >> (64 - 32))
-        _v2 += _v3
-        _v3 = (_v3 << 16) | (_v3 >> (64 - 16))
-        _v3 ^= _v2
-        _v0 += _v3
-        _v3 = (_v3 << 21) | (_v3 >> (64 - 21))
-        _v3 ^= _v0
-        _v2 += _v1
-        _v1 = (_v1 << 17) | (_v1 >> (64 - 17))
-        _v1 ^= _v2
-        _v2 = (_v2 << 32) | (_v2 >> (64 - 32))
+        v0 += v1
+        v1 = (v1 << 13) | (v1 >> (64 - 13))
+        v1 ^= v0
+        v0 = (v0 << 32) | (v0 >> (64 - 32))
+        v2 += v3
+        v3 = (v3 << 16) | (v3 >> (64 - 16))
+        v3 ^= v2
+        v0 += v3
+        v3 = (v3 << 21) | (v3 >> (64 - 21))
+        v3 ^= v0
+        v2 += v1
+        v1 = (v1 << 17) | (v1 >> (64 - 17))
+        v1 ^= v2
+        v2 = (v2 << 32) | (v2 >> (64 - 32))
 
-        _v0 ^= b
-        _v2 ^= 0xff
+        v0 ^= b
+        v2 ^= 0xff
 
-        _v0 += _v1
-        _v1 = (_v1 << 13) | (_v1 >> (64 - 13))
-        _v1 ^= _v0
-        _v0 = (_v0 << 32) | (_v0 >> (64 - 32))
-        _v2 += _v3
-        _v3 = (_v3 << 16) | (_v3 >> (64 - 16))
-        _v3 ^= _v2
-        _v0 += _v3
-        _v3 = (_v3 << 21) | (_v3 >> (64 - 21))
-        _v3 ^= _v0
-        _v2 += _v1
-        _v1 = (_v1 << 17) | (_v1 >> (64 - 17))
-        _v1 ^= _v2
-        _v2 = (_v2 << 32) | (_v2 >> (64 - 32))
+        v0 += v1
+        v1 = (v1 << 13) | (v1 >> (64 - 13))
+        v1 ^= v0
+        v0 = (v0 << 32) | (v0 >> (64 - 32))
+        v2 += v3
+        v3 = (v3 << 16) | (v3 >> (64 - 16))
+        v3 ^= v2
+        v0 += v3
+        v3 = (v3 << 21) | (v3 >> (64 - 21))
+        v3 ^= v0
+        v2 += v1
+        v1 = (v1 << 17) | (v1 >> (64 - 17))
+        v1 ^= v2
+        v2 = (v2 << 32) | (v2 >> (64 - 32))
 
-        _v0 += _v1
-        _v1 = (_v1 << 13) | (_v1 >> (64 - 13))
-        _v1 ^= _v0
-        _v0 = (_v0 << 32) | (_v0 >> (64 - 32))
-        _v2 += _v3
-        _v3 = (_v3 << 16) | (_v3 >> (64 - 16))
-        _v3 ^= _v2
-        _v0 += _v3
-        _v3 = (_v3 << 21) | (_v3 >> (64 - 21))
-        _v3 ^= _v0
-        _v2 += _v1
-        _v1 = (_v1 << 17) | (_v1 >> (64 - 17))
-        _v1 ^= _v2
-        _v2 = (_v2 << 32) | (_v2 >> (64 - 32))
+        v0 += v1
+        v1 = (v1 << 13) | (v1 >> (64 - 13))
+        v1 ^= v0
+        v0 = (v0 << 32) | (v0 >> (64 - 32))
+        v2 += v3
+        v3 = (v3 << 16) | (v3 >> (64 - 16))
+        v3 ^= v2
+        v0 += v3
+        v3 = (v3 << 21) | (v3 >> (64 - 21))
+        v3 ^= v0
+        v2 += v1
+        v1 = (v1 << 17) | (v1 >> (64 - 17))
+        v1 ^= v2
+        v2 = (v2 << 32) | (v2 >> (64 - 32))
 
-        _v0 += _v1
-        _v1 = (_v1 << 13) | (_v1 >> (64 - 13))
-        _v1 ^= _v0
-        _v0 = (_v0 << 32) | (_v0 >> (64 - 32))
-        _v2 += _v3
-        _v3 = (_v3 << 16) | (_v3 >> (64 - 16))
-        _v3 ^= _v2
-        _v0 += _v3
-        _v3 = (_v3 << 21) | (_v3 >> (64 - 21))
-        _v3 ^= _v0
-        _v2 += _v1
-        _v1 = (_v1 << 17) | (_v1 >> (64 - 17))
-        _v1 ^= _v2
-        _v2 = (_v2 << 32) | (_v2 >> (64 - 32))
+        v0 += v1
+        v1 = (v1 << 13) | (v1 >> (64 - 13))
+        v1 ^= v0
+        v0 = (v0 << 32) | (v0 >> (64 - 32))
+        v2 += v3
+        v3 = (v3 << 16) | (v3 >> (64 - 16))
+        v3 ^= v2
+        v0 += v3
+        v3 = (v3 << 21) | (v3 >> (64 - 21))
+        v3 ^= v0
+        v2 += v1
+        v1 = (v1 << 17) | (v1 >> (64 - 17))
+        v1 ^= v2
+        v2 = (v2 << 32) | (v2 >> (64 - 32))
 
-        _v0 += _v1
-        _v1 = (_v1 << 13) | (_v1 >> (64 - 13))
-        _v1 ^= _v0
-        _v0 = (_v0 << 32) | (_v0 >> (64 - 32))
-        _v2 += _v3
-        _v3 = (_v3 << 16) | (_v3 >> (64 - 16))
-        _v3 ^= _v2
-        _v0 += _v3
-        _v3 = (_v3 << 21) | (_v3 >> (64 - 21))
-        _v3 ^= _v0
-        _v2 += _v1
-        _v1 = (_v1 << 17) | (_v1 >> (64 - 17))
-        _v1 ^= _v2
-        _v2 = (_v2 << 32) | (_v2 >> (64 - 32))
+        v0 += v1
+        v1 = (v1 << 13) | (v1 >> (64 - 13))
+        v1 ^= v0
+        v0 = (v0 << 32) | (v0 >> (64 - 32))
+        v2 += v3
+        v3 = (v3 << 16) | (v3 >> (64 - 16))
+        v3 ^= v2
+        v0 += v3
+        v3 = (v3 << 21) | (v3 >> (64 - 21))
+        v3 ^= v0
+        v2 += v1
+        v1 = (v1 << 17) | (v1 >> (64 - 17))
+        v1 ^= v2
+        v2 = (v2 << 32) | (v2 >> (64 - 32))
     }
 }

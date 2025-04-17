@@ -8,7 +8,7 @@ public class Murmur2_64 <: MultipleTransformNonBlock & IHash64 & IHashWithKey {
     protected let M: UInt64 = 0xC6A4A7935BD1E995
     protected let R: Int = 47
 
-    private var key: UInt32 = KEY
+    private var _key: UInt32 = KEY
     private var workingKey: ?UInt32 = None
 
     public init() {
@@ -16,7 +16,7 @@ public class Murmur2_64 <: MultipleTransformNonBlock & IHash64 & IHashWithKey {
     }
 
     public override func initialize() {
-        workingKey = key
+        workingKey = _key
         super.initialize()
     }
 
@@ -29,13 +29,13 @@ public class Murmur2_64 <: MultipleTransformNonBlock & IHash64 & IHashWithKey {
         }
 
         var h = UInt64(workingKey.getOrThrow()) ^ UInt64(length)
-        var current_index = 0
+        var currentIndex = 0
 
         while (length >= 8) {
-            let k = UInt64(data[current_index]) | (UInt64(data[current_index + 1]) << 8) | 
-                   (UInt64(data[current_index + 2]) << 16) | (UInt64(data[current_index + 3]) << 24) |
-                   (UInt64(data[current_index + 4]) << 32) | (UInt64(data[current_index + 5]) << 40) |
-                   (UInt64(data[current_index + 6]) << 48) | (UInt64(data[current_index + 7]) << 56)
+            let k = UInt64(data[currentIndex]) | (UInt64(data[currentIndex + 1]) << 8) | 
+                   (UInt64(data[currentIndex + 2]) << 16) | (UInt64(data[currentIndex + 3]) << 24) |
+                   (UInt64(data[currentIndex + 4]) << 32) | (UInt64(data[currentIndex + 5]) << 40) |
+                   (UInt64(data[currentIndex + 6]) << 48) | (UInt64(data[currentIndex + 7]) << 56)
 
             var k2 = k * M
             k2 = k ^ (k >> R)
@@ -44,48 +44,48 @@ public class Murmur2_64 <: MultipleTransformNonBlock & IHash64 & IHashWithKey {
             h = h ^ k2
             h = h * M
 
-            current_index += 8
+            currentIndex += 8
             length -= 8
         }
 
         match(length) {
             case 7=>
-                h = h ^ ((UInt64(data[current_index]) << 48) | (UInt64(data[current_index + 1]) << 40) |
-                         (UInt64(data[current_index + 2]) << 32) | (UInt64(data[current_index + 3]) << 24) |
-                         (UInt64(data[current_index + 4]) << 16) | (UInt64(data[current_index + 5]) << 8) |
-                         UInt64(data[current_index + 6]))
+                h = h ^ ((UInt64(data[currentIndex]) << 48) | (UInt64(data[currentIndex + 1]) << 40) |
+                         (UInt64(data[currentIndex + 2]) << 32) | (UInt64(data[currentIndex + 3]) << 24) |
+                         (UInt64(data[currentIndex + 4]) << 16) | (UInt64(data[currentIndex + 5]) << 8) |
+                         UInt64(data[currentIndex + 6]))
                 h = h * M
-                current_index += 7
+                currentIndex += 7
             case 6 =>
-                h = h ^ ((UInt64(data[current_index]) << 40) | (UInt64(data[current_index + 1]) << 32) |
-                         (UInt64(data[current_index + 2]) << 24) | (UInt64(data[current_index + 3]) << 16) |
-                         (UInt64(data[current_index + 4]) << 8) | UInt64(data[current_index + 5]))
+                h = h ^ ((UInt64(data[currentIndex]) << 40) | (UInt64(data[currentIndex + 1]) << 32) |
+                         (UInt64(data[currentIndex + 2]) << 24) | (UInt64(data[currentIndex + 3]) << 16) |
+                         (UInt64(data[currentIndex + 4]) << 8) | UInt64(data[currentIndex + 5]))
                 h = h * M
-                current_index += 6
+                currentIndex += 6
             case 5 =>
-                h = h ^ ((UInt64(data[current_index]) << 32) | (UInt64(data[current_index + 1]) << 24) |
-                         (UInt64(data[current_index + 2]) << 16) | (UInt64(data[current_index + 3]) << 8) |
-                         UInt64(data[current_index + 4]))
+                h = h ^ ((UInt64(data[currentIndex]) << 32) | (UInt64(data[currentIndex + 1]) << 24) |
+                         (UInt64(data[currentIndex + 2]) << 16) | (UInt64(data[currentIndex + 3]) << 8) |
+                         UInt64(data[currentIndex + 4]))
                 h = h * M
-                current_index += 5
+                currentIndex += 5
             case 4 =>
-                h = h ^ ((UInt64(data[current_index]) << 24) | (UInt64(data[current_index + 1]) << 16) |
-                         (UInt64(data[current_index + 2]) << 8) | UInt64(data[current_index + 3]))
+                h = h ^ ((UInt64(data[currentIndex]) << 24) | (UInt64(data[currentIndex + 1]) << 16) |
+                         (UInt64(data[currentIndex + 2]) << 8) | UInt64(data[currentIndex + 3]))
                 h = h * M
-                current_index += 4
+                currentIndex += 4
             case 3 =>
-                h = h ^ ((UInt64(data[current_index]) << 16) | (UInt64(data[current_index + 1]) << 8) |
-                         UInt64(data[current_index + 2]))
+                h = h ^ ((UInt64(data[currentIndex]) << 16) | (UInt64(data[currentIndex + 1]) << 8) |
+                         UInt64(data[currentIndex + 2]))
                 h = h * M
-                current_index += 3
+                currentIndex += 3
             case 2 =>
-                h = h ^ ((UInt64(data[current_index]) << 8) | UInt64(data[current_index + 1]))
+                h = h ^ ((UInt64(data[currentIndex]) << 8) | UInt64(data[currentIndex + 1]))
                 h = h * M
-                current_index += 2
+                currentIndex += 2
             case 1 =>
-                h = h ^ UInt64(data[current_index])
+                h = h ^ UInt64(data[currentIndex])
                 h = h * M
-                current_index += 1
+                currentIndex += 1
             case _ => ()
         
         }
@@ -97,12 +97,12 @@ public class Murmur2_64 <: MultipleTransformNonBlock & IHash64 & IHashWithKey {
         return HashResult(h)
     }
 
-    public mut prop Key: Array<Byte> {
+    public mut prop key: Array<Byte> {
         get() {
-            return getBytes(key)
+            return getBytes(_key)
         }
         set(value) {
-            key = convertBytesToUInt32(value)
+            _key = convertBytesToUInt32(value)
         }
     }
 

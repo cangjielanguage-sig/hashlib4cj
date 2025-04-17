@@ -27,13 +27,13 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
             let ax = sbox[1][a] << 15
             let bx = sbox[3][a] << 23
             let cx = sbox[5][a]
-            let cx_shifted = (cx >> 1) | (cx << 31)
+            let cxShifted = (cx >> 1) | (cx << 31)
             let dx = sbox[7][a] << 7
 
             for (b in 0..16) {
                 sbox1[i] = ax | (sbox[0][b] << 11)
                 sbox2[i] = bx | (sbox[2][b] << 19)
-                sbox3[i] = cx_shifted | (sbox[4][b] << 27)
+                sbox3[i] = cxShifted | (sbox[4][b] << 27)
                 sbox4[i] = dx | (sbox[6][b] << 3)
                 i += 1
             }
@@ -298,8 +298,8 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
             transformBytes(pad, 0, 32 - buffer.position)
         }
 
-        let m_length: Array<UInt32> = [UInt32(bits & 0xFFFFFFFF), UInt32((bits >> 32) & 0xFFFFFFFF), 0, 0, 0, 0, 0, 0]
-        compress(m_length)
+        let length: Array<UInt32> = [UInt32(bits & 0xFFFFFFFF), UInt32((bits >> 32) & 0xFFFFFFFF), 0, 0, 0, 0, 0, 0]
+        compress(length)
         compress(state)
     }
 

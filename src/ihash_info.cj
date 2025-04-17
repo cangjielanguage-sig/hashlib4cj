@@ -19,7 +19,7 @@ public interface ICryptoBuildIn <: ICrypto {}
 public interface ICryptoNotBuildIn <: ICrypto {}
 
 public interface IWithKey {
-    mut prop Key: Array<Byte>
+    mut prop key: Array<Byte>
     prop keyLength: ?Int
 }
 
