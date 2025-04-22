@@ -27,7 +27,7 @@ abstract class BlockHash <: Hash & IBlockHash {
 
         // 处理缓冲区残留数据
         if (!buffer.isEmpty) {
-            var tempProcessed = processedBytes
+            // var tempProcessed = processedBytes
             var isFull = false
             (isFull, currentIndex, remaining, processedBytes) = buffer.feed(
                 data,
@@ -54,7 +54,7 @@ abstract class BlockHash <: Hash & IBlockHash {
 
         // 处理剩余数据
         if (remaining > 0) {
-            var tempProcessed = processedBytes
+            // var tempProcessed = processedBytes
             (_, currentIndex, remaining, processedBytes) = buffer.feed(
                 data,
                 currentIndex,

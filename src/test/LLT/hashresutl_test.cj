@@ -1,4 +1,4 @@
-package hashlib4cj.test
+package hashlib4cj.test.LLT
 
 import hashlib4cj.HashResult
 import std.unittest.*
