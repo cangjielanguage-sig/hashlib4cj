@@ -19,7 +19,7 @@ public interface ICryptoBuildIn <: ICrypto {}
 public interface ICryptoNotBuildIn <: ICrypto {}
 
 public interface IWithKey {
-    mut prop Key: Array<Byte>
+    mut prop key: Array<Byte>
     prop keyLength: ?Int
 }
 
@@ -32,7 +32,6 @@ public interface IHMACNotBuildIn <: IHMAC & ICryptoNotBuildIn {}
 public interface IHashWithKey <: IHash & IWithKey {}
 
 public interface IFastHash32 {
-    // 基本类型哈希
     func computeByteFast(data: UInt8): Int32
     func computeRuneFast(data: Rune): Int32
     func computeInt16Fast(data: Int16): Int32
@@ -43,7 +42,6 @@ public interface IFastHash32 {
     func computeUInt64Fast(data: UInt64): Int32
     func computeFloat32Fast(data: Float32): Int32
     func computeFloat64Fast(data: Float64): Int32
-    
     func computeStringFast(data: String): Int32
     
     func computeBytesFast(data: Array<UInt8>): Int32

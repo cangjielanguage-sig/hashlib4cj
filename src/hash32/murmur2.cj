@@ -10,7 +10,7 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     private let R: Int32 = 24
 
     // 成员变量
-    private var key: UInt32 = KEY
+    private var _key: UInt32 = KEY
     private var workingKey: UInt32 = KEY
     private var h: UInt32 = 0
 
@@ -20,7 +20,7 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     }
 
     public override func initialize(): Unit {
-        workingKey = key
+        workingKey = _key
         super.initialize()
     }
 
@@ -440,12 +440,12 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     // endregion
 
     // region 密钥管理
-    public mut prop Key: Array<Byte> {
+    public mut prop key: Array<Byte> {
         get() {
-            getBytes(key)
+            getBytes(_key)
         }
         set(value) {
-            key = convertBytesToUInt32(value)
+            _key = convertBytesToUInt32(value)
         }
     }
 

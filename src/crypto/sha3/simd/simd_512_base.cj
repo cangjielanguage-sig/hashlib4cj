@@ -379,7 +379,7 @@ internal abstract class SIMD512Base <: SIMDBase {
         var tempState = Array<UInt32>(32, repeat: 0)
         state.copyTo(tempState)
 
-        let message = convertBytesToUInt32s(data, index, 128)
+        let message = convertBytesToUInt32s(data, index, length: 128)
 
         for (i in 0..32) {
             state[i] ^= message[i]

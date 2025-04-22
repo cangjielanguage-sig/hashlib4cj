@@ -10,7 +10,7 @@ public abstract class CubeHashBase <: BlockHash & ICryptoNotBuildIn {
 
     static init() {
         let hashes: Array<Int> = [28, 32, 48, 64]
-        var _inits: Array<Array<UInt32>> = Array<Array<UInt32>>(65, repeat: Array<UInt32>(32, repeat: 0))
+        var initArray: Array<Array<UInt32>> = Array<Array<UInt32>>(65, repeat: Array<UInt32>(32, repeat: 0))
         let zeroes: Array<UInt8> = Array<UInt8>(32, repeat: 0)
 
         for (hashSize in hashes) {
@@ -23,11 +23,11 @@ public abstract class CubeHashBase <: BlockHash & ICryptoNotBuildIn {
             for (_ in 0..10) {
                 cubeHash.transformBlock(zeroes, 0)
             }
-            _inits[hashSize] = Array<UInt32>(32, repeat: 0)
-            cubeHash.state.copyTo(_inits[hashSize], 0, 0, 32)
+            initArray[hashSize] = Array<UInt32>(32, repeat: 0)
+            cubeHash.state.copyTo(initArray[hashSize], 0, 0, 32)
         }
 
-        inits = _inits
+        inits = initArray
     }
 
     public init(hashSize: HashSize) {
@@ -44,11 +44,8 @@ public abstract class CubeHashBase <: BlockHash & ICryptoNotBuildIn {
     protected override func finish() {
         let pad: Array<UInt8> = Array<UInt8>(blockSize + 1, repeat: 0)
         pad[0] = 0x80
-
         transformBytes(pad, 0, blockSize - buffer.position)
-
         state[31] ^= 1
-
         for (_ in 0..10) {
             transformBlock(pad, 1)
         }
@@ -63,12 +60,11 @@ public abstract class CubeHashBase <: BlockHash & ICryptoNotBuildIn {
     }
 
     @OverflowWrapping
-    protected override func transformBlock(a_data: Array<UInt8>, a_index: Int) {
+    protected override func transformBlock(inputData: Array<UInt8>, index: Int) {
         let temp: Array<UInt32> = Array<UInt32>(16, repeat: 0)
         var currentState: Array<UInt32> = Array<UInt32>(32, repeat: 0)
         state.copyTo(currentState, 0, 0, 32)
-
-        let data: Array<UInt32> = convertBytesToUInt32s(a_data, a_index, blockSize)
+        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index, length:blockSize)
 
         for (i in 0..data.size) {
             currentState[i] ^= data[i]

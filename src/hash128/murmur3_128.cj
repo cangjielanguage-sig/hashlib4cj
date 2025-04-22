@@ -14,7 +14,7 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
 
     private var h1: UInt64 = 0u64
     private var h2: UInt64 = 0u64
-    private var key: UInt32 = KEY
+    private var _key: UInt32 = KEY
 
     public init() {
         super(16, 16)
@@ -22,8 +22,8 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
     }
 
     public override func initialize() {
-        h1 = UInt64(key)
-        h2 = UInt64(key)
+        h1 = UInt64(_key)
+        h2 = UInt64(_key)
         super.initialize()
     }
 
@@ -131,12 +131,12 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
         return result
     }
 
-    public mut prop Key: Array<Byte> {
+    public mut prop key: Array<Byte> {
         get() {
-            return getBytes(key)
+            return getBytes(_key)
         }
         set(value) {
-            key = convertBytesToUInt32(value)
+            _key = convertBytesToUInt32(value)
         }
     }
 

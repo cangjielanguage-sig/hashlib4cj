@@ -73,8 +73,8 @@ internal abstract class JHBase <: BlockHash & ICryptoNotBuildIn {
         //initialize
     }
 
-    protected override func transformBlock(a_data: Array<UInt8>, a_index: Int) {
-        var data = convertBytesToUInt64s(a_data, a_index, 64)
+    protected override func transformBlock(data: Array<UInt8>, index: Int) {
+        var data_ = convertBytesToUInt64s(data, index, 64)
 
         var c_2_1 = 0x5555555555555555u64
         var c_2_2 = 0xaaaaaaaaaaaaaaaau64
@@ -87,14 +87,14 @@ internal abstract class JHBase <: BlockHash & ICryptoNotBuildIn {
         var c_32_1 = 0x0000ffff0000ffffu64
         var c_32_2 = 0xffff0000ffff0000u64
 
-        var m0 = state[0] ^ data[0]
-        var m1 = state[1] ^ data[1]
-        var m2 = state[2] ^ data[2]
-        var m3 = state[3] ^ data[3]
-        var m4 = state[4] ^ data[4]
-        var m5 = state[5] ^ data[5]
-        var m6 = state[6] ^ data[6]
-        var m7 = state[7] ^ data[7]
+        var m0 = state[0] ^ data_[0]
+        var m1 = state[1] ^ data_[1]
+        var m2 = state[2] ^ data_[2]
+        var m3 = state[3] ^ data_[3]
+        var m4 = state[4] ^ data_[4]
+        var m5 = state[5] ^ data_[5]
+        var m6 = state[6] ^ data_[6]
+        var m7 = state[7] ^ data_[7]
 
         var m8 = state[8]
         var m9 = state[9]
@@ -640,14 +640,14 @@ internal abstract class JHBase <: BlockHash & ICryptoNotBuildIn {
         state[6] = m6
         state[7] = m7
 
-        state[8] = m8 ^ data[0]
-        state[9] = m9 ^ data[1]
-        state[10] = m10 ^ data[2]
-        state[11] = m11 ^ data[3]
-        state[12] = m12 ^ data[4]
-        state[13] = m13 ^ data[5]
-        state[14] = m14 ^ data[6]
-        state[15] = m15 ^ data[7]
+        state[8] = m8 ^ data_[0]
+        state[9] = m9 ^ data_[1]
+        state[10] = m10 ^ data_[2]
+        state[11] = m11 ^ data_[3]
+        state[12] = m12 ^ data_[4]
+        state[13] = m13 ^ data_[5]
+        state[14] = m14 ^ data_[6]
+        state[15] = m15 ^ data_[7]
     }
 
     protected override func finish() {

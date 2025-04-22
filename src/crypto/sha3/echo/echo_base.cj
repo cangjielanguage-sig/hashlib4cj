@@ -139,33 +139,24 @@ internal abstract class EchoBase <: BlockHash & ICryptoNotBuildIn {
     protected override func finish() {
         let pad = Array<UInt8>(blockSize, repeat: 0)
         pad[0] = 0x80
-
         let bits = UInt64(processedBytes) * 8
-
-        var pad_len: Int
-
+        var padLen: Int
         if ((blockSize - buffer.position) <= 18) {
-            pad_len = blockSize - buffer.position
-            processedBytes -= UInt64(pad_len)
+            padLen = blockSize - buffer.position
+            processedBytes -= UInt64(padLen)
             transformBytes(pad, 0, blockSize - buffer.position)
-            processedBytes += UInt64(pad_len)
-
+            processedBytes += UInt64(padLen)
             pad.fill(0)
         }
-
         var padindex = blockSize - buffer.position - 18
-
         pad[padindex + 1] = UInt8(hashSize * 8)
         pad[padindex + 2] = UInt8((hashSize * 8) >> 8)
-
         convertUInt64ToBytes(bits, pad, padindex + 2)
-
         lastBlock = (buffer.position == 0)
-
-        pad_len = blockSize - buffer.position
-        processedBytes -= UInt64(pad_len)
+        padLen = blockSize - buffer.position
+        processedBytes -= UInt64(padLen)
         transformBytes(pad, 0, blockSize - buffer.position)
-        processedBytes += UInt64(pad_len)
+        processedBytes += UInt64(padLen)
     }
     
     public open override func initialize() {

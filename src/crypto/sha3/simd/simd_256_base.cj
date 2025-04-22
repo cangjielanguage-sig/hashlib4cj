@@ -184,7 +184,7 @@ internal abstract class SIMD256Base <: SIMDBase {
         var state = Array<UInt32>(16, repeat: 0)
         state.copyTo(state, 0, 0, state.size)
 
-        let message = convertBytesToUInt32s(data, index, 64)
+        let message = convertBytesToUInt32s(data, index, length: 64)
 
         for (i in 0..16) {
             state[i] ^= message[i]

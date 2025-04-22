@@ -519,10 +519,10 @@ internal abstract class Tiger <: BlockHash & ICryptoNotBuildIn {
                     56))]
             c *= 9
 
-            let temp_a = a
+            let tempA = a
             a = c
             c = b
-            b = temp_a
+            b = tempA
         }
 
         hash[0] ^= a

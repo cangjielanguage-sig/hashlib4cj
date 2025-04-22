@@ -20,12 +20,12 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
     }
 
     @OverflowWrapping
-    protected override func transformBlock(inputData: Array<UInt8>, a_index: Int) {
+    protected override func transformBlock(inputData: Array<UInt8>, index: Int) {
         if (inputData.size == 0) {
             return
         }
 
-        let data: Array<UInt32> = convertBytesToUInt32s(inputData, a_index, 64)
+        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index, length: 64)
 
         var p256_00 = state[0] ^ data[0]
         var p256_01 = state[1] ^ data[1]

@@ -85,7 +85,7 @@ public class TestDataProvider {
             let maxDataLength = hash.blockSize * 3 + 1
             for (dataLength in 0..=maxDataLength) {
                 for (key in keys) {
-                    ifSome(hash as IWithKey, {keyed => keyed.Key = key})
+                    ifSome(hash as IWithKey, {keyed => keyed.key = key})
                 }
                 saveLine(stringWriter, dataLength)
             }
@@ -116,7 +116,7 @@ public class TestDataProvider {
         var data = Array<Byte>(dataLength, repeat: 0)
         random.nextUInt8s(data)
         let bytes = hash.computeBytes(data).getBytes()
-        ifSome(hash as IWithKey, {keyed => stringWriter.writeln("Key: " + toHexString(keyed.Key))})
+        ifSome(hash as IWithKey, {keyed => stringWriter.writeln("Key: " + toHexString(keyed.key))})
         stringWriter.writeln("Repeat: 1")
         stringWriter.writeln("Message: " + toHexString(data))
         stringWriter.writeln("Hash: ${toHexString(bytes).toAsciiUpper()}")

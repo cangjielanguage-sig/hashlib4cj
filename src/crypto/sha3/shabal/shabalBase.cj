@@ -62,7 +62,6 @@ internal abstract class ShabalBase <: BlockHash & ICryptoNotBuildIn {
 
     @OverflowWrapping
     protected override func transformBlock(inputData: Array<UInt8>, index: Int) {
-        //HACK 奇怪的批量初始化方式
         var (A00, A01, A02, A03, A04, A05, A06, A07, A08, A09, A0A, A0B) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32,
             0u32, 0u32, 0u32, 0u32, 0u32)
         var (B0, B1, B2, B3, B4, B5, B6, B7, B8, B9, BA, BB, BC, BD, BE, BF) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32,
@@ -442,7 +441,7 @@ internal abstract class ShabalBase <: BlockHash & ICryptoNotBuildIn {
         pad[0] = 0x80
         buffer.feed(pad, blockSize - buffer.position)
 
-        let bufferData = convertBytesToUInt32s(buffer.getBytes(), 0, blockSize)
+        let bufferData = convertBytesToUInt32s(buffer.getBytes(), 0, length: blockSize)
         A00 = mA[0]
         A01 = mA[1]
         A02 = mA[2]

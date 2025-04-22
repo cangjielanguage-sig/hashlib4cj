@@ -4,13 +4,9 @@ abstract class BlockHash <: Hash & IBlockHash {
     protected let buffer: HashBuffer
     protected var processedBytes: UInt64
 
-    protected init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = -1) {
-        //默认值可以调整
+    protected init(hashSize: Int64, blockSize: Int64, bufferSize!: Int64 = blockSize) {
         super(hashSize, blockSize)
-        buffer = HashBuffer(match (bufferSize) {
-            case -1 => blockSize
-            case _ => bufferSize
-        })
+        buffer = HashBuffer(bufferSize)
         processedBytes = 0
     }
 
@@ -31,17 +27,17 @@ abstract class BlockHash <: Hash & IBlockHash {
 
         // 处理缓冲区残留数据
         if (!buffer.isEmpty) {
-            var tempProcessed = processedBytes
-            let (isFull, newIndex, newLength, newProcessed) = buffer.feed(
+            // var tempProcessed = processedBytes
+            var isFull = false
+            (isFull, currentIndex, remaining, processedBytes) = buffer.feed(
                 data,
                 currentIndex,
                 remaining,
-                tempProcessed
+                processedBytes
             )
-
-            currentIndex = newIndex
-            remaining = newLength
-            processedBytes = newProcessed
+            // currentIndex = newIndex
+            // remaining = newLength
+            // processedBytes = newProcessed
 
             if (isFull) {
                 transformBuffer()
@@ -58,18 +54,17 @@ abstract class BlockHash <: Hash & IBlockHash {
 
         // 处理剩余数据
         if (remaining > 0) {
-            var tempProcessed = processedBytes
-            let (_, newIndex, newLength, newProcessed) = buffer.feed(
+            // var tempProcessed = processedBytes
+            (_, currentIndex, remaining, processedBytes) = buffer.feed(
                 data,
                 currentIndex,
                 remaining,
-                tempProcessed
+                processedBytes
             )
-
             // 更新状态量
-            processedBytes = newProcessed
-            remaining = newLength
-            currentIndex = newIndex
+            // processedBytes = newProcessed
+            // remaining = newLength
+            // currentIndex = newIndex
         }
     }
 

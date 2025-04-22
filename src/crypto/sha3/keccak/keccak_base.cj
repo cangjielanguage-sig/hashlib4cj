@@ -8,7 +8,6 @@ internal abstract class KeccakBase <: BlockHash & ICryptoNotBuildIn {
 
     public init(size: HashSize) {
         super(size.getInt(), 200 - (size.getInt() * 2))
-        //TODO 初始化state
     }
 
     @OverflowWrapping
@@ -2727,7 +2726,6 @@ internal abstract class KeccakBase <: BlockHash & ICryptoNotBuildIn {
     }
 
     protected override func getResult(): Array<UInt8> {
-        //HACK 缺省参数问题
         convertUInt64sToBytes(state, 0, state.size).slice(0, hashSize)
     }
     public override func initialize(): Unit {

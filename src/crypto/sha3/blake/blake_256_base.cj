@@ -4,41 +4,37 @@ import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
 internal abstract class Blake256Base <: BlakeBase {
-    //#region 常量定义
     private static let initialState256: Array<UInt32> = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F,
         0x9B05688C, 0x1F83D9AB, 0x5BE0CD19]
-
     private static let initialState224: Array<UInt32> = [0xC1059ED8, 0x367CD507, 0x3070DD17, 0xF70E5939, 0xFFC00B31,
         0x68581511, 0x64F98FA7, 0xBEFA4FA4]
-    //#endregion
-
     private var state: Array<UInt32> = Array<UInt32>(8, repeat: 0)
-
+    
     public init(hashSize: HashSize) {
         super(hashSize, 64)
     }
 
     @OverflowWrapping
-    protected override func transformBlock(a_data: Array<Byte>, a_index: Int) {
-        if (a_data.size == 0) {
+    protected override func transformBlock(data: Array<Byte>, index: Int) {
+        if (data.size == 0) {
             return
         }
-        let m0 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 0)
-        let m1 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 1)
-        let m2 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 2)
-        let m3 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 3)
-        let m4 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 4)
-        let m5 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 5)
-        let m6 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 6)
-        let m7 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 7)
-        let m8 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 8)
-        let m9 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 9)
-        let m10 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 10)
-        let m11 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 11)
-        let m12 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 12)
-        let m13 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 13)
-        let m14 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 14)
-        let m15 = convertBytesToUInt32SwapOrder(a_data, a_index + 4 * 15)
+        let m0 = convertBytesToUInt32SwapOrder(data, index + 4 * 0)
+        let m1 = convertBytesToUInt32SwapOrder(data, index + 4 * 1)
+        let m2 = convertBytesToUInt32SwapOrder(data, index + 4 * 2)
+        let m3 = convertBytesToUInt32SwapOrder(data, index + 4 * 3)
+        let m4 = convertBytesToUInt32SwapOrder(data, index + 4 * 4)
+        let m5 = convertBytesToUInt32SwapOrder(data, index + 4 * 5)
+        let m6 = convertBytesToUInt32SwapOrder(data, index + 4 * 6)
+        let m7 = convertBytesToUInt32SwapOrder(data, index + 4 * 7)
+        let m8 = convertBytesToUInt32SwapOrder(data, index + 4 * 8)
+        let m9 = convertBytesToUInt32SwapOrder(data, index + 4 * 9)
+        let m10 = convertBytesToUInt32SwapOrder(data, index + 4 * 10)
+        let m11 = convertBytesToUInt32SwapOrder(data, index + 4 * 11)
+        let m12 = convertBytesToUInt32SwapOrder(data, index + 4 * 12)
+        let m13 = convertBytesToUInt32SwapOrder(data, index + 4 * 13)
+        let m14 = convertBytesToUInt32SwapOrder(data, index + 4 * 14)
+        let m15 = convertBytesToUInt32SwapOrder(data, index + 4 * 15)
 
         let c32_0: UInt32 = 0x243F6A88
         let c32_1: UInt32 = 0x85A308D3
