@@ -41,7 +41,7 @@ public abstract class BlueMidnightWish512Base <: BlueMidnightWishBase {
             return
         }
 
-        let data: Array<UInt64> = convertBytesToUInt64s(inputData, index, 128)
+        let data: Array<UInt64> = convertBytesToUInt64s(inputData, index: index, length: 128)
 
         var p512_00 = state[0] ^ data[0]
         var p512_01 = state[1] ^ data[1]

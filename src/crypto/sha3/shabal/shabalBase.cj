@@ -441,7 +441,7 @@ internal abstract class ShabalBase <: BlockHash & ICryptoNotBuildIn {
         pad[0] = 0x80
         buffer.feed(pad, blockSize - buffer.position)
 
-        let bufferData = convertBytesToUInt32s(buffer.getBytes(), 0, length: blockSize)
+        let bufferData = convertBytesToUInt32s(buffer.getBytes(), index:0, length: blockSize)
         A00 = mA[0]
         A01 = mA[1]
         A02 = mA[2]

@@ -269,7 +269,7 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
         let m: Array<UInt32> = Array<UInt32>(8, repeat: 0)
         var c = UInt32(0)
         //TODO 完成转换
-        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index, length: 32)
+        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index:index, length: 32)
         //println("data: ${data}")
         for (i in 0..8) {
             let a = data[i]

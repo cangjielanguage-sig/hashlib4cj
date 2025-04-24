@@ -13,7 +13,7 @@ internal abstract class Groestl512Base <: GroestlBase {
         if (inputData.size == 0) {
             return
         }
-        let m = convertBytesToUInt64s(inputData, index, blockSize)
+        let m = convertBytesToUInt64s(inputData, index: index, length: blockSize)
         var y0: UInt64 = 0
         var y1: UInt64 = 0
         var y2: UInt64 = 0
