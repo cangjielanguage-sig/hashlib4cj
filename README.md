@@ -90,9 +90,6 @@
 │   │   │   │   ├── echo_256.cj
 │   │   │   │   ├── echo_512.cj
 │   │   │   │   └── echo_base.cj
-│   │   │   ├── fugue
-│   │   │   │   ├── fugue_256_base.cj
-│   │   │   │   └── fugue_base.cj
 │   │   │   ├── groestl
 │   │   │   │   ├── groestl_224.cj
 │   │   │   │   ├── groestl_256.cj
@@ -264,7 +261,7 @@ DE460C8BD178BFD595155E37F5DFFB149C8AD6CFA2019C68FCECC4A6A728C559
 
 支持多种输入和输出
 
-```
+```cangjie
 import hashlib4cj.crypto.Gost
 
 main(): Unit {
