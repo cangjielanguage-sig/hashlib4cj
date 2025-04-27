@@ -9,7 +9,7 @@ import std.sync.*
 import std.collection.concurrent.*
 import hashlib4cj.extensions.*
 
-public abstract class Hash <: IHash {
+internal abstract class Hash <: IHash {
     public static var BUFFER_SIZE: Int64 = 64 * 1024
 
     public Hash(private let hashSize_: Int64, private let blockSize_: Int64) {}

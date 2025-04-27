@@ -165,7 +165,7 @@ public class Murmur2 <: MultipleTransformNonBlock & IHash32 & IFastHash32 & IHas
     public func computeFloat64Fast(data: Float64): Int32 {
         return computeInt64Fast(convertBytesToInt64(getBytes(data), 0))
     }
-\
+
     @OverflowWrapping
     public func computeStringFast(data: String): Int32 {
         initialize()

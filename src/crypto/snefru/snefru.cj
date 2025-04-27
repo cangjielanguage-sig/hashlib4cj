@@ -4,9 +4,7 @@ import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
 public abstract class Snefru <: BlockHash & ICryptoNotBuildIn {
-    //#region 常量定义
     private static let shifts: Array<Int> = [16, 8, 16, 24]
-
     private static let boxes: Array<Array<UInt32>> = [
         [0x64F9001B, 0xFEDDCDF6, 0x7C8FF1E2, 0x11D71514, 0x8B8C18D3, 0xDDDF881E, 0x6EAB5056, 0x88CED8E1, 0x49148959,
             0x69C56FD5, 0xB7994F03, 0x0FBCEE3E, 0x3C264940, 0x21557E58, 0xE14B3FC2, 0x2E5CF591, 0xDCEFF8CE, 0x092A1648,

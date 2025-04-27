@@ -1,6 +1,6 @@
 package hashlib4cj
 
-public class HashBuffer <: ToString {
+class HashBuffer <: ToString {
     private var buffer: Array<UInt8>
     private var pos: Int = 0
 

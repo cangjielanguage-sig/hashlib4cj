@@ -12,16 +12,37 @@
 
 ## 介绍
 
-**hashlib4cj** 是一个专注于哈希算法与数据完整性校验的开源库，提供 **80+ 种哈希函数**实现，涵盖加密级哈希、非加密哈希、校验和等场景。
+**hashlib4cj** 是一个专注于哈希算法与数据完整性校验的开源库，提供 **100+ 种哈希函数**实现，涵盖加密级哈希、非加密哈希、校验和等场景。
 
 ### 项目特性
 
-- **多类型哈希支持**
-  - **加密哈希**：SHA-3系列（Keccak、BLAKE、Groestl等）、RIPEMD（128/160/256/320）、GOST、Whirlpool、Tiger等
-  - **非加密哈希**：MurmurHash3（128位）、SipHash（64位）等
-  - **校验和**：Adler-32、CRC32等轻量级校验
-- **多比特位宽覆盖**
-  - 全比特位支持：32位（Hash32）、64位（Hash64）、128位（Hash128）及扩展位宽（如224/256/384/512位）
+- #### **多类型哈希支持**
+  
+  - **加密哈希**：
+    - **SHA-3系列**：
+      - **核心算法**：Keccak（224/256/384/512位）、BLAKE（224/256/384/512位）、Grøstl（224/256/384/512位）、JH（224/256/384/512位）、Shabal（224/256/384/512位）、CubeHash（224/256/384/512位）
+      - **NIST决赛候选算法**：Blue Midnight Wish（256/512位）、ECHO（224/256/384/512位）、Luffa（224/256/384/512位）、SIMD（256/512位）、Hamsi（224/256/384/512位）
+    - **RIPEMD家族**：RIPEMD-128、RIPEMD-160、RIPEMD-256、RIPEMD-320
+    - **GOST系列**：GOST R 34.11-94（256位）
+    - **其他经典算法**：
+      - Whirlpool（512位）
+      - Tiger（128/160/192位）与Tiger2（128/160/192位），支持3轮或4轮变种
+      - HAS-160（160位）
+      - Panama（256位）
+      - RadioGatun（32/64位）
+      - Snefru（128/256位，支持4轮或8轮变种）
+  - **非加密哈希**：
+    - **高性能哈希**：
+      - MurmurHash3（128位）
+      - SipHash（64位）
+    - **轻量级哈希**：
+      - 32位系列：AP、Bernstein、BKDR、DEK、DJB、ELF、FNV-1/FNV-1a、PJW、Rotating、RS、SDBM、SuperFast、Shift-and-Xor
+      - 64位系列：FNV-64、FNV-1a-64、Murmur2-64
+  - **校验和**：
+    - **Adler-32**：标准Adler-32校验和
+    - **CRC系列**：
+      - CRC-32（IEEE、Castagnoli、Koopman、Q等多项式变种）
+      - CRC-64（ECMA、ISO等多项式变种）
 
 ### 项目计划
 
@@ -87,7 +108,9 @@
 │   │   │   │   ├── cube_hash_512.cj
 │   │   │   │   └── cube_hash_base.cj
 │   │   │   ├── echo
+│	│	│	│	├── echo_224.cj
 │   │   │   │   ├── echo_256.cj
+│	│	│	│	├── echo_384.cj
 │   │   │   │   ├── echo_512.cj
 │   │   │   │   └── echo_base.cj
 │   │   │   ├── groestl
@@ -187,49 +210,122 @@
 │   ├── multiple_transform_nonblock.cj
 │   ├── test
 │   │   ├── HLT
-│   │   │   ├── checksum_test.cj
-│   │   │   ├── crypro_test.cj
-│   │   │   ├── hash128_test.cj
-│   │   │   ├── hash32_test.cj
-│   │   │   ├── hash64_test.cj
-│   │   │   ├── hashes_hlt_base_test.cj
-│   │   │   ├── hashresult_test.cj
 │   │   ├── LLT
-│   │   │   ├── checksum_test.cj
-│   │   │   ├── crypro_test.cj
-│   │   │   ├── hash128_test.cj
-│   │   │   ├── hash32_test.cj
-│   │   │   ├── hash64_test.cj
-│   │   │   ├── hashresutl_test.cj
-│   │   │   ├── hashse_llt_base_test.cj
 │   │   │   └── toolkit_test
-│   │   │       ├── array_segment_test.cj
-│   │   │       ├── bit_converter_test.cj
-│   │   │       └── block_copy_test.cj
-│   │   └── package.cj
 │   ├── test_helper
 │   │   ├── assert.cj
 │   │   └── test_data_provider.cj
 │   └── toolkit
-│       ├── array_segment.cj
-│       ├── bit_converter.cj
-│       ├── bit_rotations.cj
-│       ├── block_copy.cj
-│       ├── file_reader.cj
-│       └── value_restorer.cj
-
-
 ```
 
-### 接口说明
+### API说明
 
-主要类和函数接口说明，详见 [API](./doc/feature_api.md)
+#### 	Hash：
 
+```cangjie
+    func initialize(): Unit
+    //一次性哈希计算
+    func computeAny(data: Any): HashResult
+    func computeByte(data: Byte): HashResult
+    func computeBool(data: Bool): HashResult
+    func computeRune(data: Rune): HashResult
+    func computeStringUTF8(data: String): HashResult
+    func computeInt16(data: Int16): HashResult
+    func computeInt32(data: Int32): HashResult
+    func computeInt64(data: Int64): HashResult
+    func computeUInt16(data: UInt16): HashResult
+    func computeUInt32(data: UInt32): HashResult
+    func computeUInt64(data: UInt64): HashResult
+    func computeFloat32(data: Float32): HashResult
+    func computeFloat64(data: Float64): HashResult
+    func computeRunes(data: Array<Rune>): HashResult
+    func computeBytes(data: Array<Byte>): HashResult
+    func computeInt16s(data: Array<Int16>): HashResult
+    func computeInt32s(data: Array<Int32>): HashResult
+    func computeInt64s(data: Array<Int64>): HashResult
+    func computeUInt16s(data: Array<UInt16>): HashResult
+    func computeUInt32s(data: Array<UInt32>): HashResult
+    func computeUInt64s(data: Array<UInt64>): HashResult
+    func computeFloat32s(data: Array<Float32>): HashResult
+    func computeFloat64s(data: Array<Float64>): HashResult
+    func computeStream(data: IOStream, length!: Int64): HashResult
+    func computeFile(fileName: String, from: Int64, length: Int64): HashResult
+    func computeFileFromPath(fileName: Path, from: Int64, length: Int64): HashResult
+    
+    //增量哈希计算
+    func transformFinal(): HashResult//得到结果
+    func transformBytes(data: Array<Byte>): Unit
+    func transformBytes(data: Array<Byte>, index: Int64): Unit
+    func transformBytes(data: Array<Byte>, index: Int64, length: Int64): Unit
+    func transformAny(data: Any): Unit
+    func transformByte(data: Byte): Unit
+    func transformBool(data: Bool): Unit
+    func transformRune(data: Rune): Unit
+    func transformStringUTF8(data: String): Unit
+    func transformInt16(data: Int16): Unit
+    func transformInt32(data: Int32): Unit
+    func transformInt64(data: Int64): Unit
+    func transformUInt16(data: UInt16): Unit
+    func transformUInt32(data: UInt32): Unit
+    func transformUInt64(data: UInt64): Unit
+    func transformFloat32(data: Float32): Unit
+    func transformFloat64(data: Float64): Unit
+    func transformRunes(data: Array<Rune>): Unit
+    func transformInt16Array(data: Array<Int16>): Unit
+    func transformInt32s(data: Array<Int32>): Unit
+    func transformInt64s(data: Array<Int64>): Unit
+    func transformUInt16s(data: Array<UInt16>): Unit
+    func transformUInt32s(data: Array<UInt32>): Unit
+    func transformUInt64s(data: Array<UInt64>): Unit
+    func transformFloat32s(data: Array<Float32>): Unit
+    func transformFloat64s(data: Array<Float64>): Unit
+    func transformStream(data: IOStream, length!: Int64): Unit
+    func transformFile(fileName: String, from: Int64, length: Int64): Unit
+    func transformFile(fileName: Path, from: Int64, length: Int64): Unit
+```
+
+#### HashResult
+
+支持多种类型的输入和输出
+
+```
+    public init(data: UInt32)
+    public init(data: Int32)
+    public init(data: UInt64)
+    public init(data: Int64)
+    public init(data: Array<Byte>)
+    //多种输出
+    public func getBytes(): Array<Byte>
+    public func getUInt32(): UInt32
+    public func getInt32(): Int32
+    public func getUInt64(): UInt64
+    public func getInt64(): Int64
+    public func toString(): String
+    public func equals(other: HashResult): Bool
+    public operator func ==(rhs: HashResult): Bool
+    public func clone(): HashResult
+    public func getHashCode(): Int64
+```
 
 ## 使用说明
+
+### 引入依赖
+
+在 `cjpm.toml` 中的 `[dependencies]` 内添加如下内容：
+
+```toml
+hashlib4cj = { git = "https://gitcode.com/FriskKA/hashlib4cj", branch = "main" }
+```
+
+在控制台输入
+
+```shell
+cjpm update
+```
+
 ### 编译构建
 
-描述具体的编译过程：
+在控制台输入：
 
 ```shell
 cjpm build
@@ -302,14 +398,14 @@ main(): Unit {
 
 ## 约束与限制
 
-​	需要CangJie编译器 v0.58.3 或更高版本
+支持仓颉版本 `0.58.3`
+
+## 开源协议
+
+本项目基于[MIT License](LICENSE)，欢迎给我们提交PR，欢迎参与任何形式的贡献。
 
 ## 参与贡献
-
-本项目基于 MIT License，欢迎给我们提交PR，欢迎参与任何形式的贡献。
 
 本项目committer：[@FriskKA](https://gitcode.com/FriskKa)
 
 This project is supervised by [@zhangyin_gitcode](https://gitcode.com/zhangyin_gitcode) (HUAWEI Developer Advocate).
-
-![img](https://raw.gitcode.com/SIGCANGJIE/homepage/attachment/uploads/9b648c07-efc2-4eb3-b02f-eab18c77beea/devadvocate.png?id=4920641)

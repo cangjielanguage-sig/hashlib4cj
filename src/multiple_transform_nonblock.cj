@@ -2,7 +2,8 @@ package hashlib4cj
 
 import std.collection.*
 import hashlib4cj.toolkit.ArraySegment
-public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
+
+abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
     private let list: ArrayList<ArraySegment<UInt8>> = ArrayList<ArraySegment<UInt8>>()
 
     protected init(hashSize: Int, blockSize: Int) {

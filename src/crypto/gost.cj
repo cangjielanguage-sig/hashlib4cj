@@ -4,12 +4,11 @@ import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
 public class Gost <: BlockHash & ICryptoNotBuildIn {
-    //#region 常量定义
     private static let sbox1: Array<UInt32> = Array<UInt32>(256, repeat: 0)
     private static let sbox2: Array<UInt32> = Array<UInt32>(256, repeat: 0)
     private static let sbox3: Array<UInt32> = Array<UInt32>(256, repeat: 0)
     private static let sbox4: Array<UInt32> = Array<UInt32>(256, repeat: 0)
-
+    
     static init() {
         let sbox: Array<Array<UInt32>> = [
             [4, 10, 9, 2, 13, 8, 0, 14, 6, 11, 1, 12, 7, 15, 5, 3],
@@ -39,8 +38,6 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
             }
         }
     }
-    //#endregion
-
     private var state: Array<UInt32> = Array<UInt32>(8, repeat: 0)
     private var hash: Array<UInt32> = Array<UInt32>(8, repeat: 0)
 
