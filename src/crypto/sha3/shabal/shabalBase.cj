@@ -4,7 +4,6 @@ import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
 internal abstract class ShabalBase <: BlockHash & ICryptoNotBuildIn {
-    // region 常量
     private let AInit224: Array<UInt32> = [0xA5201467, 0xA9B8D94A, 0xD4CED997, 0x68379D7B, 0xA7FC73BA, 0xF1A2546B,
         0x606782BF, 0xE0BCFD0F, 0x2F25374E, 0x069A149F, 0x5E2DFF25, 0xFAECF061]
 
@@ -48,8 +47,6 @@ internal abstract class ShabalBase <: BlockHash & ICryptoNotBuildIn {
     private let CInit512: Array<UInt32> = [0xD9BF68D1, 0x58BAD750, 0x56028CB2, 0x8134F359, 0xB5D469D8, 0x941A8CC2,
         0x418B2A6E, 0x04052780, 0x7F07D787, 0x5194358F, 0x3C60D665, 0xBE97D79A, 0x950C3434, 0xAED9A06D, 0x2537DC8D,
         0x7CDB5969]
-
-    // endregion
 
     private var mA: Array<UInt32> = Array<UInt32>(12, repeat: 0)
     private var mB: Array<UInt32> = Array<UInt32>(16, repeat: 0)

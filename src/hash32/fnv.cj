@@ -23,9 +23,6 @@ public class FNV <: Hash & IHash32 & IBlockHash {
         }
 
         for (i in index..(index + length)) {
-            // 64位中间计算防止溢出
-            //let hashTemp = currentHash.mul(FNV_PRIME) ^ UInt32(bytes[i])
-            // 强制截断为32位
             currentHash = (currentHash*FNV_PRIME) ^ UInt32(bytes[i])
         }
     }

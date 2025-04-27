@@ -24,7 +24,6 @@ public abstract class HashesHLTBaseTest {
             all: ArrayList<() -> Any>(
                 [
                     {=> random.nextRune()},
-                    // Byte为内置类型 UInt8 的别名
                     {=> random.nextUInt8()},
                     {=> random.nextUInt16()},
                     {=> random.nextUInt32()},
@@ -34,7 +33,6 @@ public abstract class HashesHLTBaseTest {
                     {=> random.nextInt32()},
                     {=> random.nextInt64()},
                     {=> random.nextFloat32()},
-                    // TODO 暂时不考虑支持
                     // {=> random.nextFloat16()},
                     {=> random.nextString(random.nextInt64(200))},
                     {=> random.nextRunes(random.nextInt64(200))},
@@ -132,7 +130,6 @@ public abstract class HashesHLTBaseTest {
 
     public func testHashStream(hash: IHash, blockSize: Int64): Unit {
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
-            //HACK 一个循环以上的测试，是否能够完成测试存疑
             for (i in 0..2) {
                 let data = Array<Byte>(i * 13, repeat: 0)
                 random.nextUInt8s(data)
@@ -174,7 +171,6 @@ public abstract class HashesHLTBaseTest {
             let data = Array<Byte>(1011, repeat: 0)
             Random().nextUInt8s(data)
             let stream = ByteBuffer(data)
-            // TODO 考虑使用更好的写法
             var ex = false
             try {
                 stream.seek(SeekPosition.Begin(1011))
@@ -219,7 +215,6 @@ public abstract class HashesHLTBaseTest {
             remove(filePath)
         }
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
-            //HACK 一个循环以上的测试，是否能够完成测试存疑
             for (i in 0..2) {
                 let tempData = Array<Byte>(i * 13, repeat: 0)
                 random.nextUInt8s(tempData)

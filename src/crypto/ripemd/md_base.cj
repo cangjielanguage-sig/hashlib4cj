@@ -40,10 +40,8 @@ internal abstract class MDBase <: BlockHash & ICryptoNotBuildIn {
             case false => 120 - buffer.position
         }
         var pad = Array<Byte>(padIndex + 8, repeat: 0)
-
         pad[0] = 0x80
         convertUInt64ToBytes(bits, pad, padIndex)
-        
         transformBytes(pad, 0, padIndex + 8)
     }
 }

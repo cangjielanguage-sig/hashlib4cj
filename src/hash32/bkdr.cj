@@ -29,12 +29,5 @@ public class BKDR <: Hash & IHash32 & IBlockHash {
             bkdrHash = UInt32(temp & 0xFFFFFFFF)
             i++
         }
-        // try {
-
-        // } catch (e: OverflowException) {
-        //     println(e.toString())
-        //     // println("bernsteinHash: ${bernsteinHash}")
-        //     // println("index: ${_index},length: ${length}")
-        // }
     }
 }

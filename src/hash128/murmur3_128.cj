@@ -31,8 +31,6 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
     protected override func finish() {
         let length = buffer.position
         let data = buffer.getBytesZeroPadded()
-
-        // 处理尾部数据块 (8-15字节)
         if (length > 8) {
             var k2: UInt64 = 0u64
             let startIndex = 8
@@ -62,7 +60,6 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
             h2 ^= k2
         }
 
-        // 处理前8字节
         if (length > 0) {
             var k1: UInt64 = 0u64
             for (i in 0..min(8, length)) {
@@ -74,7 +71,6 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
             h1 ^= k1
         }
 
-        // 最终混合
         h1 ^= UInt64(processedBytes)
         h2 ^= UInt64(processedBytes)
 
@@ -99,11 +95,8 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
 
     @OverflowWrapping
     protected override func transformBlock(data: Array<Byte>, index: Int) {
-        // 处理64位块
         let k1 = convertBytesToUInt64(data, index)
         let k2 = convertBytesToUInt64(data, index + 8)
-
-        // 处理k1
         var temp = k1 * C1
         temp = (temp << 31) | (temp >> 33)
         temp *= C2
@@ -112,8 +105,6 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
         h1 = (h1 << 27) | (h1 >> 37)
         h1 += h2
         h1 = h1 * 5 + UInt64(C3)
-
-        // 处理k2
         temp = k2 * C2
         temp = (temp << 33) | (temp >> 31)
         temp *= C1

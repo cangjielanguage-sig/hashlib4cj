@@ -15,7 +15,7 @@ public abstract class Luffa256Base <: LuffaBase {
         super(hashSize)
         resultBlocks = 3
         ivLength = 24
-        //子类调用 initialize()
+        //initialize()
     }
 
     public override func transformBlock(inputData: Array<UInt8>, index: Int): Unit {

@@ -40,7 +40,6 @@ internal abstract class SIMD256Base <: SIMDBase {
 
     @OverflowWrapping
     private func round4(y: Array<Int32>, i: Int, r: Int, s: Int, t: Int, u: Int) {
-        // let code = i < 2 ? 185 : 233
         let code: Int32 = match (i < 2) {
             case true => 185
             case false => 23

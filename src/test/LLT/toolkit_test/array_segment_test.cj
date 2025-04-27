@@ -71,7 +71,7 @@ public class ArraySegmentTest {
 
         @Expect(result.toArray(), [2u8, 3u8, 4u8])
     }
-    //边界测试
+    
     @TestCase
     public func testZeroSizeSegment(): Unit {
         let arr = [1, 2, 3]

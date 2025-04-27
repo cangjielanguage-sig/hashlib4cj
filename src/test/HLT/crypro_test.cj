@@ -320,9 +320,4 @@ class CryptoTest <: HashesHLTBaseTest {
     func test_crypto_ripemd320(): Unit {
         testHLT(RIPEMD320())
     }
-
-    // @TestCase
-    // func test_crypto_skein_256(): Unit {
-    //     testMultipleTransformsWithRandomData(Skein256())
-    // }
 }

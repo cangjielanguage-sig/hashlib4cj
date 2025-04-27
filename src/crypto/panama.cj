@@ -114,10 +114,7 @@ public class Panama <: BlockHash & ICryptoNotBuildIn {
         let tap16 = (tap + 16) & TAP_MASK
         tap = (tap - 1) & TAP_MASK
         let tap25 = (tap + 25) & TAP_MASK
-
         generateTheta(theta)
-
-        // region 更新stages
         stages[tap25][0] ^= stages[tap][2]
         stages[tap25][1] ^= stages[tap][3]
         stages[tap25][2] ^= stages[tap][4]
@@ -126,13 +123,9 @@ public class Panama <: BlockHash & ICryptoNotBuildIn {
         stages[tap25][5] ^= stages[tap][7]
         stages[tap25][6] ^= stages[tap][0]
         stages[tap25][7] ^= stages[tap][1]
-
         for (i in 0..8) {
             stages[tap][i] ^= workBuffer[i]
         }
-        // endregion
-
-        // region 更新state
         state[0] = theta[0] ^ 0x01u32
         for (i in 0..8) {
             state[i + 1] = theta[i + 1] ^ workBuffer[i]
@@ -140,21 +133,12 @@ public class Panama <: BlockHash & ICryptoNotBuildIn {
         for (i in 9..17) {
             state[i] = theta[i] ^ stages[tap16][i - 9]
         }
-        // endregion
     }
-    // endregion
-
-    // region 工具方法
     protected override func getResult(): Array<Byte> {
         convertUInt32sToBytes(state, index: 9, length: 8)
     }
 
-    // private func rotateLeft(x: UInt32, n: Int) : UInt32 {
-    //     (x << n) | (x >> (32 - n))
-    // }
-
     private func convertBytesToUInt32s(data: Array<Byte>, index: Int, length: Int): Array<UInt32> {
-        // assert(length % 4 == 0, "长度必须是4的倍数")
         let result = Array<UInt32>(length / 4, repeat: 0u32)
         for (i in 0..result.size) {
             let offset = index + i * 4

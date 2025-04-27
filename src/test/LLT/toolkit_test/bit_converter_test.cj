@@ -234,24 +234,13 @@ public class BitConverterTest {
 
     @TestCase
     public func testConvertUInt64sToBytes_MultipleElements(): Unit {
-        // let length = 1000000 // 1百万个元素
-        // let inputArray: Array<UInt64> = Array<UInt64>(length, repeat: 0)
-        // for (i in 0..length) {
-        //     inputArray[i] = UInt64(i)
-        // }
         let inputArray: Array<UInt64> = [1, 2, 3]
         let result = convertUInt64sToBytes(inputArray, 0, 3)
         let expected: Array<Byte> = [1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0]
-        //@Expect(result, result)
         @Expect(result, expected)
     }
     @TestCase
     public func testUInt64ArrayBitConverter(): Unit {
-        // let length = 1000000 // 1百万个元素
-        // let inputArray: Array<UInt64> = Array<UInt64>(length, repeat: 0)
-        // for (i in 0..length) {
-        //     inputArray[i] = UInt64(i)
-        // }
         let inputArray: Array<UInt64> = [1, 2, 3]
         let result = convertUInt64sToBytes(inputArray)
         let expected: Array<Byte> = [1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0]

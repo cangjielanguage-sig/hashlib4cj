@@ -305,28 +305,20 @@ internal abstract class SIMD512Base <: SIMDBase {
         v = y[index + stripe * 15]
         y[index + stripe * 14] = u + v
         y[index + stripe * 15] = (u - v) << 0
-
-        // 验证索引范围防止越界
         var maxIndex = Int64(index) + Int64(stripe) * 15
         if (maxIndex >= y.size) {
             throw Exception("Stripe calculation exceeds array bounds")
         }
-
-        // 带溢出检查的版本
         for (i in 0..=15) {
             var offset = Int64(stripe) * Int64(i)
             var idx = Int64(index) + offset
-
-            // 第一步运算
             var temp = y[idx]
             var masked = temp & 0xff
             var shifted = temp >> 8
             y[idx] = masked - shifted
-
-            // 第二步条件调整
             y[idx] = match {
                 case y[idx] <= 128 => y[idx]
-                case _ => Int32((y[idx] - 257)) // 确保结果类型
+                case _ => Int32((y[idx] - 257))
             }
         }
     }
