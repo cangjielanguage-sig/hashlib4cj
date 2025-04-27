@@ -4,15 +4,14 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-95.4%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-98.9%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化/毕业-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Crypto-brightgreen" style="display: inline-block;" />
 </p>
 
-
 ## 介绍
 
-**hashlib4cj** 是一个专注于哈希算法与数据完整性校验的开源库，提供 **100+ 种哈希函数**实现，涵盖加密级哈希、非加密哈希、校验和等场景。
+**hashlib4cj** 是一个专注于哈希算法与数据完整性校验的开源库，提供 **80+ 种哈希函数**实现，涵盖加密级哈希、非加密哈希、校验和等场景。
 
 ### 项目特性
 
@@ -64,7 +63,7 @@
 │   │   │   ├── crc_32_castagnoli.cj
 │   │   │   ├── crc_32_koopman.cj
 │   │   │   ├── crc_32_polynomials.cj
-│   │   │   ├── crc_ieee.cj
+│   │   │   ├── crc_32_ieee.cj
 │   │   │   └── ctc_32_q.cj
 │   │   └── crc_64
 │   │       ├── crc_64.cj
@@ -286,7 +285,7 @@
 
 #### HashResult
 
-支持多种类型的输入和输出
+支持多种类型的输入和输出：
 
 ```
     public init(data: UInt32)

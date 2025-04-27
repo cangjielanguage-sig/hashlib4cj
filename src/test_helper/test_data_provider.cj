@@ -90,10 +90,10 @@ public class TestDataProvider {
                 saveLine(stringWriter, dataLength)
             }
             if (hash is ICrypto) {
-                let repeats = [167772, 671088]
+                //let repeats = [167772, 671088]
                 let testStr = "abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmno"
                 let testData = testStr.toArray()
-                for (repeat in repeats) {
+                for (repeat in [167772, 671088]) {
                     hash.initialize()
                     for (_ in 0..repeat) {
                         hash.transformBytes(testData)

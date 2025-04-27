@@ -676,7 +676,7 @@ internal abstract class ShabalBase <: BlockHash & ICryptoNotBuildIn {
         A01 += C4
         A00 += C3
 
-        for (i in 0..3) {
+        for (_ in 0..3) {
             tmp = B0
             B0 = C0
             C0 = tmp
