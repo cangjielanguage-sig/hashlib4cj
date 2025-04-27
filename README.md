@@ -255,6 +255,7 @@ cjpm build
 
 ```cangjie
 import hashlib4cj.crypto.sha3.echo.Echo256
+
 main(): Unit {
     let echo = Echo256()
     let res = echo.computeStringUTF8("hashlib4cj")
@@ -296,6 +297,7 @@ main(): Unit {
 
 ```cangjie
 import hashlib4cj.crypto.Gost
+
 main(): Unit {
     let gost = Gost()
     gost.transformInt8(4)
