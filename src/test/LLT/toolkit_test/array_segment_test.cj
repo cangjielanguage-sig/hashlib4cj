@@ -23,7 +23,6 @@ public class ArraySegmentTest {
         })
     }
 
-    // // region 索引访问测试
     @TestCase
     public func testIndexAccess(): Unit {
         let arr = [10, 20, 30, 40, 50]
@@ -45,9 +44,7 @@ public class ArraySegmentTest {
             let _ = seg[2]
         })
     }
-    // // endregion
 
-    // // region 范围访问测试
     @TestCase
     public func testRangeAccess(): Unit {
         let arr = [0, 1, 2, 3, 4, 5]
@@ -62,9 +59,6 @@ public class ArraySegmentTest {
         let seg = ArraySegment(["a", "b", "c", "d"])
         @Expect(seg[0..4], ["a", "b", "c", "d"])
     }
-    // // endregion
-
-    //迭代器测试
     @TestCase
     public func testIterator(): Unit {
         let arr = [1u8, 2u8, 3u8, 4u8, 5u8]
@@ -96,7 +90,6 @@ public class ArraySegmentTest {
         @Expect(seg.size, arr.size)
     }
 
-    //类型泛型测试
     @TestCase
     public func testStringType(): Unit {
         let arr = ["apple", "banana", "cherry"]
@@ -114,7 +107,8 @@ public class ArraySegmentTest {
         @Expect(seg[1].x, 3)
     }
 }
-public struct testStruct{
+
+internal struct testStruct{
    public let x: Int
    public let y: Int
    public init(x: Int, y: Int) {

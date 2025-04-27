@@ -337,4 +337,24 @@ public class BitConverterTest {
             convertBytesToUInt32sSwapOrder(inputArray,  0,  7)
         })
     }
+
+    @TestCase
+    public func testConvertUInt64ToBytesSwapOrder_SingleElement(): Unit {
+        let input: UInt64 = 0x123456789ABCDEF0
+        let result = Array<Byte>(8, repeat: 0)
+        convertUInt64ToBytesSwapOrder(input,result, 0)
+        let expected: Array<UInt8> = [0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0]
+        @Expect(result, expected)
+    }
+
+    @TestCase
+    public func testConvertUInt64sToBytesSwapOrder_MultipleElements(): Unit {
+        let inputArray: Array<UInt64> = [0x123456789ABCDEF0, 0x0FEDCBA987654321]
+        let result = convertUInt64sToBytesSwapOrder(inputArray)
+        let expected: Array<UInt8> = [
+            0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0,
+            0x0F, 0xED, 0xCB, 0xA9, 0x87, 0x65, 0x43, 0x21
+        ]
+        @Expect(result, expected)
+    }
 }

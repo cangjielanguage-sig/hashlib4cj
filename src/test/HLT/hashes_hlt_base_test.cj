@@ -13,7 +13,6 @@ import std.fs.*
 import std.reflect.*
 import encoding.hex.*
 
-//TODO 分开改造完成
 @TestTemplate
 public abstract class HashesHLTBaseTest {
     protected let random: Random = Random()

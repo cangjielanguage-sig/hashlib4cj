@@ -16,18 +16,12 @@ abstract class BlockHash <: Hash & IBlockHash {
         index: Int,
         length: Int
     ): Unit {
-        // debug.assert(index >= 0 && length >= 0)
-        // debug.assert(index + length <= data.size)
-        //HACK 临时处理
         if (length == 0) {
             return
         }
         var currentIndex = index
         var remaining = length
-
-        // 处理缓冲区残留数据
         if (!buffer.isEmpty) {
-            // var tempProcessed = processedBytes
             var isFull = false
             (isFull, currentIndex, remaining, processedBytes) = buffer.feed(
                 data,
@@ -35,16 +29,11 @@ abstract class BlockHash <: Hash & IBlockHash {
                 remaining,
                 processedBytes
             )
-            // currentIndex = newIndex
-            // remaining = newLength
-            // processedBytes = newProcessed
-
             if (isFull) {
                 transformBuffer()
             }
         }
 
-        // 处理完整区块
         while (remaining >= buffer.capacity) {
             processedBytes += UInt64(buffer.capacity)
             transformBlock(data, currentIndex)
@@ -52,19 +41,13 @@ abstract class BlockHash <: Hash & IBlockHash {
             remaining -= buffer.capacity
         }
 
-        // 处理剩余数据
         if (remaining > 0) {
-            // var tempProcessed = processedBytes
             (_, currentIndex, remaining, processedBytes) = buffer.feed(
                 data,
                 currentIndex,
                 remaining,
                 processedBytes
             )
-            // 更新状态量
-            // processedBytes = newProcessed
-            // remaining = newLength
-            // currentIndex = newIndex
         }
     }
 
@@ -75,18 +58,12 @@ abstract class BlockHash <: Hash & IBlockHash {
 
     public override func transformFinal(): HashResult {
         finish()
-
-        // debug.assert(buffer.isEmpty, "Buffer not empty after finalization")
-
         let result = getResult()
-        // debug.assert(result.size == hashSize, "Invalid hash size")
-
         initialize()
         return HashResult(result)
     }
 
     protected func transformBuffer(): Unit {
-        // debug.assert(buffer.isFull, "Buffer not full")
         transformBlock(buffer.getBytes(), 0)
     }
 
