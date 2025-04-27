@@ -8,7 +8,8 @@
 
 ```cangjie
     func initialize(): Unit
-    //一次性哈希计算
+    
+    /*一次性哈希计算*/
     func computeAny(data: Any): HashResult
     func computeByte(data: Byte): HashResult
     func computeBool(data: Bool): HashResult
@@ -36,8 +37,9 @@
     func computeFile(fileName: String, from: Int64, length: Int64): HashResult
     func computeFileFromPath(fileName: Path, from: Int64, length: Int64): HashResult
     
-    //增量哈希计算
-    func transformFinal(): HashResult//结束计算，返回计算的结果
+    /*增量哈希计算*/
+    /*结束计算，返回计算的结果*/
+    func transformFinal(): HashResult
     func transformBytes(data: Array<Byte>): Unit
     func transformBytes(data: Array<Byte>, index: Int64): Unit
     func transformBytes(data: Array<Byte>, index: Int64, length: Int64): Unit
