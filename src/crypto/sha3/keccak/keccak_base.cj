@@ -18,7 +18,7 @@ internal abstract class KeccakBase <: BlockHash & ICryptoNotBuildIn {
         if (inputData.size == 0) {
             return
         }
-        let data = convertBytesToUInt64s(inputData, index, blockSize)
+        let data = convertBytesToUInt64s(inputData, index: index, length: blockSize)
         for (i in 0..blockSize / 8) {
             state[i] = state[i] ^ data[i]
         }

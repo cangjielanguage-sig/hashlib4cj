@@ -234,24 +234,13 @@ public class BitConverterTest {
 
     @TestCase
     public func testConvertUInt64sToBytes_MultipleElements(): Unit {
-        // let length = 1000000 // 1百万个元素
-        // let inputArray: Array<UInt64> = Array<UInt64>(length, repeat: 0)
-        // for (i in 0..length) {
-        //     inputArray[i] = UInt64(i)
-        // }
         let inputArray: Array<UInt64> = [1, 2, 3]
         let result = convertUInt64sToBytes(inputArray, 0, 3)
         let expected: Array<Byte> = [1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0]
-        //@Expect(result, result)
         @Expect(result, expected)
     }
     @TestCase
     public func testUInt64ArrayBitConverter(): Unit {
-        // let length = 1000000 // 1百万个元素
-        // let inputArray: Array<UInt64> = Array<UInt64>(length, repeat: 0)
-        // for (i in 0..length) {
-        //     inputArray[i] = UInt64(i)
-        // }
         let inputArray: Array<UInt64> = [1, 2, 3]
         let result = convertUInt64sToBytes(inputArray)
         let expected: Array<Byte> = [1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0]
@@ -336,5 +325,25 @@ public class BitConverterTest {
         @ExpectThrows({
             convertBytesToUInt32sSwapOrder(inputArray,  0,  7)
         })
+    }
+
+    @TestCase
+    public func testConvertUInt64ToBytesSwapOrder_SingleElement(): Unit {
+        let input: UInt64 = 0x123456789ABCDEF0
+        let result = Array<Byte>(8, repeat: 0)
+        convertUInt64ToBytesSwapOrder(input,result, 0)
+        let expected: Array<UInt8> = [0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0]
+        @Expect(result, expected)
+    }
+
+    @TestCase
+    public func testConvertUInt64sToBytesSwapOrder_MultipleElements(): Unit {
+        let inputArray: Array<UInt64> = [0x123456789ABCDEF0, 0x0FEDCBA987654321]
+        let result = convertUInt64sToBytesSwapOrder(inputArray)
+        let expected: Array<UInt8> = [
+            0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0,
+            0x0F, 0xED, 0xCB, 0xA9, 0x87, 0x65, 0x43, 0x21
+        ]
+        @Expect(result, expected)
     }
 }

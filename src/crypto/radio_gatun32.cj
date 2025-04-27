@@ -42,7 +42,7 @@ public class RadioGatun32 <: BlockHash & ICryptoNotBuildIn {
     }
 
     protected override func transformBlock(data: Array<Byte>, index: Int) {
-        let workData = convertBytesToUInt32s(data, index, length: blockSize)
+        let workData = convertBytesToUInt32s(data, index:index, length: blockSize)
         for(i in 0..BELT_WIDTH){
             mill[16 + i] ^= workData[i]
             belt[0][i] ^= workData[i]

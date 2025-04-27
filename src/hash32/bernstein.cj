@@ -23,10 +23,8 @@ public class Bernstein <: Hash & IHash32 & IBlockHash {
         if (index < 0 || length < 0 || index + length > bytes.size || index + length < 0) {
             throw Exception("Invalid index or length")
         }
-        // var _index = index
         for (i in index..(index + length)) {
             bernsteinHash = (bernsteinHash * 33) + UInt32(bytes[i])
-            // _index++
         }
         // try {
 

@@ -13,7 +13,7 @@ internal abstract class Groestl256Base <: GroestlBase {
         if (inputData.size == 0) {
             return
         }
-        let m = convertBytesToUInt64s(inputData, index, blockSize)
+        let m = convertBytesToUInt64s(inputData, index: index, length: blockSize)
         var y0: UInt64 = 0
         var y1: UInt64 = 0
         var y2: UInt64 = 0
@@ -2015,23 +2015,23 @@ internal abstract class Groestl256Base <: GroestlBase {
         var s6: UInt64 = 0
         var s7: UInt64 = 0
 
-        var w0: UInt64 = 0
-        var w1: UInt64 = 0
-        var w2: UInt64 = 0
-        var w3: UInt64 = 0
-        var w4: UInt64 = 0
-        var w5: UInt64 = 0
-        var w6: UInt64 = 0
-        var w7: UInt64 = 0
+        // var w0: UInt64 = 0
+        // var w1: UInt64 = 0
+        // var w2: UInt64 = 0
+        // var w3: UInt64 = 0
+        // var w4: UInt64 = 0
+        // var w5: UInt64 = 0
+        // var w6: UInt64 = 0
+        // var w7: UInt64 = 0
 
-        w0 = state[0]
-        w1 = state[1]
-        w2 = state[2]
-        w3 = state[3]
-        w4 = state[4]
-        w5 = state[5]
-        w6 = state[6]
-        w7 = state[7]
+        var w0 = state[0]
+        var w1 = state[1]
+        var w2 = state[2]
+        var w3 = state[3]
+        var w4 = state[4]
+        var w5 = state[5]
+        var w6 = state[6]
+        var w7 = state[7]
 
         w0 ^= ((((UInt64(0x0000000000000000) << 8) | (UInt64(0x0000000000000000) >> (64 - 8))) & (0x000000FF000000FF)) |
             (((UInt64(0x0000000000000000) << 24) | (UInt64(0x0000000000000000) >> (64 - 24))) & (0x0000FF000000FF00)) | (((UInt64(0x0000000000000000) <<

@@ -4,15 +4,6 @@ import std.binary.*
 import std.io.*
 import std.reflect.TypeInfo
 
-// TODO 暂不启用
-// @When[debug]
-// func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
-//     if (inputData.size * inputSize % outputSize != 0) {
-//         throw Exception("The input data cannot be sliced into the specified number of bytes.")
-//     }
-// }
-// TODO 1.BlockCopy改造原有函数尚未全部完成 2.调整管理策略
-
 public func convertToBytes(inputData: Any): Array<Byte> {
     return match (inputData) {
         case value: Bool => getBytes(value)
@@ -245,27 +236,29 @@ public func convertUInt64ToBytes(src: UInt64): Array<Byte> {
 
 // Bytes to UInt32
 public func convertBytesToUInt32s(
-    inputArray: Array<UInt8>,
-    index: Int,
-    length!: Int = inputArray.size
+    bytes: Array<UInt8>,
+    index!: Int = 0,
+    length!: Int = bytes.size
 ): Array<UInt32> {
-    if (index < 0 || index >= inputArray.size || length < 0 || index + length > inputArray.size) {
+    if (index < 0 || index >= bytes.size || length < 0 || index + length > bytes.size) {
         throw IllegalArgumentException(
-            "Invalid parameters,index: ${index}, length: ${length}, inputArray.size: ${inputArray.size}.")
+            "Invalid parameters,index: ${index}, length: ${length}, inputArray.size: ${bytes.size}.")
     }
-
     let resultLength = length / 4
     if (resultLength * 4 != length) {
         throw IllegalArgumentException("length must be a multiple of 4")
     }
 
     let result: Array<UInt32> = Array<UInt32>(resultLength, repeat: 0)
-    for (i in 0..resultLength) {
-        let byte_index = index + i * 4
-        result[i] = UInt32(inputArray[byte_index]) | (UInt32(inputArray[byte_index + 1]) << 8) | (UInt32(inputArray[byte_index +
-                2]) << 16) | (UInt32(inputArray[byte_index + 3]) << 24)
-    }
+    // let size = length / 8
+    convertBytesToUInt32s(bytes, index, length, result)
     return result
+    // for (i in 0..resultLength) {
+    //     let byte_index = index + i * 4
+    //     result[i] = UInt32(inputArray[byte_index]) | (UInt32(inputArray[byte_index + 1]) << 8) | (UInt32(inputArray[byte_index +
+    //             2]) << 16) | (UInt32(inputArray[byte_index + 3]) << 24)
+    // }
+    // return result
 }
 
 public func convertBytesToUInt32s(
@@ -285,14 +278,12 @@ public func convertBytesToUInt32(bytes: Array<UInt8>, index!: Int = 0): UInt32 {
 // Bytes to UInt64
 public func convertBytesToUInt64(bytes: Array<UInt8>, index: Int): UInt64 {
     return (UInt64(bytes[index + 7]) << 56) | (UInt64(bytes[index + 6]) << 48) | (UInt64(bytes[index + 5]) << 40) | (UInt64(bytes[index +
-            4]) << 32) | (UInt64(bytes[index + 3]) << 24) | (UInt64(bytes[index + 2]) << 16) | (UInt64(bytes[index + 1]) << 8) |
-        UInt64(bytes[index])
+            4]) << 32) | (UInt64(bytes[index + 3]) << 24) | (UInt64(bytes[index + 2]) << 16) | (UInt64(bytes[index + 1]) <<
+        8) | UInt64(bytes[index])
 }
 
 // Bytes to Int64
 public func convertBytesToInt64(bytes: Array<UInt8>, index: Int): Int64 {
-    // Debug.Assert(index >= 0)
-    // Debug.Assert(index + 8 <= bytes.Length)
     return (Int64(bytes[index + 7]) << 56) | (Int64(bytes[index + 6]) << 48) | (Int64(bytes[index + 5]) << 40) | (Int64(bytes[index +
             4]) << 32) | (Int64(bytes[index + 3]) << 24) | (Int64(bytes[index + 2]) << 16) | (Int64(bytes[index + 1]) <<
         8) | Int64(bytes[index])
@@ -300,15 +291,19 @@ public func convertBytesToInt64(bytes: Array<UInt8>, index: Int): Int64 {
 
 public func convertBytesToUInt64SwapOrder(bytes: Array<UInt8>, index: Int): UInt64 {
     return (UInt64(bytes[index]) << 56) | (UInt64(bytes[index + 1]) << 48) | (UInt64(bytes[index + 2]) << 40) | (UInt64(bytes[index +
-            3]) << 32) | (UInt64(bytes[index + 4]) << 24) | (UInt64(bytes[index + 5]) << 16) | (UInt64(bytes[index + 6]) << 8) |
-        UInt64(bytes[index + 7])
+            3]) << 32) | (UInt64(bytes[index + 4]) << 24) | (UInt64(bytes[index + 5]) << 16) | (UInt64(bytes[index + 6]) <<
+        8) | UInt64(bytes[index + 7])
 }
 
 public func convertBytesToUInt64s(bytes: Array<UInt8>, inIndex: Int, length: Int, output: Array<UInt64>, outIndex: Int): Unit {
     blockCopy(bytes, inIndex, output, outIndex * 8, length)
 }
 
-public func convertBytesToUInt64s(bytes: Array<UInt8>, index: Int, length: Int): Array<UInt64> {
+public func convertBytesToUInt64s(
+    bytes: Array<UInt8>,
+    index!: Int = 0,
+    length!: Int = bytes.size
+): Array<UInt64> {
     let size = length / 8
     let result: Array<UInt64> = Array<UInt64>(size, repeat: 0)
     convertBytesToUInt64s(bytes, index, length, result, 0)
@@ -383,8 +378,8 @@ public func convertBytesToUInt32sSwapOrder(inputArray: Array<UInt8>, indexIn: In
 
 @OverflowWrapping
 public func convertBytesToUInt32SwapOrder(inputArray: Array<Byte>, index: Int): UInt32 {
-    return ((UInt32(inputArray[index]) << 24) | (UInt32(inputArray[index + 1]) << 16) | (UInt32(inputArray[index + 2]) << 8) |
-        UInt32(inputArray[index + 3]))
+    return ((UInt32(inputArray[index]) << 24) | (UInt32(inputArray[index + 1]) << 16) | (UInt32(inputArray[index + 2]) <<
+        8) | UInt32(inputArray[index + 3]))
 }
 
 @OverflowWrapping
@@ -411,7 +406,6 @@ public func convertUInt64sToBytesSwapOrder(
 ): Array<UInt8> {
     var index_ = index
     var result: Array<UInt8> = Array<UInt8>(length * 8, repeat: 0)
-
     var j: Int = 0
     for (_ in 0..length) {
         let value: UInt64 = inputArray[index_]
@@ -448,7 +442,7 @@ public func convertBytesToUInt64sSwapOrder(
     if (length % 8 != 0) {
         throw Exception("Invalid length: must be multiple of 8")
     }
-    
+
     let size = length / 8
     var result = Array<UInt64>(size, repeat: 0)
     convertBytesToUInt64sSwapOrder(inputArray, index, length, result, 0)

@@ -6,3 +6,6 @@ cjpm.lock
 *.macrocall
 test_data/
 tree.txt
+cov_output/
+*.gcda
+*.gcno

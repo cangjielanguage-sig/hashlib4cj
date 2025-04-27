@@ -3,7 +3,6 @@ package hashlib4cj.hash32
 import hashlib4cj.*
 import std.math.numeric.*
 import hashlib4cj.extensions
-// TODO 需要补充单元测试，对于算法的测试需要进行统一构建，等待bug修复完毕后进行
 public class ELF <: Hash & IHash32 & IBlockHash {
     var currentHash: UInt32 = 0
 

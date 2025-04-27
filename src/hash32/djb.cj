@@ -21,7 +21,6 @@ public class DJB <: Hash & IHash32 & IBlockHash {
         }
 
         for (i in 0..length) {
-            //let temp = (djbHash << 5) + (djbHash) + UInt32(bytes[index + i])
             djbHash = (djbHash << 5) + (djbHash) + UInt32(bytes[index + i])
         }
     }

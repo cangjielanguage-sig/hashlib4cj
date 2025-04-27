@@ -40,7 +40,6 @@ internal abstract class SIMD256Base <: SIMDBase {
 
     @OverflowWrapping
     private func round4(y: Array<Int32>, i: Int, r: Int, s: Int, t: Int, u: Int) {
-        // let code = i < 2 ? 185 : 233
         let code: Int32 = match (i < 2) {
             case true => 185
             case false => 23
@@ -184,7 +183,7 @@ internal abstract class SIMD256Base <: SIMDBase {
         var state = Array<UInt32>(16, repeat: 0)
         state.copyTo(state, 0, 0, state.size)
 
-        let message = convertBytesToUInt32s(data, index, length: 64)
+        let message = convertBytesToUInt32s(data, index:index, length: 64)
 
         for (i in 0..16) {
             state[i] ^= message[i]

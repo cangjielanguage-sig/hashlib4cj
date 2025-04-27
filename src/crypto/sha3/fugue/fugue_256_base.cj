@@ -583,22 +583,16 @@ internal abstract class Fugue256Base <: FugueBase {
             state[(ptr + 3 + 60) % 30] = UInt32(col_13 >> 32)
             state[(ptr + 60) % 30] = tmp_zero
         }
-
         state[(ptr + 4 + 60) % 30] ^= state[(ptr + 60) % 30]
         state[(ptr + 15 + 60) % 30] ^= state[(ptr + 60) % 30]
-
         var result: Array<UInt32> = Array<UInt32>(hashSize / 4, repeat: 0)
-
         for (j in 0..4) {
             result[j] = state[(ptr + 1 + j + 60) % 30]
-
             if (j == 3 && hashSize == 28) {
                 continue
             }
-
             result[4 + j] = state[(ptr + 15 + j + 60) % 30]
         }
-
         return convertUInt32sToBytes(result)
     }
 

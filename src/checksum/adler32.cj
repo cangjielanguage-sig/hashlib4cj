@@ -19,7 +19,6 @@ public class Adler32 <: Hash & IChecksum & IBlockHash & IHash32 {
 
     @OverflowWrapping
     public override func transformBytes(data: Array<Byte>, index: Int, length: Int) {
-        // 参数校验
         if (index < 0 || length < 0 || index + length > data.size) {
             throw Exception("Invalid parameters")
         }

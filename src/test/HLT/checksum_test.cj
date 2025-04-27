@@ -19,6 +19,11 @@ class CheckSumTest <: HashesHLTBaseTest {
     }
 
     @TestCase
+    func test_checksum_crc_32_ieee(): Unit {
+        testHLT(CRC32IEEE())
+    }
+
+    @TestCase
     func test_checksum_crc_32_koopman(): Unit {
         testHLT(CRC32KOOPMAN())
     }

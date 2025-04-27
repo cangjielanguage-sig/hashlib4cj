@@ -2,7 +2,8 @@ package hashlib4cj
 
 import std.collection.*
 import hashlib4cj.toolkit.ArraySegment
-public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
+
+abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
     private let list: ArrayList<ArraySegment<UInt8>> = ArrayList<ArraySegment<UInt8>>()
 
     protected init(hashSize: Int, blockSize: Int) {
@@ -18,10 +19,7 @@ public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
         index: Int,
         length: Int
     ): Unit {
-        // debug.assert(index >= 0 && length >= 0)
-        // debug.assert(index + length <= data.size)
         list.add(ArraySegment<UInt8>(data, index, length))
-        
     }
 
     public override func transformFinal(): HashResult {
@@ -48,7 +46,6 @@ public abstract class MultipleTransformNonBlock <: Hash & INonBlockHash {
 
     public override func computeBytes(data: Array<UInt8>): HashResult {
         initialize()
-        // println("data.size:" + data.size.toString())
         return computeAggregatedBytes(data)
     }
 

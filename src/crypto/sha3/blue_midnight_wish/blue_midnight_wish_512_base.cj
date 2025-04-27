@@ -4,7 +4,6 @@ import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
 public abstract class BlueMidnightWish512Base <: BlueMidnightWishBase {
-    //#region 常量定义
     private static let initialState384: Array<UInt64> = [
         0x0001020304050607, 0x08090a0b0c0d0e0f,
         0x1011121314151617, 0x18191a1b1c1d1e1f,
@@ -26,7 +25,6 @@ public abstract class BlueMidnightWish512Base <: BlueMidnightWishBase {
         0xe0e1e2e3e4e5e6e7, 0xe8e9eaebecedeeef,
         0xf0f1f2f3f4f5f6f7, 0xf8f9fafbfcfdfeff
     ]
-    //#endregion
 
     private var state: Array<UInt64> = Array<UInt64>(32, repeat: 0)
 
@@ -41,7 +39,7 @@ public abstract class BlueMidnightWish512Base <: BlueMidnightWishBase {
             return
         }
 
-        let data: Array<UInt64> = convertBytesToUInt64s(inputData, index, 128)
+        let data: Array<UInt64> = convertBytesToUInt64s(inputData, index: index, length: 128)
 
         var p512_00 = state[0] ^ data[0]
         var p512_01 = state[1] ^ data[1]

@@ -15,8 +15,6 @@ public class SDBM <: Hash & IHash32 & IBlockHash {
 
     @OverflowWrapping
     public override func transformBytes(bytes: Array<UInt8>, index: Int, length: Int): Unit {
-        // debug.assert(index >= 0 && length >= 0)
-        // debug.assert(index + length <= bytes.size)
         if (index < 0 || length < 0 || index + length > bytes.size) {
             throw Exception("Invalid index or length")
         }

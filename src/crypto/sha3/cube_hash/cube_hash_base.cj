@@ -64,13 +64,13 @@ public abstract class CubeHashBase <: BlockHash & ICryptoNotBuildIn {
         let temp: Array<UInt32> = Array<UInt32>(16, repeat: 0)
         var currentState: Array<UInt32> = Array<UInt32>(32, repeat: 0)
         state.copyTo(currentState, 0, 0, 32)
-        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index, length:blockSize)
+        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index:index, length:blockSize)
 
         for (i in 0..data.size) {
             currentState[i] ^= data[i]
         }
 
-        for (r in 0..ROUNDS) {
+        for (_ in 0..ROUNDS) {
             currentState[16] += currentState[0]
             currentState[17] += currentState[1]
             currentState[18] += currentState[2]
@@ -194,8 +194,8 @@ public abstract class CubeHashBase <: BlockHash & ICryptoNotBuildIn {
             temp[14 ^ 4] = currentState[14]
             temp[15 ^ 4] = currentState[15]
 
-            for (i in 0..16) {
-                currentState[i] = (temp[i] << 11) | (temp[i] >> 21)
+            for (j in 0..16) {
+                currentState[j] = (temp[j] << 11) | (temp[j] >> 21)
             }
 
             currentState[0] ^= currentState[16]

@@ -74,7 +74,7 @@ internal abstract class JHBase <: BlockHash & ICryptoNotBuildIn {
     }
 
     protected override func transformBlock(data: Array<UInt8>, index: Int) {
-        var data_ = convertBytesToUInt64s(data, index, 64)
+        var data_ = convertBytesToUInt64s(data, index: index, length: 64)
 
         var c_2_1 = 0x5555555555555555u64
         var c_2_2 = 0xaaaaaaaaaaaaaaaau64

@@ -179,8 +179,17 @@ class CryptoTest <: HashesHLTBaseTest {
     }
 
     @TestCase
-    func test_crypto_sha3_echo256_(): Unit {
+    func test_crypto_sha3_echo224(): Unit {
+        testHLT(Echo224())
+    }
+    @TestCase
+    func test_crypto_sha3_echo256(): Unit {
         testHLT(Echo256())
+    }
+
+    @TestCase
+    func test_crypto_sha3_echo384(): Unit {
+        testHLT(Echo384())
     }
 
     @TestCase
@@ -311,9 +320,4 @@ class CryptoTest <: HashesHLTBaseTest {
     func test_crypto_ripemd320(): Unit {
         testHLT(RIPEMD320())
     }
-
-    // @TestCase
-    // func test_crypto_skein_256(): Unit {
-    //     testMultipleTransformsWithRandomData(Skein256())
-    // }
 }

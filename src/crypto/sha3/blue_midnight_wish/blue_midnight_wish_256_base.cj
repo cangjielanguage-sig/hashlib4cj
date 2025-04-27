@@ -25,7 +25,7 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
             return
         }
 
-        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index, length: 64)
+        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index:index, length: 64)
 
         var p256_00 = state[0] ^ data[0]
         var p256_01 = state[1] ^ data[1]

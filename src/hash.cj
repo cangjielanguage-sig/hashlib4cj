@@ -9,7 +9,7 @@ import std.sync.*
 import std.collection.concurrent.*
 import hashlib4cj.extensions.*
 
-public abstract class Hash <: IHash {
+internal abstract class Hash <: IHash {
     public static var BUFFER_SIZE: Int64 = 64 * 1024
 
     public Hash(private let hashSize_: Int64, private let blockSize_: Int64) {}
@@ -324,14 +324,12 @@ public abstract class Hash <: IHash {
     }
 
     public func transformFile(fileName: String, from: Int64, length: Int64): Unit {
-        // TODO Debug.Assert
         try (file = File(fileName, Read)) {
             file.seek(SeekPosition.Begin(from))
             transformStream(file, length: length)
         }
     }
     public func transformFile(fileName: Path, from: Int64, length: Int64): Unit {
-        // TODO Debug.Assert
         try (file = File(fileName, Read)) {
             file.seek(SeekPosition.Begin(from))
             transformStream(file, length: length)
