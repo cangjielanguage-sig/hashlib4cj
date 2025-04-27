@@ -1,16 +1,18 @@
 <div align="center">
-<h1>md5-cj</h1>
+<h1>hashlib4cj</h1>
 </div>
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.58.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-95.4%25-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/state-毕业-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/state-孵化/毕业-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Crypto-brightgreen" style="display: inline-block;" />
 </p>
+
+
 ## 介绍
 
-`hashlib4cj` 是一个专注于哈希算法与数据完整性校验的开源库，提供 **80+ 种哈希函数**实现，涵盖加密级哈希、非加密哈希、校验和等场景。
+**hashlib4cj** 是一个专注于哈希算法与数据完整性校验的开源库，提供 **80+ 种哈希函数**实现，涵盖加密级哈希、非加密哈希、校验和等场景。
 
 ### 项目特性
 
@@ -18,7 +20,6 @@
   - **加密哈希**：SHA-3系列（Keccak、BLAKE、Groestl等）、RIPEMD（128/160/256/320）、GOST、Whirlpool、Tiger等
   - **非加密哈希**：MurmurHash3（128位）、SipHash（64位）等
   - **校验和**：Adler-32、CRC32等轻量级校验
-
 - **多比特位宽覆盖**
   - 全比特位支持：32位（Hash32）、64位（Hash64）、128位（Hash128）及扩展位宽（如224/256/384/512位）
 
@@ -184,27 +185,18 @@
 │   ├── hash_size.cj
 │   ├── hashbuffer.cj
 │   ├── hashresult.cj
-│   ├── hashresutl_test.cj.macrocall
 │   ├── ihash.cj
 │   ├── ihash_info.cj
 │   ├── multiple_transform_nonblock.cj
 │   ├── test
 │   │   ├── HLT
 │   │   │   ├── checksum_test.cj
-│   │   │   ├── checksum_test.cj.macrocall
 │   │   │   ├── crypro_test.cj
-│   │   │   ├── crypro_test.cj.macrocall
 │   │   │   ├── hash128_test.cj
-│   │   │   ├── hash128_test.cj.macrocall
 │   │   │   ├── hash32_test.cj
-│   │   │   ├── hash32_test.cj.macrocall
 │   │   │   ├── hash64_test.cj
-│   │   │   ├── hash64_test.cj.macrocall
-│   │   │   ├── hashes_base_hlt_test.cj.macrocall
 │   │   │   ├── hashes_hlt_base_test.cj
-│   │   │   ├── hashes_hlt_base_test.cj.macrocall
 │   │   │   ├── hashresult_test.cj
-│   │   │   └── hashresult_test.cj.macrocall
 │   │   ├── LLT
 │   │   │   ├── checksum_test.cj
 │   │   │   ├── crypro_test.cj
@@ -212,7 +204,6 @@
 │   │   │   ├── hash32_test.cj
 │   │   │   ├── hash64_test.cj
 │   │   │   ├── hashresutl_test.cj
-│   │   │   ├── hashse_base_llt_test.cj.macrocall
 │   │   │   ├── hashse_llt_base_test.cj
 │   │   │   └── toolkit_test
 │   │   │       ├── array_segment_test.cj
@@ -250,48 +241,78 @@ cjpm build
 ### 功能示例
 #### 基本计算示例
 
-功能示例描述:
+进行哈希计算：
 
 示例代码如下：
 
 ```cangjie
-import xxx.*
-main() {
- xxxx
+import hashlib4cj.crypto.sha3.echo.Echo256
+main(): Unit {
+    let echo = Echo256()
+    let res = echo.computeStringUTF8("hashlib4cj")
+    println(res)
 }
 ```
 
 执行结果如下：
 
 ```shell
-xxx
+DE460C8BD178BFD595155E37F5DFFB149C8AD6CFA2019C68FCECC4A6A728C559
 ```
 
-#### xxxx 功能示例
+#### 多样化类型支持示例
 
-功能示例描述:
+支持多种输入和输出
+
+```
+import hashlib4cj.crypto.Gost
+
+main(): Unit {
+    let gost = Gost()
+    let res = gost.computeInt32(4)
+    println(res.getInt64())
+}
+```
+
+执行结果如下：
+
+```
+-2468955340102554258
+```
+
+#### 增量哈希计算示例
+
+功能示例描述:支持逐步添加多种数据到哈希计算中。
 
 示例代码如下：
 
 ```cangjie
-import xxx.*
-main() {
- xxxx
+import hashlib4cj.crypto.Gost
+main(): Unit {
+    let gost = Gost()
+    gost.transformInt8(4)
+    gost.transformStringUTF8("hashlib4cj")
+    let res1 = gost.transformFinal()
+    println(res1)
 }
 ```
 
 执行结果如下：
 
 ```shell
-xxx
+86EFD80615BEACABE1CE4314BB9214D81CCEF902B150C290B7C51BBF726676FC
 ```
 
 ## 约束与限制
-描述环境限制，版本限制，依赖版本等
 
-## 开源协议
-xx License
+​	需要CangJie编译器 v0.58.3 或更高版本
 
 ## 参与贡献
 
-欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。
+本项目基于 MIT License，欢迎给我们提交PR，欢迎参与任何形式的贡献。
+
+本项目committer：[@FriskKA](https://gitcode.com/FriskKa)
+
+This project is supervised by [@zhangyin_gitcode](https://gitcode.com/zhangyin_gitcode) (HUAWEI Developer Advocate).
+
+![img](https://raw.gitcode.com/SIGCANGJIE/homepage/attachment/uploads/9b648c07-efc2-4eb3-b02f-eab18c77beea/devadvocate.png?id=4920641)
