@@ -82,7 +82,7 @@
     public init(data: UInt64)
     public init(data: Int64)
     public init(data: Array<Byte>)
-    //多种输出
+    /*多种输出*/
     public func getBytes(): Array<Byte>
     public func getUInt32(): UInt32
     public func getInt32(): Int32
