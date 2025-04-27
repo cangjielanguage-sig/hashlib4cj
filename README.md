@@ -287,7 +287,7 @@
 
 支持多种类型的输入和输出：
 
-```
+```cangjie
     public init(data: UInt32)
     public init(data: Int32)
     public init(data: UInt64)
