@@ -84,14 +84,14 @@ public abstract class HashesHLTBaseTest {
         testMultipleTransformsWithList(hash, hash, [0, 0])
         testMultipleTransformsWithList(hash, hash, [1, 0])
         testMultipleTransformsWithList(hash, hash, [0, 1])
-        for (i in 0..10) {
+        for (_ in 0..10) {
             let parts = random.nextInt64(20) + 1
             let templist = ArrayList<Int64>(parts)
-            for (j in 0..parts) {
+            for (_ in 0..parts) {
                 templist.add(random.nextInt64(hash.blockSize * 3 + 1))
             }
         }
-        for (i in 0..10) {
+        for (_ in 0..10) {
             let (anys, bytes) = createDataList()
             let res1 = hash.computeBytes(bytes)
             for (tempAny in anys) {
@@ -99,7 +99,7 @@ public abstract class HashesHLTBaseTest {
             }
             let res2 = hash.transformFinal()
             @Expect(res1, res2)
-            areEqual(res1, res2, "${hash.name},${i} multiple transforms with random data are not equal")
+            //areEqual(res1, res2, "${hash.name},${i} multiple transforms with random data are not equal")
         }
     }
 
