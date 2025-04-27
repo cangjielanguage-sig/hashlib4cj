@@ -107,7 +107,7 @@ public class SipHash <: BlockHash & IHash64 & IHashWithKey {
 
     @OverflowWrapping
     protected override func finish() {
-        let left = processedBytes % UInt64(blockSize)
+        //let left = processedBytes % UInt64(blockSize)
         var b = processedBytes << 56
 
         let buffer = super.buffer.getBytesZeroPadded()
