@@ -4,14 +4,6 @@ import std.binary.*
 import std.io.*
 import std.reflect.TypeInfo
 
-// TODO 暂不启用
-// @When[debug]
-// func check<T>(inputData: Array<T>, inputSize: Int64, outputSize: Int64) {
-//     if (inputData.size * inputSize % outputSize != 0) {
-//         throw Exception("The input data cannot be sliced into the specified number of bytes.")
-//     }
-// }
-
 public func convertToBytes(inputData: Any): Array<Byte> {
     return match (inputData) {
         case value: Bool => getBytes(value)

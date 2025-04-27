@@ -36,10 +36,6 @@ internal open class CRC64 <: Hash & IChecksum & IBlockHash & IHash64 {
 
     @OverflowWrapping
     public override func transformBytes(data: Array<Byte>, index: Int, length: Int) {
-        // debug.assert(index >= 0, "Invalid index")
-        // debug.assert(length >= 0, "Invalid length")
-        // debug.assert(index + length <= data.count, "Index out of range")
-
         var remaining = length
         var currentIndex = index
         while (remaining > 0) {

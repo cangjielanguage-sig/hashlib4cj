@@ -324,14 +324,12 @@ public abstract class Hash <: IHash {
     }
 
     public func transformFile(fileName: String, from: Int64, length: Int64): Unit {
-        // TODO Debug.Assert
         try (file = File(fileName, Read)) {
             file.seek(SeekPosition.Begin(from))
             transformStream(file, length: length)
         }
     }
     public func transformFile(fileName: Path, from: Int64, length: Int64): Unit {
-        // TODO Debug.Assert
         try (file = File(fileName, Read)) {
             file.seek(SeekPosition.Begin(from))
             transformStream(file, length: length)

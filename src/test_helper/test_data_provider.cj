@@ -29,9 +29,9 @@ public class TestDataProvider {
             this.keys = keys
         }
         if (keys.size != 0) {
-            if (hash is IWithKey) {
-                // TODO Debug.assert
-            }
+            ifNone(hash as IWithKey, {
+                => throw Exception("Some of the tests require a hash function with key")
+            })
         }
     }
 
