@@ -297,12 +297,23 @@ public abstract class HashesHLTBaseTest {
     public func testAgainstTestFile(hash: IHash) {
         let testData = TestDataProvider.loadFile(hash)
         for (i in 0..testData.count) {
-            let outputArray = toHexString(testData.getHash(i)).toAsciiUpper()
-            if (testData.getRepeat(i) != 1) {
-                continue
-            }
+            // let outputArray = toHexString(testData.getHash(i)).toAsciiUpper()
+            // if (testData.getRepeat(i) != 1) {
+            //     continue
+            // }
+            // ifSome(hash as IWithKey, {v => v.key = testData.getKey(i)})
+            // @Expect(outputArray, hash.computeBytes(testData.getData(i)).toString())
+            let expectedHash = toHexString(testData.getHash(i)).toAsciiUpper()
+            let repeatCount = testData.getRepeat(i)
+            let data = testData.getData(i)
             ifSome(hash as IWithKey, {v => v.key = testData.getKey(i)})
-            @Expect(outputArray, hash.computeBytes(testData.getData(i)).toString())
+            hash.initialize()
+            for (_ in 0..repeatCount) {
+                hash.transformBytes(data)
+            }
+            let actualHash = hash.transformFinal().toString()
+
+            @Expect(expectedHash, actualHash)
         }
     }
 }

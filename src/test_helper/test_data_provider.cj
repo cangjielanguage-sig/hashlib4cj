@@ -66,7 +66,8 @@ public class TestDataProvider {
                 case line.startsWith("Message: ") => datas.add(
                     fromHexString(line.removePrefix("Message: ")).getOrThrow())
                 case line == "Message:" => datas.add(Array<Byte>())
-                case line == "Text: " => getBytes(line.removePrefix("Text: "))
+                //TODO 统一数据前缀
+                case line.startsWith("Text: ") => datas.add(getBytes(line.removePrefix("Text: ")))
                 case line.startsWith("Hash: ") => hashes.add(fromHexString(line.removePrefix("Hash: ")).getOrThrow())
                 case line.startsWith("Key: ") => keys.add(fromHexString(line.removePrefix("Key: ")).getOrThrow())
                 case _ => ()
