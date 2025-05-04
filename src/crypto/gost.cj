@@ -8,7 +8,7 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
     private static let sbox2: Array<UInt32> = Array<UInt32>(256, repeat: 0)
     private static let sbox3: Array<UInt32> = Array<UInt32>(256, repeat: 0)
     private static let sbox4: Array<UInt32> = Array<UInt32>(256, repeat: 0)
-    
+
     static init() {
         let sbox: Array<Array<UInt32>> = [
             [4, 10, 9, 2, 13, 8, 0, 14, 6, 11, 1, 12, 7, 15, 5, 3],
@@ -38,6 +38,7 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
             }
         }
     }
+
     private var state: Array<UInt32> = Array<UInt32>(8, repeat: 0)
     private var hash: Array<UInt32> = Array<UInt32>(8, repeat: 0)
 
@@ -48,7 +49,7 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
 
     @OverflowWrapping
     private func compress(m: Array<UInt32>): Unit {
-        var s: Array<UInt32> = Array<UInt32>(8, repeat: 0)
+        var s = Array<UInt32>(8, repeat: 0)
 
         var u0 = hash[0]
         var u1 = hash[1]
@@ -68,7 +69,7 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
         var v6 = m[6]
         var v7 = m[7]
 
-        for (i in 0..8 where i % 2 == 0) {
+        for (i in 0..8 : 2) {
             var w0 = u0 ^ v0
             var w1 = u1 ^ v1
             var w2 = u2 ^ v2
@@ -78,96 +79,87 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
             var w6 = u6 ^ v6
             var w7 = u7 ^ v7
 
-            let key0 = (UInt32(UInt8(w0)) | (UInt32(UInt8(w2)) << 8) | (UInt32(UInt8(w4)) << 16) | (UInt32(UInt8(w6)) <<
-                24))
-            let key1 = (UInt32(UInt8(w0 >> 8)) | (w2 & 0x0000ff00) | ((w4 & 0x0000ff00) << 8) | ((w6 & 0x0000ff00) << 16))
-            let key2 = (UInt32(UInt8(w0 >> 16)) | ((w2 & 0x00ff0000) >> 8) | (w4 & 0x00ff0000) | ((w6 & 0x00ff0000) << 8))
-            let key3 = ((w0 >> 24) | ((w2 & 0xff000000) >> 16) | ((w4 & 0xff000000) >> 8) | (w6 & 0xff000000))
-            let key4 = (UInt32(UInt8(w1)) | ((w3 & 0x000000ff) << 8) | ((w5 & 0x000000ff) << 16) | ((w7 & 0x000000ff) <<
-                24))
-            let key5 = (UInt32(UInt8(w1 >> 8)) | (w3 & 0x0000ff00) | ((w5 & 0x0000ff00) << 8) | ((w7 & 0x0000ff00) << 16))
-            let key6 = (UInt32(UInt8(w1 >> 16)) | ((w3 & 0x00ff0000) >> 8) | (w5 & 0x00ff0000) | ((w7 & 0x00ff0000) << 8))
-            let key7 = ((w1 >> 24) | ((w3 & 0xff000000) >> 16) | ((w5 & 0xff000000) >> 8) | (w7 & 0xff000000))
+            var key0 = maskToByte(w0) | (maskToByte(w2) << 8) | (maskToByte(w4) << 16) | (maskToByte(w6) << 24)
+            var key1 = maskToByte(w0 >> 8) | (w2 & 0x0000ff00) | ((w4 & 0x0000ff00) << 8) | ((w6 & 0x0000ff00) << 16)
+            var key2 = maskToByte(w0 >> 16) | ((w2 & 0x00ff0000) >> 8) | (w4 & 0x00ff0000) | ((w6 & 0x00ff0000) << 8)
+            var key3 = (w0 >> 24) | ((w2 & 0xff000000) >> 16) | ((w4 & 0xff000000) >> 8) | (w6 & 0xff000000)
+            var key4 = maskToByte(w1) | ((w3 & 0x000000ff) << 8) | ((w5 & 0x000000ff) << 16) | ((w7 & 0x000000ff) << 24)
+            var key5 = maskToByte(w1 >> 8) | (w3 & 0x0000ff00) | ((w5 & 0x0000ff00) << 8) | ((w7 & 0x0000ff00) << 16)
+            var key6 = maskToByte(w1 >> 16) | ((w3 & 0x00ff0000) >> 8) | (w5 & 0x00ff0000) | ((w7 & 0x00ff0000) << 8)
+            var key7 = (w1 >> 24) | ((w3 & 0xff000000) >> 16) | ((w5 & 0xff000000) >> 8) | (w7 & 0xff000000)
 
             var r = hash[i]
             var l = hash[i + 1]
 
             var t = key0 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
             t = key1 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key2 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key3 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key4 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key5 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key6 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key7 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key0 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key1 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key2 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key3 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key4 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key5 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key6 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key7 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key7 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key6 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key5 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key4 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key3 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key2 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key1 + r
-            l ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
-            t = key0 + l
-            r ^= sbox1[Int64(UInt8(t))] ^ sbox2[Int64(UInt8(t >> 8))] ^ sbox3[Int64(UInt8(t >> 16))] ^ sbox4[Int64(t >>
-                    24)]
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
 
-            let temp = r
+            t = key2 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key3 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key4 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key5 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key6 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key7 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key0 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key1 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key2 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key3 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key4 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key5 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key6 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key7 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key0 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key1 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key2 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key3 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key4 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key5 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key6 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key7 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key7 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key6 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key5 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key4 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key3 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key2 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key1 + r
+            l ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+            t = key0 + l
+            r ^= sbox1[toIndex(t)] ^ sbox2[toIndex(t >> 8)] ^ sbox3[toIndex(t >> 16)] ^ sbox4[toIndex(t >> 24)]
+
+            t = r
             r = l
-            l = temp
+            l = t
 
             s[i] = r
             s[i + 1] = l
@@ -241,21 +233,21 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
 
         hash[0] = (v0 & 0xffff0000) ^ (v0 << 16) ^ (v0 >> 16) ^ (v1 >> 16) ^ (v1 & 0xffff0000) ^ (v2 << 16) ^ (v3 >> 16) ^
             (v4 << 16) ^ (v5 >> 16) ^ v5 ^ (v6 >> 16) ^ (v7 << 16) ^ (v7 >> 16) ^ (v7 & 0xffff)
-        hash[1] = (v0 << 16) ^ (v0 >> 16) ^ (v0 & 0xffff0000) ^ (v1 & 0xffff) ^ v2 ^ (v2 >> 16) ^ (v3 << 16) ^ (v4 >>
-            16) ^ (v5 << 16) ^ (v6 << 16) ^ v6 ^ (v7 & 0xffff0000) ^ (v7 >> 16)
-        hash[2] = (v0 & 0xffff) ^ (v0 << 16) ^ (v1 << 16) ^ (v1 >> 16) ^ (v1 & 0xffff0000) ^ (v2 << 16) ^ (v3 >> 16) ^
-            v3 ^ (v4 << 16) ^ (v5 >> 16) ^ v6 ^ (v6 >> 16) ^ (v7 & 0xffff) ^ (v7 << 16) ^ (v7 >> 16)
+        hash[1] = (v0 << 16) ^ (v0 >> 16) ^ (v0 & 0xffff0000) ^ (v1 & 0xffff) ^ v2 ^ (v2 >> 16) ^ (v3 << 16) ^ (v4 >> 16) ^
+            (v5 << 16) ^ (v6 << 16) ^ v6 ^ (v7 & 0xffff0000) ^ (v7 >> 16)
+        hash[2] = (v0 & 0xffff) ^ (v0 << 16) ^ (v1 << 16) ^ (v1 >> 16) ^ (v1 & 0xffff0000) ^ (v2 << 16) ^ (v3 >> 16) ^ v3 ^
+            (v4 << 16) ^ (v5 >> 16) ^ v6 ^ (v6 >> 16) ^ (v7 & 0xffff) ^ (v7 << 16) ^ (v7 >> 16)
         hash[3] = (v0 << 16) ^ (v0 >> 16) ^ (v0 & 0xffff0000) ^ (v1 & 0xffff0000) ^ (v1 >> 16) ^ (v2 << 16) ^ (v2 >> 16) ^
             v2 ^ (v3 << 16) ^ (v4 >> 16) ^ v4 ^ (v5 << 16) ^ (v6 << 16) ^ (v7 & 0xffff) ^ (v7 >> 16)
-        hash[4] = (v0 >> 16) ^ (v1 << 16) ^ v1 ^ (v2 >> 16) ^ v2 ^ (v3 << 16) ^ (v3 >> 16) ^ v3 ^ (v4 << 16) ^ (v5 >>
-            16) ^ v5 ^ (v6 << 16) ^ (v6 >> 16) ^ (v7 << 16)
+        hash[4] = (v0 >> 16) ^ (v1 << 16) ^ v1 ^ (v2 >> 16) ^ v2 ^ (v3 << 16) ^ (v3 >> 16) ^ v3 ^ (v4 << 16) ^ (v5 >> 16) ^
+            v5 ^ (v6 << 16) ^ (v6 >> 16) ^ (v7 << 16)
         hash[5] = (v0 << 16) ^ (v0 & 0xffff0000) ^ (v1 << 16) ^ (v1 >> 16) ^ (v1 & 0xffff0000) ^ (v2 << 16) ^ v2 ^ (v3 >>
             16) ^ v3 ^ (v4 << 16) ^ (v4 >> 16) ^ v4 ^ (v5 << 16) ^ (v6 << 16) ^ (v6 >> 16) ^ v6 ^ (v7 << 16) ^ (v7 >> 16) ^
             (v7 & 0xffff0000)
         hash[6] = v0 ^ v2 ^ (v2 >> 16) ^ v3 ^ (v3 << 16) ^ v4 ^ (v4 >> 16) ^ (v5 << 16) ^ (v5 >> 16) ^ v5 ^ (v6 << 16) ^
             (v6 >> 16) ^ v6 ^ (v7 << 16) ^ v7
-        hash[7] = v0 ^ (v0 >> 16) ^ (v1 << 16) ^ (v1 >> 16) ^ (v2 << 16) ^ (v3 >> 16) ^ v3 ^ (v4 << 16) ^ v4 ^ (v5 >>
-            16) ^ v5 ^ (v6 << 16) ^ (v6 >> 16) ^ (v7 << 16) ^ v7
+        hash[7] = v0 ^ (v0 >> 16) ^ (v1 << 16) ^ (v1 >> 16) ^ (v2 << 16) ^ (v3 >> 16) ^ v3 ^ (v4 << 16) ^ v4 ^ (v5 >> 16) ^
+            v5 ^ (v6 << 16) ^ (v6 >> 16) ^ (v7 << 16) ^ v7
     }
 
     @OverflowWrapping
@@ -265,9 +257,7 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
         }
         let m: Array<UInt32> = Array<UInt32>(8, repeat: 0)
         var c = UInt32(0)
-        //TODO 完成转换
-        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index:index, length: 32)
-        //println("data: ${data}")
+        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index: index, length: 32)
         for (i in 0..8) {
             let a = data[i]
             m[i] = a
@@ -279,7 +269,6 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
                 case false => 0
             }
         }
-
         compress(m)
     }
 
@@ -295,8 +284,8 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
             transformBytes(pad, 0, 32 - buffer.position)
         }
 
-        let length: Array<UInt32> = [UInt32(bits & 0xFFFFFFFF), UInt32((bits >> 32) & 0xFFFFFFFF), 0, 0, 0, 0, 0, 0]
-        compress(length)
+        let m_length: Array<UInt32> = [UInt32(bits & 0xFFFFFFFF), UInt32((bits >> 32) & 0xFFFFFFFF), 0, 0, 0, 0, 0, 0]
+        compress(m_length)
         compress(state)
     }
 
@@ -306,3 +295,4 @@ public class Gost <: BlockHash & ICryptoNotBuildIn {
         super.initialize()
     }
 }
+
