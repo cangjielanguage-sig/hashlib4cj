@@ -21,22 +21,22 @@ internal abstract class Blake512Base <: BlakeBase {
         if (data.size == 0) {
             return
         }
-        let m0 = convertBytesToUInt64SwapOrder(data, index + 4 * 0)
-        let m1 = convertBytesToUInt64SwapOrder(data, index + 4 * 1)
-        let m2 = convertBytesToUInt64SwapOrder(data, index + 4 * 2)
-        let m3 = convertBytesToUInt64SwapOrder(data, index + 4 * 3)
-        let m4 = convertBytesToUInt64SwapOrder(data, index + 4 * 4)
-        let m5 = convertBytesToUInt64SwapOrder(data, index + 4 * 5)
-        let m6 = convertBytesToUInt64SwapOrder(data, index + 4 * 6)
-        let m7 = convertBytesToUInt64SwapOrder(data, index + 4 * 7)
-        let m8 = convertBytesToUInt64SwapOrder(data, index + 4 * 8)
-        let m9 = convertBytesToUInt64SwapOrder(data, index + 4 * 9)
-        let m10 = convertBytesToUInt64SwapOrder(data, index + 4 * 10)
-        let m11 = convertBytesToUInt64SwapOrder(data, index + 4 * 11)
-        let m12 = convertBytesToUInt64SwapOrder(data, index + 4 * 12)
-        let m13 = convertBytesToUInt64SwapOrder(data, index + 4 * 13)
-        let m14 = convertBytesToUInt64SwapOrder(data, index + 4 * 14)
-        let m15 = convertBytesToUInt64SwapOrder(data, index + 4 * 15)
+        let m0 = convertBytesToUInt64SwapOrder(data, index + 8 * 0)
+        let m1 = convertBytesToUInt64SwapOrder(data, index + 8 * 1)
+        let m2 = convertBytesToUInt64SwapOrder(data, index + 8 * 2)
+        let m3 = convertBytesToUInt64SwapOrder(data, index + 8 * 3)
+        let m4 = convertBytesToUInt64SwapOrder(data, index + 8 * 4)
+        let m5 = convertBytesToUInt64SwapOrder(data, index + 8 * 5)
+        let m6 = convertBytesToUInt64SwapOrder(data, index + 8 * 6)
+        let m7 = convertBytesToUInt64SwapOrder(data, index + 8 * 7)
+        let m8 = convertBytesToUInt64SwapOrder(data, index + 8 * 8)
+        let m9 = convertBytesToUInt64SwapOrder(data, index + 8 * 9)
+        let m10 = convertBytesToUInt64SwapOrder(data, index + 8 * 10)
+        let m11 = convertBytesToUInt64SwapOrder(data, index + 8 * 11)
+        let m12 = convertBytesToUInt64SwapOrder(data, index + 8 * 12)
+        let m13 = convertBytesToUInt64SwapOrder(data, index + 8 * 13)
+        let m14 = convertBytesToUInt64SwapOrder(data, index + 8 * 14)
+        let m15 = convertBytesToUInt64SwapOrder(data, index + 8 * 15)
 
         let c64_0: UInt64 = 0x243F6A8885A308D3;
         let c64_1: UInt64 = 0x13198A2E03707344;
