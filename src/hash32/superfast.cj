@@ -2,6 +2,7 @@ package hashlib4cj.hash32
 
 import hashlib4cj.*
 import hashlib4cj.extensions
+import hashlib4cj.toolkit.*
 
 public class SuperFast <: MultipleTransformNonBlock & IHash32 {
     public init() {
@@ -9,32 +10,30 @@ public class SuperFast <: MultipleTransformNonBlock & IHash32 {
     }
 
     @OverflowWrapping
-    protected override func computeAggregatedBytes(data: Array<UInt8>): HashResult {
+    protected override func computeAggregatedBytes(data: Array<Byte>): HashResult {
         let length = data.size
+
         if (length == 0) {
-            return HashResult(UInt32(0))
+            return HashResult(0u32)
         }
 
-        var hash: UInt32 = UInt32(length)
+        var hash = UInt32(length)
         var currentIndex = 0
-        var remaining = length
 
-        while (remaining >= 4) {
-            // 合并类型转换
+        while (length - currentIndex >= 4) {
             let part1 = UInt16(data[currentIndex]) | (UInt16(data[currentIndex + 1]) << 8)
             currentIndex += 2
-
             let part2 = UInt16(data[currentIndex]) | (UInt16(data[currentIndex + 1]) << 8)
             currentIndex += 2
 
-            hash = UInt32(part1) + hash
+            hash += UInt32(part1)
             let tmp = (UInt32(part2) << 11) ^ hash
             hash = (hash << 16) ^ tmp
-            hash = hash ^ (hash >> 11)
-
-            remaining -= 4
+            hash += hash >> 11
         }
+        
 
+        let remaining = length - currentIndex
         match (remaining) {
             case 3 =>
                 let part = UInt16(data[currentIndex]) | (UInt16(data[currentIndex + 1]) << 8)
@@ -58,7 +57,6 @@ public class SuperFast <: MultipleTransformNonBlock & IHash32 {
             case _ => ()
         }
 
-        // 最终混合
         hash ^= hash << 3
         hash += hash >> 5
         hash ^= hash << 4
