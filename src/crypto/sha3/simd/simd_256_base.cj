@@ -42,7 +42,7 @@ internal abstract class SIMD256Base <: SIMDBase {
     private func round4(y: Array<Int32>, i: Int, r: Int, s: Int, t: Int, u: Int) {
         let code: Int32 = match (i < 2) {
             case true => 185
-            case false => 23
+            case false => 233
         }
         var w = Array<UInt32>(32, repeat: 0)
         let i32 = i * 32
@@ -152,6 +152,7 @@ internal abstract class SIMD256Base <: SIMDBase {
         for (i in 0..8) {
             fft8(y, index + 8 * i, 1)
         }
+        println("fft64: " + state[0].toString())
     }
 
     @OverflowWrapping
@@ -179,61 +180,65 @@ internal abstract class SIMD256Base <: SIMDBase {
 
         fft64(y, 0)
         fft64(y, 64)
-
-        var state = Array<UInt32>(16, repeat: 0)
-        state.copyTo(state, 0, 0, state.size)
-
-        let message = convertBytesToUInt32s(data, index:index, length: 64)
+        println("transformBlock 1: state[0]" + state[0].toString())
+        var tempState = Array<UInt32>(16, repeat: 0)
+        state.copyTo(tempState, 0, 0, tempState.size)
+        println("transformBlock 1: tempstate[0]" + tempState[0].toString())
+        let message = convertBytesToUInt32s(data, index: index, length: 64)
 
         for (i in 0..16) {
             state[i] ^= message[i]
         }
 
         round4(y, 0, 3, 23, 17, 27)
+
         round4(y, 1, 28, 19, 22, 7)
         round4(y, 2, 29, 9, 15, 5)
         round4(y, 3, 4, 13, 10, 25)
 
+        // uint[] R = new uint[4];
         var R = Array<UInt32>(4, repeat: 0)
 
         for (j in 0..4) {
-            R[j] = (state[0 + j] << 4) | (state[0 + j] >> (32 - 4))
+            R[j] = ((state[0 + j] << 4) | (state[0 + j] >> (32 - 4)))
         }
-
         for (j in 0..4) {
-            state[12 + j] = state[12 + j] + state[0 + j] + ((((state[4 + j] ^ state[8 + j]) & state[0 + j]) ^ state[8 + j]))
-            state[12 + j] = ((state[12 + j] << 13) | (state[12 + j] >> (32 - 13))) + R[j ^ ((32 % 3) + 1)]
+            state[12 + j] = state[12 + j] + tempState[0 + j] + ((((state[4 + j]) ^ (state[8 + j])) & (state[0 + j])) ^ (state[8 +
+                    j]))
+            state[12 + j] = ((state[12 + j] << 13) | (state[12 + j] >> (32 - 13))) + R[(j ^ (((32) % 3) + 1))]
             state[0 + j] = R[j]
         }
 
         for (j in 0..4) {
-            R[j] = (state[12 + j] << 13) | (state[12 + j] >> (32 - 13))
+            R[j] = ((state[12 + j] << 13) | (state[12 + j] >> (32 - 13)))
         }
 
         for (j in 0..4) {
-            state[8 + j] = state[8 + j] + state[4 + j] + ((((state[0 + j] ^ state[4 + j]) & state[12 + j]) ^ state[4 + j]))
-            state[8 + j] = ((state[8 + j] << 10) | (state[8 + j] >> (32 - 10))) + R[j ^ ((33 % 3) + 1)]
+            state[8 + j] = state[8 + j] + tempState[4 + j] + ((((state[0 + j]) ^ (state[4 + j])) & (state[12 + j])) ^ (state[4 +
+                    j]))
+            state[8 + j] = ((state[8 + j] << 10) | (state[8 + j] >> (32 - 10))) + R[(j ^ (((33) % 3) + 1))]
             state[12 + j] = R[j]
         }
 
         for (j in 0..4) {
-            R[j] = (state[8 + j] << 10) | (state[8 + j] >> (32 - 10))
+            R[j] = ((state[8 + j] << 10) | (state[8 + j] >> (32 - 10)))
         }
 
         for (j in 0..4) {
-            state[4 + j] = state[4 + j] + state[8 + j] + ((((state[12 + j] ^ state[0 + j]) & state[8 + j]) ^ state[0 + j]))
-            state[4 + j] = ((state[4 + j] << 25) | (state[4 + j] >> (32 - 25))) + R[j ^ ((34 % 3) + 1)]
+            state[4 + j] = state[4 + j] + tempState[8 + j] + ((((state[12 + j]) ^ (state[0 + j])) & (state[8 + j])) ^ (state[0 +
+                    j]))
+            state[4 + j] = ((state[4 + j] << 25) | (state[4 + j] >> (32 - 25))) + R[(j ^ (((34) % 3) + 1))]
             state[8 + j] = R[j]
         }
 
         for (j in 0..4) {
-            R[j] = (state[4 + j] << 25) | (state[4 + j] >> (32 - 25))
+            R[j] = ((state[4 + j] << 25) | (state[4 + j] >> (32 - 25)))
         }
 
         for (j in 0..4) {
-            state[0 + j] = state[0 + j] + state[12 + j] + ((((state[8 + j] ^ state[12 + j]) & state[4 + j]) ^ state[12 +
+            state[0 + j] = state[0 + j] + tempState[12 + j] + ((((state[8 + j]) ^ (state[12 + j])) & (state[4 + j])) ^ (state[12 +
                     j]))
-            state[0 + j] = ((state[0 + j] << 4) | (state[0 + j] >> (32 - 4))) + R[j ^ ((35 % 3) + 1)]
+            state[0 + j] = ((state[0 + j] << 4) | (state[0 + j] >> (32 - 4))) + R[(j ^ (((35) % 3) + 1))]
             state[4 + j] = R[j]
         }
     }
@@ -243,7 +248,6 @@ internal abstract class SIMD256Base <: SIMDBase {
             case 28 => IV_224.copyTo(state)
             case _ => IV_256.copyTo(state)
         }
-
         super.initialize()
     }
 }

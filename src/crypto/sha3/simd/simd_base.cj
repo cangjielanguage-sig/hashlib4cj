@@ -9,7 +9,6 @@ internal abstract class SIMDBase <: BlockHash & ICryptoNotBuildIn {
     public init(size: HashSize, blockSize: Int) {
         super(size.getInt(), blockSize)
         state = Array<UInt32>(blockSize / 4, repeat: 0)
-        //initialize()
     }
 
     protected func fft8(y: Array<Int32>, index: Int, stripe: Int) {
@@ -81,16 +80,60 @@ internal abstract class SIMDBase <: BlockHash & ICryptoNotBuildIn {
         y[index + stripe * 6] = u + v
         y[index + stripe * 7] = (u - v) << (2 * 0)
 
-        //HACK 此处进行了简化，出问题检查这里
-        for (stripeNum in 0..7) {
-            var currentIndex = index + stripe * stripeNum
+        var temp = (y[index + stripe * 0] & 255) - (y[index + stripe * 0] >> 8)
+        if (temp <= 128) {
+            y[index + stripe * 0] = temp
+        } else {
+            y[index + stripe * 0] = temp - 257
+        }
 
-            y[currentIndex] = (y[currentIndex] & 255) - (y[currentIndex] >> 8)
+        temp = (y[index + stripe * 1] & 255) - (y[index + stripe * 1] >> 8)
+        if (temp <= 128) {
+            y[index + stripe * 1] = temp
+        } else {
+            y[index + stripe * 1] = temp - 257
+        }
 
-            y[currentIndex] = match {
-                case y[currentIndex] <= 128 => y[currentIndex]
-                case _ => y[currentIndex] - 257
-            }
+        temp = (y[index + stripe * 2] & 255) - (y[index + stripe * 2] >> 8)
+        if (temp <= 128) {
+            y[index + stripe * 2] = temp
+        } else {
+            y[index + stripe * 2] = temp - 257
+        }
+
+        temp = (y[index + stripe * 3] & 255) - (y[index + stripe * 3] >> 8)
+        if (temp <= 128) {
+            y[index + stripe * 3] = temp
+        } else {
+            y[index + stripe * 3] = temp - 257
+        }
+
+        temp = (y[index + stripe * 4] & 255) - (y[index + stripe * 4] >> 8)
+        if (temp <= 128) {
+            y[index + stripe * 4] = temp
+        } else {
+            y[index + stripe * 4] = temp - 257
+        }
+
+        temp = (y[index + stripe * 5] & 255) - (y[index + stripe * 5] >> 8)
+        if (temp <= 128) {
+            y[index + stripe * 5] = temp
+        } else {
+            y[index + stripe * 5] = temp - 257
+        }
+
+        temp = (y[index + stripe * 6] & 255) - (y[index + stripe * 6] >> 8)
+        if (temp <= 128) {
+            y[index + stripe * 6] = temp
+        } else {
+            y[index + stripe * 6] = temp - 257
+        }
+
+        temp = (y[index + stripe * 7] & 255) - (y[index + stripe * 7] >> 8)
+        if (temp <= 128) {
+            y[index + stripe * 7] = temp
+        } else {
+            y[index + stripe * 7] = temp - 257
         }
     }
 
@@ -106,7 +149,7 @@ internal abstract class SIMDBase <: BlockHash & ICryptoNotBuildIn {
         if (!buffer.isEmpty) {
             transformBlock(buffer.getBytesZeroPadded(), 0)
         }
-
+        
         let bits = UInt64(processedBytes) * 8
 
         var pad = Array<UInt8>(blockSize, repeat: 0)
@@ -114,9 +157,9 @@ internal abstract class SIMDBase <: BlockHash & ICryptoNotBuildIn {
         var padIndex = 0
 
         convertUInt64ToBytes(bits, pad, padIndex)
-
         transformBlock(pad, 0, true)
     }
 
     protected func transformBlock(data: Array<UInt8>, index: Int, final: Bool): Unit
 }
+
