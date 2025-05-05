@@ -363,15 +363,10 @@ internal abstract class SIMD512Base <: SIMDBase {
         fft128(y, 0)
         fft128(y, 128)
 
-        // var tempState = Array<UInt32>( 32, repeat: 0)
-        // state.copyTo(tempState)
-
-        // let message = convertBytesToUInt32s(data, index, 128)
-
         var tempState = Array<UInt32>(32, repeat: 0)
         state.copyTo(tempState)
 
-        let message = convertBytesToUInt32s(data, index:index, length: 128)
+        let message = convertBytesToUInt32s(data, index: index, length: 128)
 
         for (i in 0..32) {
             state[i] ^= message[i]
@@ -381,74 +376,53 @@ internal abstract class SIMD512Base <: SIMDBase {
         round8(y, 1, 28, 19, 22, 7)
         round8(y, 2, 29, 9, 15, 5)
         round8(y, 3, 4, 13, 10, 25)
+        println("BR state: ${state}")
 
         var R = Array<UInt32>(8, repeat: 0)
 
         for (j in 0..8) {
-            R[j] = (state[0 + j] << 4) | (state[0 + j] >> (32 - 4))
+            R[j] = ((state[0 + j] << 4) | (state[0 + j] >> (32 - 4)))
         }
 
         for (j in 0..8) {
-            state[24 + j] = state[24 + j] + tempState[0 + j] + ((((state[8 + j] ^ state[16 + j]) & state[0 + j]) ^ state[16 +
+            state[24 + j] = state[24 + j] + tempState[0 + j] + ((((state[8 + j]) ^ (state[16 + j])) & (state[0 + j])) ^ (state[16 +
                     j]))
-            state[24 + j] = ((state[24 + j] << 13) | (state[24 + j] >> (32 - 13))) + R[j ^ Int64(Int64(p8_xor[32 % 7]))]
+            state[24 + j] = ((state[24 + j] << 13) | (state[24 + j] >> (32 - 13))) + R[Int64(Int32(j) ^ p8_xor[(32) % 7])]
             state[0 + j] = R[j]
         }
 
         for (j in 0..8) {
-            R[j] = (state[24 + j] << 13) | (state[24 + j] >> (32 - 13))
+            R[j] = ((state[24 + j] << 13) | (state[24 + j] >> (32 - 13)))
         }
-
         for (j in 0..8) {
-            state[16 + j] = state[16 + j] + tempState[8 + j] + ((((state[0 + j] ^ state[8 + j]) & state[24 + j]) ^ state[8 +
+            state[16 + j] = state[16 + j] + tempState[8 + j] + ((((state[0 + j]) ^ (state[8 + j])) & (state[24 + j])) ^ (state[8 +
                     j]))
-            state[16 + j] = ((state[16 + j] << 10) | (state[16 + j] >> (32 - 10))) + R[j ^ Int64(Int64(p8_xor[33 % 7]))]
+            state[16 + j] = ((state[16 + j] << 10) | (state[16 + j] >> (32 - 10))) + R[Int64(Int32(j) ^ p8_xor[(33) % 7])]
             state[24 + j] = R[j]
         }
 
         for (j in 0..8) {
-            R[j] = (state[16 + j] << 10) | (state[16 + j] >> (32 - 10))
+            R[j] = ((state[16 + j] << 10) | (state[16 + j] >> (32 - 10)))
         }
 
         for (j in 0..8) {
-            state[8 + j] = state[8 + j] + tempState[16 + j] + ((((state[24 + j] ^ state[0 + j]) & state[16 + j]) ^ state[0 +
+            state[8 + j] = state[8 + j] + tempState[16 + j] + ((((state[24 + j]) ^ (state[0 + j])) & (state[16 + j])) ^ (state[0 +
                     j]))
-            state[8 + j] = ((state[8 + j] << 25) | (state[8 + j] >> (32 - 25))) + R[j ^ Int64(Int64(p8_xor[34 % 7]))]
+            state[8 + j] = ((state[8 + j] << 25) | (state[8 + j] >> (32 - 25))) + R[Int64(Int32(j) ^ p8_xor[(34) % 7])]
             state[16 + j] = R[j]
         }
 
         for (j in 0..8) {
-            R[j] = (state[8 + j] << 25) | (state[8 + j] >> (32 - 25))
+            R[j] = ((state[8 + j] << 25) | (state[8 + j] >> (32 - 25)))
         }
 
         for (j in 0..8) {
-            state[0 + j] = state[0 + j] + tempState[24 + j] + ((((state[16 + j] ^ state[24 + j]) & state[8 + j]) ^ state[24 +
+            state[0 + j] = state[0 + j] + tempState[24 + j] + ((((state[16 + j]) ^ (state[24 + j])) & (state[8 + j])) ^ (state[24 +
                     j]))
-            state[0 + j] = ((state[0 + j] << 4) | (state[0 + j] >> (32 - 4))) + R[j ^ Int64(p8_xor[35 % 7])]
+            state[0 + j] = ((state[0 + j] << 4) | (state[0 + j] >> (32 - 4))) + R[Int64(Int32(j) ^ p8_xor[(35) % 7])]
             state[8 + j] = R[j]
         }
-
-        for (j in 0..8) {
-            R[j] = (state[16 + j] << 10) | (state[16 + j] >> (32 - 10))
-        }
-
-        for (j in 0..8) {
-            state[8 + j] = state[8 + j] + state[16 + j] + ((((state[24 + j] ^ state[0 + j]) & state[16 + j]) ^ state[0 +
-                    j]))
-            state[8 + j] = ((state[8 + j] << 25) | (state[8 + j] >> (32 - 25))) + R[j ^ Int64(Int64(p8_xor[34 % 7]))]
-            state[16 + j] = R[j]
-        }
-
-        for (j in 0..8) {
-            R[j] = (state[8 + j] << 25) | (state[8 + j] >> (32 - 25))
-        }
-
-        for (j in 0..8) {
-            state[0 + j] = state[0 + j] + state[24 + j] + ((((state[16 + j] ^ state[24 + j]) & state[8 + j]) ^ state[24 +
-                    j]))
-            state[0 + j] = ((state[0 + j] << 4) | (state[0 + j] >> (32 - 4))) + R[j ^ Int64(p8_xor[35 % 7])]
-            state[8 + j] = R[j]
-        }
+        println("End state: ${state}")
     }
 
     public override func initialize() {
@@ -459,3 +433,4 @@ internal abstract class SIMD512Base <: SIMDBase {
         super.initialize()
     }
 }
+
