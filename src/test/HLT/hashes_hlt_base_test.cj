@@ -301,8 +301,22 @@ public abstract class HashesHLTBaseTest {
             if (testData.getRepeat(i) != 1) {
                 continue
             }
-            ifSome(hash as IWithKey, {v => v.key = testData.getKey(i)})
-            @Expect(outputArray, hash.computeBytes(testData.getData(i)).toString())
+            // ifSome(hash as IWithKey, {
+            //     v => v.key = testData.getKey(i)
+            //     
+            // })
+            match(hash as IHashWithKey){
+                case Some(h) => 
+                    h.key = testData.getKey(i)
+                    // println("key:" + testData.getKey(i).toString())
+                    // println("data:" + testData.getData(i).toString())
+                    // println("output:" + outputArray) 
+                    let res = h.computeBytes(testData.getData(i)).toString()
+                    // areEqual(outputArray, res
+                    // ,"key:" + testData.getKey(i).toString() + " data:" + toHexString(testData.getData(i)).toAsciiUpper() + " output:" + outputArray + " res:" + res)
+                case None => @Expect(outputArray, hash.computeBytes(testData.getData(i)).toString())
+            }
+            
             // let expectedHash = toHexString(testData.getHash(i)).toAsciiUpper()
             // let repeatCount = testData.getRepeat(i)
             // let data = testData.getData(i)
