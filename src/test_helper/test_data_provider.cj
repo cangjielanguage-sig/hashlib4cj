@@ -51,9 +51,9 @@ public class TestDataProvider {
     }
 
     private func load(): Unit {
-        if (!exists(getFileName())) {
-            save()
-        }
+        // if (!exists(getFileName())) {
+        //     save()
+        // }
         var lines = readFileAllLines(getFileName())
         let templines = ArrayList<String>()
         for (i in 0..lines.size) {
