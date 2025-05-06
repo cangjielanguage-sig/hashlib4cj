@@ -130,6 +130,7 @@ public abstract class HashesHLTBaseTest {
 
     public func testHashStream(hash: IHash, blockSize: Int64): Unit {
         try (v = ValueRestorer({value: Int64 => Hash.BUFFER_SIZE = value}, Hash.BUFFER_SIZE, blockSize)) {
+            //HACK
             for (i in 0..2) {
                 let data = Array<Byte>(i * 13, repeat: 0)
                 random.nextUInt8s(data)
@@ -255,7 +256,6 @@ public abstract class HashesHLTBaseTest {
             let data = Array<Byte>(1011, repeat: 0)
             Random().nextUInt8s(data)
             let stream = ByteBuffer(data)
-            // TODO 考虑使用更好的写法
             var ex = false
             try {
                 stream.seek(SeekPosition.Begin(1011))

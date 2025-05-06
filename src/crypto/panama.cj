@@ -134,9 +134,9 @@ public class Panama <: BlockHash & ICryptoNotBuildIn {
         let workBuffer = Array<UInt32>(8, repeat: 0u32)
         convertBytesToUInt32s(data, index, blockSize, workBuffer)
         var theta = Array<UInt32>(COLUMNS, repeat: 0u32)
-        let tap16 = (tap + 16) & 0x1F;
+        let tap16 = (tap + 16) & 0x1F
         tap = (tap - 1) & 0x1F
-        let tap25 = (tap + 25) & 0x1F;
+        let tap25 = (tap + 25) & 0x1F
         generateTheta(theta)
         stages[tap25][0] ^= stages[tap][2]
         stages[tap25][1] ^= stages[tap][3]

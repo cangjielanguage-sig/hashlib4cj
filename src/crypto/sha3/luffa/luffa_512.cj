@@ -9,7 +9,7 @@ public class Luffa512 <: LuffaBase {
         resultBlocks = 5
         ivLength = 40
 
-        initialize();
+        initialize()
     }
     public override func transformBlock(inputData: Array<UInt8>, index: Int): Unit {
         var chainv0 = 0u32

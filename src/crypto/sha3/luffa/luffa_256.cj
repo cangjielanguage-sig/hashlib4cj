@@ -30,14 +30,14 @@ public abstract class Luffa256Base <: LuffaBase {
         var tmp = 0u32
 
         let data = convertBytesToUInt32sSwapOrder(inputData, index, blockSize)
-        var t0 = state[0] ^ state[0 + 8] ^ state[0 + 16];
-        var t1 = state[1] ^ state[1 + 8] ^ state[1 + 16];
-        var t2 = state[2] ^ state[2 + 8] ^ state[2 + 16];
-        var t3 = state[3] ^ state[3 + 8] ^ state[3 + 16];
-        var t4 = state[4] ^ state[4 + 8] ^ state[4 + 16];
-        var t5 = state[5] ^ state[5 + 8] ^ state[5 + 16];
-        var t6 = state[6] ^ state[6 + 8] ^ state[6 + 16];
-        var t7 = state[7] ^ state[7 + 8] ^ state[7 + 16];
+        var t0 = state[0] ^ state[0 + 8] ^ state[0 + 16]
+        var t1 = state[1] ^ state[1 + 8] ^ state[1 + 16]
+        var t2 = state[2] ^ state[2 + 8] ^ state[2 + 16]
+        var t3 = state[3] ^ state[3 + 8] ^ state[3 + 16]
+        var t4 = state[4] ^ state[4 + 8] ^ state[4 + 16]
+        var t5 = state[5] ^ state[5 + 8] ^ state[5 + 16]
+        var t6 = state[6] ^ state[6 + 8] ^ state[6 + 16]
+        var t7 = state[7] ^ state[7 + 8] ^ state[7 + 16]
 
         tmp = t7
         t7 = t6
