@@ -308,9 +308,6 @@ public abstract class HashesHLTBaseTest {
             match(hash as IHashWithKey){
                 case Some(h) => 
                     h.key = testData.getKey(i)
-                    // println("key:" + testData.getKey(i).toString())
-                    // println("data:" + testData.getData(i).toString())
-                    // println("output:" + outputArray) 
                     let res = h.computeBytes(testData.getData(i)).toString()
                     // areEqual(outputArray, res
                     // ,"key:" + testData.getKey(i).toString() + " data:" + toHexString(testData.getData(i)).toAsciiUpper() + " output:" + outputArray + " res:" + res)

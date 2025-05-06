@@ -224,7 +224,10 @@ public class Tiger2 <: BlockHash & ICryptoNotBuildIn {
     }
 
     protected override func getResult(): Array<UInt8> {
-        return convertUInt64sToBytesSwapOrder(hash)
+        println()
+        println("RESULT :" + hash.toString())
+        println()
+        return convertUInt64sToBytes(hash)
     }
 
     protected override func finish(): Unit {
@@ -258,60 +261,59 @@ public class Tiger2 <: BlockHash & ICryptoNotBuildIn {
         var data5 = convertBytesToUInt64(data, index + 8 * 5)
         var data6 = convertBytesToUInt64(data, index + 8 * 6)
         var data7 = convertBytesToUInt64(data, index + 8 * 7)
-
+        println("data0:" + data0.toString())
+        println("data1:" + data1.toString())
+        println("data2:" + data2.toString())
+        println("data3:" + data3.toString())
+        println("data4:" + data4.toString())
+        println("data5:" + data5.toString())
+        println("data6:" + data6.toString())
+        println("data7:" + data7.toString())
         var a = hash[0]
         var b = hash[1]
         var c = hash[2]
 
-        let C1: UInt64 = 0xA5A5A5A5A5A5A5A5
-        let C2: UInt64 = 0x0123456789ABCDEF
+        let C1 = 0xA5A5A5A5A5A5A5A5u64
+        let C2 = 0x0123456789ABCDEFu64
 
         c ^= data0
-        a -= T1[Int64(UInt8(c >> 0))] ^ T2[Int64(UInt8(c >> 16))] ^ T3[Int64(UInt8(c >> 32))] ^ T4[Int64(UInt8(c >> 48))]
-        b += T4[Int64(UInt8((c >> 8) & 0xff))] ^ T3[Int64(UInt8(c >> 24))] ^ T2[Int64(UInt8(c >> 40))] ^ T1[Int64(UInt8(c >>
-                56))]
+        a -= T1[toIndex(c)] ^ T2[toIndex(c >> 16)] ^ T3[toIndex(c >> 32)] ^ T4[toIndex(c >> 48)]
+        b += T4[toIndex(c >> 8)] ^ T3[toIndex(c >> 24)] ^ T2[toIndex(c >> 40)] ^ T1[toIndex(c >> 56)]
         b *= 5
 
         a ^= data1
-        b -= T1[Int64(UInt8(a >> 0))] ^ T2[Int64(UInt8(a >> 16))] ^ T3[Int64(UInt8(a >> 32))] ^ T4[Int64(UInt8(a >> 48))]
-        c += T4[Int64(UInt8((a >> 8) & 0xff))] ^ T3[Int64(UInt8(a >> 24))] ^ T2[Int64(UInt8(a >> 40))] ^ T1[Int64(UInt8(a >>
-                56))]
+        b -= T1[toIndex(a)] ^ T2[toIndex(a >> 16)] ^ T3[toIndex(a >> 32)] ^ T4[toIndex(a >> 48)]
+        c += T4[toIndex(a >> 8)] ^ T3[toIndex(a >> 24)] ^ T2[toIndex(a >> 40)] ^ T1[toIndex(a >> 56)]
         c *= 5
 
         b ^= data2
-        c -= T1[Int64(UInt8(b >> 0))] ^ T2[Int64(UInt8(b >> 16))] ^ T3[Int64(UInt8(b >> 32))] ^ T4[Int64(UInt8(b >> 48))]
-        a += T4[Int64(UInt8((b >> 8) & 0xff))] ^ T3[Int64(UInt8(b >> 24))] ^ T2[Int64(UInt8(b >> 40))] ^ T1[Int64(UInt8(b >>
-                56))]
+        c -= T1[toIndex(b)] ^ T2[toIndex(b >> 16)] ^ T3[toIndex(b >> 32)] ^ T4[toIndex(b >> 48)]
+        a += T4[toIndex(b >> 8)] ^ T3[toIndex(b >> 24)] ^ T2[toIndex(b >> 40)] ^ T1[toIndex(b >> 56)]
         a *= 5
 
         c ^= data3
-        a -= T1[Int64(UInt8(c >> 0))] ^ T2[Int64(UInt8(c >> 16))] ^ T3[Int64(UInt8(c >> 32))] ^ T4[Int64(UInt8(c >> 48))]
-        b += T4[Int64(UInt8((c >> 8) & 0xff))] ^ T3[Int64(UInt8(c >> 24))] ^ T2[Int64(UInt8(c >> 40))] ^ T1[Int64(UInt8(c >>
-                56))]
+        a -= T1[toIndex(c)] ^ T2[toIndex(c >> 16)] ^ T3[toIndex(c >> 32)] ^ T4[toIndex(c >> 48)]
+        b += T4[toIndex(c >> 8)] ^ T3[toIndex(c >> 24)] ^ T2[toIndex(c >> 40)] ^ T1[toIndex(c >> 56)]
         b *= 5
 
         a ^= data4
-        b -= T1[Int64(UInt8(a >> 0))] ^ T2[Int64(UInt8(a >> 16))] ^ T3[Int64(UInt8(a >> 32))] ^ T4[Int64(UInt8(a >> 48))]
-        c += T4[Int64(UInt8((a >> 8) & 0xff))] ^ T3[Int64(UInt8(a >> 24))] ^ T2[Int64(UInt8(a >> 40))] ^ T1[Int64(UInt8(a >>
-                56))]
+        b -= T1[toIndex(a)] ^ T2[toIndex(a >> 16)] ^ T3[toIndex(a >> 32)] ^ T4[toIndex(a >> 48)]
+        c += T4[toIndex(a >> 8)] ^ T3[toIndex(a >> 24)] ^ T2[toIndex(a >> 40)] ^ T1[toIndex(a >> 56)]
         c *= 5
 
         b ^= data5
-        c -= T1[Int64(UInt8(b >> 0))] ^ T2[Int64(UInt8(b >> 16))] ^ T3[Int64(UInt8(b >> 32))] ^ T4[Int64(UInt8(b >> 48))]
-        a += T4[Int64(UInt8((b >> 8) & 0xff))] ^ T3[Int64(UInt8(b >> 24))] ^ T2[Int64(UInt8(b >> 40))] ^ T1[Int64(UInt8(b >>
-                56))]
+        c -= T1[toIndex(b)] ^ T2[toIndex(b >> 16)] ^ T3[toIndex(b >> 32)] ^ T4[toIndex(b >> 48)]
+        a += T4[toIndex(b >> 8)] ^ T3[toIndex(b >> 24)] ^ T2[toIndex(b >> 40)] ^ T1[toIndex(b >> 56)]
         a *= 5
 
         c ^= data6
-        a -= T1[Int64(UInt8(c >> 0))] ^ T2[Int64(UInt8(c >> 16))] ^ T3[Int64(UInt8(c >> 32))] ^ T4[Int64(UInt8(c >> 48))]
-        b += T4[Int64(UInt8((c >> 8) & 0xff))] ^ T3[Int64(UInt8(c >> 24))] ^ T2[Int64(UInt8(c >> 40))] ^ T1[Int64(UInt8(c >>
-                56))]
+        a -= T1[toIndex(c)] ^ T2[toIndex(c >> 16)] ^ T3[toIndex(c >> 32)] ^ T4[toIndex(c >> 48)]
+        b += T4[toIndex(c >> 8)] ^ T3[toIndex(c >> 24)] ^ T2[toIndex(c >> 40)] ^ T1[toIndex(c >> 56)]
         b *= 5
 
         a ^= data7
-        b -= T1[Int64(UInt8(a >> 0))] ^ T2[Int64(UInt8(a >> 16))] ^ T3[Int64(UInt8(a >> 32))] ^ T4[Int64(UInt8(a >> 48))]
-        c += T4[Int64(UInt8((a >> 8) & 0xff))] ^ T3[Int64(UInt8(a >> 24))] ^ T2[Int64(UInt8(a >> 40))] ^ T1[Int64(UInt8(a >>
-                56))]
+        b -= T1[toIndex(a)] ^ T2[toIndex(a >> 16)] ^ T3[toIndex(a >> 32)] ^ T4[toIndex(a >> 48)]
+        c += T4[toIndex(a >> 8)] ^ T3[toIndex(a >> 24)] ^ T2[toIndex(a >> 40)] ^ T1[toIndex(a >> 56)]
         c *= 5
 
         data0 -= data7 ^ C1
@@ -332,51 +334,43 @@ public class Tiger2 <: BlockHash & ICryptoNotBuildIn {
         data7 -= data6 ^ C2
 
         b ^= data0
-        c -= T1[Int64(UInt8(b >> 0))] ^ T2[Int64(UInt8(b >> 16))] ^ T3[Int64(UInt8(b >> 32))] ^ T4[Int64(UInt8(b >> 48))]
-        a += T4[Int64(UInt8((b >> 8) & 0xff))] ^ T3[Int64(UInt8(b >> 24))] ^ T2[Int64(UInt8(b >> 40))] ^ T1[Int64(UInt8(b >>
-                56))]
+        c -= T1[toIndex(b)] ^ T2[toIndex(b >> 16)] ^ T3[toIndex(b >> 32)] ^ T4[toIndex(b >> 48)]
+        a += T4[toIndex(b >> 8)] ^ T3[toIndex(b >> 24)] ^ T2[toIndex(b >> 40)] ^ T1[toIndex(b >> 56)]
         a *= 7
 
         c ^= data1
-        a -= T1[Int64(UInt8(c >> 0))] ^ T2[Int64(UInt8(c >> 16))] ^ T3[Int64(UInt8(c >> 32))] ^ T4[Int64(UInt8(c >> 48))]
-        b += T4[Int64(UInt8((c >> 8) & 0xff))] ^ T3[Int64(UInt8(c >> 24))] ^ T2[Int64(UInt8(c >> 40))] ^ T1[Int64(UInt8(c >>
-                56))]
+        a -= T1[toIndex(c)] ^ T2[toIndex(c >> 16)] ^ T3[toIndex(c >> 32)] ^ T4[toIndex(c >> 48)]
+        b += T4[toIndex(c >> 8)] ^ T3[toIndex(c >> 24)] ^ T2[toIndex(c >> 40)] ^ T1[toIndex(c >> 56)]
         b *= 7
 
         a ^= data2
-        b -= T1[Int64(UInt8(a >> 0))] ^ T2[Int64(UInt8(a >> 16))] ^ T3[Int64(UInt8(a >> 32))] ^ T4[Int64(UInt8(a >> 48))]
-        c += T4[Int64(UInt8((a >> 8) & 0xff))] ^ T3[Int64(UInt8(a >> 24))] ^ T2[Int64(UInt8(a >> 40))] ^ T1[Int64(UInt8(a >>
-                56))]
+        b -= T1[toIndex(a)] ^ T2[toIndex(a >> 16)] ^ T3[toIndex(a >> 32)] ^ T4[toIndex(a >> 48)]
+        c += T4[toIndex(a >> 8)] ^ T3[toIndex(a >> 24)] ^ T2[toIndex(a >> 40)] ^ T1[toIndex(a >> 56)]
         c *= 7
 
         b ^= data3
-        c -= T1[Int64(UInt8(b >> 0))] ^ T2[Int64(UInt8(b >> 16))] ^ T3[Int64(UInt8(b >> 32))] ^ T4[Int64(UInt8(b >> 48))]
-        a += T4[Int64(UInt8((b >> 8) & 0xff))] ^ T3[Int64(UInt8(b >> 24))] ^ T2[Int64(UInt8(b >> 40))] ^ T1[Int64(UInt8(b >>
-                56))]
+        c -= T1[toIndex(b)] ^ T2[toIndex(b >> 16)] ^ T3[toIndex(b >> 32)] ^ T4[toIndex(b >> 48)]
+        a += T4[toIndex(b >> 8)] ^ T3[toIndex(b >> 24)] ^ T2[toIndex(b >> 40)] ^ T1[toIndex(b >> 56)]
         a *= 7
 
         c ^= data4
-        a -= T1[Int64(UInt8(c >> 0))] ^ T2[Int64(UInt8(c >> 16))] ^ T3[Int64(UInt8(c >> 32))] ^ T4[Int64(UInt8(c >> 48))]
-        b += T4[Int64(UInt8((c >> 8) & 0xff))] ^ T3[Int64(UInt8(c >> 24))] ^ T2[Int64(UInt8(c >> 40))] ^ T1[Int64(UInt8(c >>
-                56))]
+        a -= T1[toIndex(c)] ^ T2[toIndex(c >> 16)] ^ T3[toIndex(c >> 32)] ^ T4[toIndex(c >> 48)]
+        b += T4[toIndex(c >> 8)] ^ T3[toIndex(c >> 24)] ^ T2[toIndex(c >> 40)] ^ T1[toIndex(c >> 56)]
         b *= 7
 
         a ^= data5
-        b -= T1[Int64(UInt8(a >> 0))] ^ T2[Int64(UInt8(a >> 16))] ^ T3[Int64(UInt8(a >> 32))] ^ T4[Int64(UInt8(a >> 48))]
-        c += T4[Int64(UInt8((a >> 8) & 0xff))] ^ T3[Int64(UInt8(a >> 24))] ^ T2[Int64(UInt8(a >> 40))] ^ T1[Int64(UInt8(a >>
-                56))]
+        b -= T1[toIndex(a)] ^ T2[toIndex(a >> 16)] ^ T3[toIndex(a >> 32)] ^ T4[toIndex(a >> 48)]
+        c += T4[toIndex(a >> 8)] ^ T3[toIndex(a >> 24)] ^ T2[toIndex(a >> 40)] ^ T1[toIndex(a >> 56)]
         c *= 7
 
         b ^= data6
-        c -= T1[Int64(UInt8(b >> 0))] ^ T2[Int64(UInt8(b >> 16))] ^ T3[Int64(UInt8(b >> 32))] ^ T4[Int64(UInt8(b >> 48))]
-        a += T4[Int64(UInt8((b >> 8) & 0xff))] ^ T3[Int64(UInt8(b >> 24))] ^ T2[Int64(UInt8(b >> 40))] ^ T1[Int64(UInt8(b >>
-                56))]
+        c -= T1[toIndex(b)] ^ T2[toIndex(b >> 16)] ^ T3[toIndex(b >> 32)] ^ T4[toIndex(b >> 48)]
+        a += T4[toIndex(b >> 8)] ^ T3[toIndex(b >> 24)] ^ T2[toIndex(b >> 40)] ^ T1[toIndex(b >> 56)]
         a *= 7
 
         c ^= data7
-        a -= T1[Int64(UInt8(c >> 0))] ^ T2[Int64(UInt8(c >> 16))] ^ T3[Int64(UInt8(c >> 32))] ^ T4[Int64(UInt8(c >> 48))]
-        b += T4[Int64(UInt8((c >> 8) & 0xff))] ^ T3[Int64(UInt8(c >> 24))] ^ T2[Int64(UInt8(c >> 40))] ^ T1[Int64(UInt8(c >>
-                56))]
+        a -= T1[toIndex(c)] ^ T2[toIndex(c >> 16)] ^ T3[toIndex(c >> 32)] ^ T4[toIndex(c >> 48)]
+        b += T4[toIndex(c >> 8)] ^ T3[toIndex(c >> 24)] ^ T2[toIndex(c >> 40)] ^ T1[toIndex(c >> 56)]
         b *= 7
 
         data0 -= data7 ^ C1
@@ -397,55 +391,48 @@ public class Tiger2 <: BlockHash & ICryptoNotBuildIn {
         data7 -= data6 ^ C2
 
         a ^= data0
-        b -= T1[Int64(UInt8(a >> 0))] ^ T2[Int64(UInt8(a >> 16))] ^ T3[Int64(UInt8(a >> 32))] ^ T4[Int64(UInt8(a >> 48))]
-        c += T4[Int64(UInt8((a >> 8) & 0xff))] ^ T3[Int64(UInt8(a >> 24))] ^ T2[Int64(UInt8(a >> 40))] ^ T1[Int64(UInt8(a >>
-                56))]
+        b -= T1[toIndex(a)] ^ T2[toIndex(a >> 16)] ^ T3[toIndex(a >> 32)] ^ T4[toIndex(a >> 48)]
+        c += T4[toIndex(a >> 8)] ^ T3[toIndex(a >> 24)] ^ T2[toIndex(a >> 40)] ^ T1[toIndex(a >> 56)]
         c *= 9
 
         b ^= data1
-        c -= T1[Int64(UInt8(b >> 0))] ^ T2[Int64(UInt8(b >> 16))] ^ T3[Int64(UInt8(b >> 32))] ^ T4[Int64(UInt8(b >> 48))]
-        a += T4[Int64(UInt8((b >> 8) & 0xff))] ^ T3[Int64(UInt8(b >> 24))] ^ T2[Int64(UInt8(b >> 40))] ^ T1[Int64(UInt8(b >>
-                56))]
+        c -= T1[toIndex(b)] ^ T2[toIndex(b >> 16)] ^ T3[toIndex(b >> 32)] ^ T4[toIndex(b >> 48)]
+        a += T4[toIndex(b >> 8)] ^ T3[toIndex(b >> 24)] ^ T2[toIndex(b >> 40)] ^ T1[toIndex(b >> 56)]
         a *= 9
 
         c ^= data2
-        a -= T1[Int64(UInt8(c >> 0))] ^ T2[Int64(UInt8(c >> 16))] ^ T3[Int64(UInt8(c >> 32))] ^ T4[Int64(UInt8(c >> 48))]
-        b += T4[Int64(UInt8((c >> 8) & 0xff))] ^ T3[Int64(UInt8(c >> 24))] ^ T2[Int64(UInt8(c >> 40))] ^ T1[Int64(UInt8(c >>
-                56))]
+        a -= T1[toIndex(c)] ^ T2[toIndex(c >> 16)] ^ T3[toIndex(c >> 32)] ^ T4[toIndex(c >> 48)]
+        b += T4[toIndex(c >> 8)] ^ T3[toIndex(c >> 24)] ^ T2[toIndex(c >> 40)] ^ T1[toIndex(c >> 56)]
         b *= 9
 
         a ^= data3
-        b -= T1[Int64(UInt8(a >> 0))] ^ T2[Int64(UInt8(a >> 16))] ^ T3[Int64(UInt8(a >> 32))] ^ T4[Int64(UInt8(a >> 48))]
-        c += T4[Int64(UInt8((a >> 8) & 0xff))] ^ T3[Int64(UInt8(a >> 24))] ^ T2[Int64(UInt8(a >> 40))] ^ T1[Int64(UInt8(a >>
-                56))]
+        b -= T1[toIndex(a)] ^ T2[toIndex(a >> 16)] ^ T3[toIndex(a >> 32)] ^ T4[toIndex(a >> 48)]
+        c += T4[toIndex(a >> 8)] ^ T3[toIndex(a >> 24)] ^ T2[toIndex(a >> 40)] ^ T1[toIndex(a >> 56)]
         c *= 9
 
         b ^= data4
-        c -= T1[Int64(UInt8(b >> 0))] ^ T2[Int64(UInt8(b >> 16))] ^ T3[Int64(UInt8(b >> 32))] ^ T4[Int64(UInt8(b >> 48))]
-        a += T4[Int64(UInt8((b >> 8) & 0xff))] ^ T3[Int64(UInt8(b >> 24))] ^ T2[Int64(UInt8(b >> 40))] ^ T1[Int64(UInt8(b >>
-                56))]
+        c -= T1[toIndex(b)] ^ T2[toIndex(b >> 16)] ^ T3[toIndex(b >> 32)] ^ T4[toIndex(b >> 48)]
+        a += T4[toIndex(b >> 8)] ^ T3[toIndex(b >> 24)] ^ T2[toIndex(b >> 40)] ^ T1[toIndex(b >> 56)]
         a *= 9
 
         c ^= data5
-        a -= T1[Int64(UInt8(c >> 0))] ^ T2[Int64(UInt8(c >> 16))] ^ T3[Int64(UInt8(c >> 32))] ^ T4[Int64(UInt8(c >> 48))]
-        b += T4[Int64(UInt8((c >> 8) & 0xff))] ^ T3[Int64(UInt8(c >> 24))] ^ T2[Int64(UInt8(c >> 40))] ^ T1[Int64(UInt8(c >>
-                56))]
+        a -= T1[toIndex(c)] ^ T2[toIndex(c >> 16)] ^ T3[toIndex(c >> 32)] ^ T4[toIndex(c >> 48)]
+        b += T4[toIndex(c >> 8)] ^ T3[toIndex(c >> 24)] ^ T2[toIndex(c >> 40)] ^ T1[toIndex(c >> 56)]
         b *= 9
 
         a ^= data6
-        b -= T1[Int64(UInt8(a >> 0))] ^ T2[Int64(UInt8(a >> 16))] ^ T3[Int64(UInt8(a >> 32))] ^ T4[Int64(UInt8(a >> 48))]
-        c += T4[Int64(UInt8((a >> 8) & 0xff))] ^ T3[Int64(UInt8(a >> 24))] ^ T2[Int64(UInt8(a >> 40))] ^ T1[Int64(UInt8(a >>
-                56))]
+        b -= T1[toIndex(a)] ^ T2[toIndex(a >> 16)] ^ T3[toIndex(a >> 32)] ^ T4[toIndex(a >> 48)]
+        c += T4[toIndex(a >> 8)] ^ T3[toIndex(a >> 24)] ^ T2[toIndex(a >> 40)] ^ T1[toIndex(a >> 56)]
         c *= 9
 
         b ^= data7
-        c -= T1[Int64(UInt8(b >> 0))] ^ T2[Int64(UInt8(b >> 16))] ^ T3[Int64(UInt8(b >> 32))] ^ T4[Int64(UInt8(b >> 48))]
-        a += T4[Int64(UInt8((b >> 8) & 0xff))] ^ T3[Int64(UInt8(b >> 24))] ^ T2[Int64(UInt8(b >> 40))] ^ T1[Int64(UInt8(b >>
-                56))]
+        c -= T1[toIndex(b)] ^ T2[toIndex(b >> 16)] ^ T3[toIndex(b >> 32)] ^ T4[toIndex(b >> 48)]
+        a += T4[toIndex(b >> 8)] ^ T3[toIndex(b >> 24)] ^ T2[toIndex(b >> 40)] ^ T1[toIndex(b >> 56)]
         a *= 9
 
         hash[0] ^= a
         hash[1] = b - hash[1]
         hash[2] += c
+        println("hash: " + hash.toString())
     }
 }
