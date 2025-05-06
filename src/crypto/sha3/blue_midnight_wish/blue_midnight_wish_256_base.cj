@@ -21,11 +21,11 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
 
     @OverflowWrapping
     protected override func transformBlock(inputData: Array<UInt8>, index: Int) {
-        if (inputData.size == 0) {
-            return
-        }
+        // if (inputData.size == 0) {
+        //     return
+        // }
 
-        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index:index, length: 64)
+        let data: Array<UInt32> = convertBytesToUInt32s(inputData, index: index, length: 64)
 
         var p256_00 = state[0] ^ data[0]
         var p256_01 = state[1] ^ data[1]
@@ -44,22 +44,22 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
         var p256_14 = state[14] ^ data[14]
         var p256_15 = state[15] ^ data[15]
 
-        let td32_00 = (data[0] << 1) | (data[0] >> 31)
-        let td32_01 = (data[1] << 2) | (data[1] >> 30)
-        let td32_02 = (data[2] << 3) | (data[2] >> 29)
-        let td32_03 = (data[3] << 4) | (data[3] >> 28)
-        let td32_04 = (data[4] << 5) | (data[4] >> 27)
-        let td32_05 = (data[5] << 6) | (data[5] >> 26)
-        let td32_06 = (data[6] << 7) | (data[6] >> 25)
-        let td32_07 = (data[7] << 8) | (data[7] >> 24)
-        let td32_08 = (data[8] << 9) | (data[8] >> 23)
-        let td32_09 = (data[9] << 10) | (data[9] >> 22)
-        let td32_10 = (data[10] << 11) | (data[10] >> 21)
-        let td32_11 = (data[11] << 12) | (data[11] >> 20)
-        let td32_12 = (data[12] << 13) | (data[12] >> 19)
-        let td32_13 = (data[13] << 14) | (data[13] >> 18)
-        let td32_14 = (data[14] << 15) | (data[14] >> 17)
-        let td32_15 = (data[15] << 16) | (data[15] >> 16)
+        var td32_00 = (data[0] << 1) | (data[0] >> 31)
+        var td32_01 = (data[1] << 2) | (data[1] >> 30)
+        var td32_02 = (data[2] << 3) | (data[2] >> 29)
+        var td32_03 = (data[3] << 4) | (data[3] >> 28)
+        var td32_04 = (data[4] << 5) | (data[4] >> 27)
+        var td32_05 = (data[5] << 6) | (data[5] >> 26)
+        var td32_06 = (data[6] << 7) | (data[6] >> 25)
+        var td32_07 = (data[7] << 8) | (data[7] >> 24)
+        var td32_08 = (data[8] << 9) | (data[8] >> 23)
+        var td32_09 = (data[9] << 10) | (data[9] >> 22)
+        var td32_10 = (data[10] << 11) | (data[10] >> 21)
+        var td32_11 = (data[11] << 12) | (data[11] >> 20)
+        var td32_12 = (data[12] << 13) | (data[12] >> 19)
+        var td32_13 = (data[13] << 14) | (data[13] >> 18)
+        var td32_14 = (data[14] << 15) | (data[14] >> 17)
+        var td32_15 = (data[15] << 16) | (data[15] >> 16)
 
         var t256_16 = p256_01 - p256_14
         var t256_17 = p256_15 - p256_12
@@ -109,9 +109,9 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
         p256_29 = ((p256_29 >> 2) ^ (p256_29 << 2) ^ ((p256_29 << 15) | (p256_29 >> 17)) ^ ((p256_29 << 29) | (p256_29 >>
             3))) + state[14]
         var p256_30 = (p256_03 + t256_20 - p256_11 - p256_12)
-        state[14] = ((p256_30 >> 1) ^ p256_30) + state[15]
+        p256_14 = ((p256_30 >> 1) ^ p256_30) + state[15]
         var p256_31 = (p256_12 - p256_04 + t256_19 - p256_09)
-        state[15] = ((p256_31 >> 1) ^ (p256_31 << 3) ^ ((p256_31 << 4) | (p256_31 >> 28)) ^ ((p256_31 << 19) | (p256_31 >>
+        p256_15 = ((p256_31 >> 1) ^ (p256_31 << 3) ^ ((p256_31 << 4) | (p256_31 >> 28)) ^ ((p256_31 << 19) | (p256_31 >>
             13))) + state[0]
 
         p256_00 = p256_16
@@ -281,28 +281,28 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
 
         XH32 ^= p256_31
 
-        state[0] = ((XH32 << 5) ^ (p256_16 >> 5) ^ state[0]) + (XL32 ^ p256_24 ^ p256_00)
-        state[1] = ((XH32 >> 7) ^ (p256_17 << 8) ^ state[1]) + (XL32 ^ p256_25 ^ p256_01)
-        state[2] = ((XH32 >> 5) ^ (p256_18 << 5) ^ state[2]) + (XL32 ^ p256_26 ^ p256_02)
-        state[3] = ((XH32 >> 1) ^ (p256_19 << 5) ^ state[3]) + (XL32 ^ p256_27 ^ p256_03)
-        state[4] = ((XH32 >> 3) ^ p256_20 ^ state[4]) + (XL32 ^ p256_28 ^ p256_04)
-        state[5] = ((XH32 << 6) ^ (p256_21 >> 6) ^ state[5]) + (XL32 ^ p256_29 ^ p256_05)
-        state[6] = ((XH32 >> 4) ^ (p256_22 << 6) ^ state[6]) + (XL32 ^ p256_30 ^ p256_06)
-        state[7] = ((XH32 >> 11) ^ (p256_23 << 2) ^ state[7]) + (XL32 ^ p256_31 ^ p256_07)
+        state[0] = ((XH32 << 5) ^ (p256_16 >> 5) ^ data[0]) + (XL32 ^ p256_24 ^ p256_00)
+        state[1] = ((XH32 >> 7) ^ (p256_17 << 8) ^ data[1]) + (XL32 ^ p256_25 ^ p256_01)
+        state[2] = ((XH32 >> 5) ^ (p256_18 << 5) ^ data[2]) + (XL32 ^ p256_26 ^ p256_02)
+        state[3] = ((XH32 >> 1) ^ (p256_19 << 5) ^ data[3]) + (XL32 ^ p256_27 ^ p256_03)
+        state[4] = ((XH32 >> 3) ^ p256_20 ^ data[4]) + (XL32 ^ p256_28 ^ p256_04)
+        state[5] = ((XH32 << 6) ^ (p256_21 >> 6) ^ data[5]) + (XL32 ^ p256_29 ^ p256_05)
+        state[6] = ((XH32 >> 4) ^ (p256_22 << 6) ^ data[6]) + (XL32 ^ p256_30 ^ p256_06)
+        state[7] = ((XH32 >> 11) ^ (p256_23 << 2) ^ data[7]) + (XL32 ^ p256_31 ^ p256_07)
 
-        state[8] = ((state[4] << 9) | (state[4] >> 23)) + (XH32 ^ p256_24 ^ state[8]) + ((XL32 << 8) ^ p256_23 ^ p256_08)
-        state[9] = ((state[5] << 10) | (state[5] >> 22)) + (XH32 ^ p256_25 ^ state[9]) + ((XL32 >> 6) ^ p256_16 ^ p256_09)
-        state[10] = ((state[6] << 11) | (state[6] >> 21)) + (XH32 ^ p256_26 ^ state[10]) + ((XL32 << 6) ^ p256_17 ^
+        state[8] = ((state[4] << 9) | (state[4] >> 23)) + (XH32 ^ p256_24 ^ data[8]) + ((XL32 << 8) ^ p256_23 ^ p256_08)
+        state[9] = ((state[5] << 10) | (state[5] >> 22)) + (XH32 ^ p256_25 ^ data[9]) + ((XL32 >> 6) ^ p256_16 ^ p256_09)
+        state[10] = ((state[6] << 11) | (state[6] >> 21)) + (XH32 ^ p256_26 ^ data[10]) + ((XL32 << 6) ^ p256_17 ^
             p256_10)
-        state[11] = ((state[7] << 12) | (state[7] >> 20)) + (XH32 ^ p256_27 ^ state[11]) + ((XL32 << 4) ^ p256_18 ^
+        state[11] = ((state[7] << 12) | (state[7] >> 20)) + (XH32 ^ p256_27 ^ data[11]) + ((XL32 << 4) ^ p256_18 ^
             p256_11)
-        state[12] = ((state[0] << 13) | (state[0] >> 19)) + (XH32 ^ p256_28 ^ state[12]) + ((XL32 >> 3) ^ p256_19 ^
+        state[12] = ((state[0] << 13) | (state[0] >> 19)) + (XH32 ^ p256_28 ^ data[12]) + ((XL32 >> 3) ^ p256_19 ^
             p256_12)
-        state[13] = ((state[1] << 14) | (state[1] >> 18)) + (XH32 ^ p256_29 ^ state[13]) + ((XL32 >> 4) ^ p256_20 ^
+        state[13] = ((state[1] << 14) | (state[1] >> 18)) + (XH32 ^ p256_29 ^ data[13]) + ((XL32 >> 4) ^ p256_20 ^
             p256_13)
-        state[14] = ((state[2] << 15) | (state[2] >> 17)) + (XH32 ^ p256_30 ^ state[14]) + ((XL32 >> 7) ^ p256_21 ^
+        state[14] = ((state[2] << 15) | (state[2] >> 17)) + (XH32 ^ p256_30 ^ data[14]) + ((XL32 >> 7) ^ p256_21 ^
             p256_14)
-        state[15] = ((state[3] << 16) | (state[3] >> 16)) + (XH32 ^ p256_31 ^ state[15]) + ((XL32 >> 2) ^ p256_22 ^
+        state[15] = ((state[3] << 16) | (state[3] >> 16)) + (XH32 ^ p256_31 ^ data[15]) + ((XL32 >> 2) ^ p256_22 ^
             p256_15)
     }
 
@@ -325,22 +325,22 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
         var p256_14 = state[14] ^ 0xaaaaaaae
         var p256_15 = state[15] ^ 0xaaaaaaaf
 
-        let td32_00 = (state[0] << 1) | (state[0] >> 31)
-        let td32_01 = (state[1] << 2) | (state[1] >> 30)
-        let td32_02 = (state[2] << 3) | (state[2] >> 29)
-        let td32_03 = (state[3] << 4) | (state[3] >> 28)
-        let td32_04 = (state[4] << 5) | (state[4] >> 27)
-        let td32_05 = (state[5] << 6) | (state[5] >> 26)
-        let td32_06 = (state[6] << 7) | (state[6] >> 25)
-        let td32_07 = (state[7] << 8) | (state[7] >> 24)
-        let td32_08 = (state[8] << 9) | (state[8] >> 23)
-        let td32_09 = (state[9] << 10) | (state[9] >> 22)
-        let td32_10 = (state[10] << 11) | (state[10] >> 21)
-        let td32_11 = (state[11] << 12) | (state[11] >> 20)
-        let td32_12 = (state[12] << 13) | (state[12] >> 19)
-        let td32_13 = (state[13] << 14) | (state[13] >> 18)
-        let td32_14 = (state[14] << 15) | (state[14] >> 17)
-        let td32_15 = (state[15] << 16) | (state[15] >> 16)
+        var td32_00 = (state[0] << 1) | (state[0] >> 31)
+        var td32_01 = (state[1] << 2) | (state[1] >> 30)
+        var td32_02 = (state[2] << 3) | (state[2] >> 29)
+        var td32_03 = (state[3] << 4) | (state[3] >> 28)
+        var td32_04 = (state[4] << 5) | (state[4] >> 27)
+        var td32_05 = (state[5] << 6) | (state[5] >> 26)
+        var td32_06 = (state[6] << 7) | (state[6] >> 25)
+        var td32_07 = (state[7] << 8) | (state[7] >> 24)
+        var td32_08 = (state[8] << 9) | (state[8] >> 23)
+        var td32_09 = (state[9] << 10) | (state[9] >> 22)
+        var td32_10 = (state[10] << 11) | (state[10] >> 21)
+        var td32_11 = (state[11] << 12) | (state[11] >> 20)
+        var td32_12 = (state[12] << 13) | (state[12] >> 19)
+        var td32_13 = (state[13] << 14) | (state[13] >> 18)
+        var td32_14 = (state[14] << 15) | (state[14] >> 17)
+        var td32_15 = (state[15] << 16) | (state[15] >> 16)
 
         var t256_16 = p256_01 - p256_14
         var t256_17 = p256_15 - p256_12
@@ -390,9 +390,9 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
         p256_29 = ((p256_29 >> 2) ^ (p256_29 << 2) ^ ((p256_29 << 15) | (p256_29 >> 17)) ^ ((p256_29 << 29) | (p256_29 >>
             3))) + 0xaaaaaaae
         var p256_30 = (p256_03 + t256_20 - p256_11 - p256_12)
-        state[14] = ((p256_30 >> 1) ^ p256_30) + 0xaaaaaaaf
+        p256_14 = ((p256_30 >> 1) ^ p256_30) + 0xaaaaaaaf
         var p256_31 = (p256_12 - p256_04 + t256_19 - p256_09)
-        state[15] = ((p256_31 >> 1) ^ (p256_31 << 3) ^ ((p256_31 << 4) | (p256_31 >> 28)) ^ ((p256_31 << 19) | (p256_31 >>
+        p256_15 = ((p256_31 >> 1) ^ (p256_31 << 3) ^ ((p256_31 << 4) | (p256_31 >> 28)) ^ ((p256_31 << 19) | (p256_31 >>
             13))) + 0xaaaaaaa0
 
         p256_00 = p256_16
@@ -608,7 +608,7 @@ public abstract class BlueMidnightWish256Base <: BlueMidnightWishBase {
             case _ => initialState256
         }.copyTo(state, 0, 0, 16)
 
-        state[15..31].fill(0)
+        state[16..32].fill(0)
 
         super.initialize()
     }

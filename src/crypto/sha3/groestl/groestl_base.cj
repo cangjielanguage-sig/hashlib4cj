@@ -4,7 +4,7 @@ import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
 public abstract class GroestlBase <: BlockHash & ICryptoNotBuildIn {
-    protected static let s_T: Array<UInt64> = [0xC6A597F4A5F432C6, 0xF884EB9784976FF8, 0xEE99C7B099B05EEE,
+    protected static let T: Array<UInt64> = [0xC6A597F4A5F432C6, 0xF884EB9784976FF8, 0xEE99C7B099B05EEE,
         0xF68DF78C8D8C7AF6, 0xFF0DE5170D17E8FF, 0xD6BDB7DCBDDC0AD6, 0xDEB1A7C8B1C816DE, 0x915439FC54FC6D91,
         0x6050C0F050F09060, 0x0203040503050702, 0xCEA987E0A9E02ECE, 0x567DAC877D87D156, 0xE719D52B192BCCE7,
         0xB56271A662A613B5, 0x4DE69A31E6317C4D, 0xEC9AC3B59AB559EC, 0x8F4505CF45CF408F, 0x1F9D3EBC9DBCA31F,
@@ -425,22 +425,18 @@ public abstract class GroestlBase <: BlockHash & ICryptoNotBuildIn {
 
     @OverflowWrapping
     protected override func finish() {
-        var processed_blocks = (processedBytes / UInt64(blockSize)) + 1
+        var processedBlocks = (processedBytes / UInt64(blockSize)) + 1
         var padindex = blockSize - buffer.position - 8
 
         if (buffer.position > blockSize - 8 - 1) {
-            processed_blocks += 1
+            processedBlocks += 1
             padindex += blockSize
         }
-
         let pad = Array<UInt8>(padindex + 8, repeat: 0)
         pad[0] = 0x80
-
-        convertUInt64ToBytesSwapOrder(processed_blocks, pad, padindex)
+        convertUInt64ToBytesSwapOrder(processedBlocks, pad, padindex)
         padindex += 8
-
         transformBytes(pad, 0, padindex)
-
         outputTransformation()
     }
 

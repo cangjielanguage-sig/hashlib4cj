@@ -255,7 +255,7 @@ class CryptoTest <: HashesLLTBaseTest {
 
     @TestCase
     func test_crypto_tiger3Rounds(): Unit {
-        testLLT(Tiger3Rounds())
+        testLLT(TigerRounds3())
     }
     @TestCase
     func test_crypto_tiger4Rounds(): Unit {

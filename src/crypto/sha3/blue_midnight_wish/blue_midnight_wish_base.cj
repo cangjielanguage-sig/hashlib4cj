@@ -18,9 +18,9 @@ internal abstract class BlueMidnightWishBase <: BlockHash & ICryptoNotBuildIn {
         if (buffer.position >= blockSize - 8) {
             padIndex += blockSize
         }
-        let pad = Array<UInt8>(padIndex + 8, repeat: 0)
+        var pad = Array<UInt8>(padIndex + 8, repeat: 0)
         pad[0] = 0x80
-        convertUInt64ToBytes(bits, pad, padIndex)
+        pad = convertUInt64ToBytes(bits, pad, padIndex)
         padIndex += 8
         transformBytes(pad,0,padIndex)
         finalCompression()

@@ -196,6 +196,7 @@ class CryptoTest <: HashesHLTBaseTest {
     func test_crypto_sha3_echo512(): Unit {
         testHLT(Echo512())
     }
+    
     @TestCase
     func test_crypto_gost(): Unit {
         testHLT(Gost())
@@ -264,7 +265,7 @@ class CryptoTest <: HashesHLTBaseTest {
 
     @TestCase
     func test_crypto_tiger3Rounds(): Unit {
-        testHLT(Tiger3Rounds())
+        testHLT(TigerRounds3())
     }
     @TestCase
     func test_crypto_tiger4Rounds(): Unit {

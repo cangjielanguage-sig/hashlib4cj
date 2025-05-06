@@ -1,0 +1,140 @@
+Key: 7B1A8FC5
+Repeat: 1
+Message: 
+Hash: 00000000
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 
+Hash: 00000000
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: 40
+Hash: A8E8A4CE
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 31
+Hash: 4BCD9BEB
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: 974D
+Hash: CAD35951
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 22DF
+Hash: DA16A739
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: 6CCD13
+Hash: B9C68D6F
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: D7D8D9
+Hash: F948B6C9
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: C639AEFB
+Hash: D0FBB8CA
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: C4AB9E4B
+Hash: 003D6556
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: 2FD19BEB74
+Hash: EE56909A
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 93463948DE
+Hash: 7C74F0C3
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: 5F4845276C8F
+Hash: D11911B9
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 8E854990BC47
+Hash: 14DD5651
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: A07EAA4EB0FE43
+Hash: 4316121E
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 3C6B87F34B29BE
+Hash: 3F6567F3
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: 497843C583498751
+Hash: D3D32CF5
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 94418331CA295643
+Hash: AE1335C5
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: 3A094249FDBEBF62FA
+Hash: EAA129C7
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 2EECBE87D080E92C37
+Hash: 0A30358A
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: EB4A8BAE394046AFBC47
+Hash: 216C35BF
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: D690224CB978D9CE79AF
+Hash: FB23BAC2
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: C1E0C41E2A48278E4B4B81
+Hash: A8FC189B
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 6B650FB50D8E848DB94034
+Hash: BDEE6FB7
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: 628FC520629768E3633858B4
+Hash: 76332B9C
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: D23D04773DA28CBCFB55462F
+Hash: E53E6719
+
+Key: 7B1A8FC5
+Repeat: 1
+Message: F88CDF40292838C888B71D16EA
+Hash: 29367F99
+
+Key: 0CF6A6ED
+Repeat: 1
+Message: 5D88C69924B3A64312DB5808B1
+Hash: 4F5AB3C2
+

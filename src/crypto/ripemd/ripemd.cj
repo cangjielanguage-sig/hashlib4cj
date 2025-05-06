@@ -3,6 +3,8 @@ package hashlib4cj.crypto.ripemd
 import hashlib4cj.*
 import hashlib4cj.toolkit.*
 
+import hashlib4cj.toolkit.*
+
 public class RIPEMD <: MDBase & ICryptoNotBuildIn {
     public init() {
         super(4, 16)
@@ -10,24 +12,23 @@ public class RIPEMD <: MDBase & ICryptoNotBuildIn {
     }
 
     @OverflowWrapping
-    protected override func transformBlock(data: Array<Byte>, index: Int) {
-        let data0 = convertBytesToUInt32SwapOrder(data, index + 4 * 0)
-        let data1 = convertBytesToUInt32SwapOrder(data, index + 4 * 1)
-        let data2 = convertBytesToUInt32SwapOrder(data, index + 4 * 2)
-        let data3 = convertBytesToUInt32SwapOrder(data, index + 4 * 3)
-        let data4 = convertBytesToUInt32SwapOrder(data, index + 4 * 4)
-        let data5 = convertBytesToUInt32SwapOrder(data, index + 4 * 5)
-        let data6 = convertBytesToUInt32SwapOrder(data, index + 4 * 6)
-        let data7 = convertBytesToUInt32SwapOrder(data, index + 4 * 7)
-        let data8 = convertBytesToUInt32SwapOrder(data, index + 4 * 8)
-        let data9 = convertBytesToUInt32SwapOrder(data, index + 4 * 9)
-        let data10 = convertBytesToUInt32SwapOrder(data, index + 4 * 10)
-        let data11 = convertBytesToUInt32SwapOrder(data, index + 4 * 11)
-        let data12 = convertBytesToUInt32SwapOrder(data, index + 4 * 12)
-        let data13 = convertBytesToUInt32SwapOrder(data, index + 4 * 13)
-        let data14 = convertBytesToUInt32SwapOrder(data, index + 4 * 14)
-        let data15 = convertBytesToUInt32SwapOrder(data, index + 4 * 15)
-
+    protected override func transformBlock(data: Array<Byte>, _index: Int) {
+        let data0 = convertBytesToUInt32(data, index: _index + 4 * 0)
+        let data1 = convertBytesToUInt32(data, index: _index + 4 * 1)
+        let data2 = convertBytesToUInt32(data, index: _index + 4 * 2)
+        let data3 = convertBytesToUInt32(data, index: _index + 4 * 3)
+        let data4 = convertBytesToUInt32(data, index: _index + 4 * 4)
+        let data5 = convertBytesToUInt32(data, index: _index + 4 * 5)
+        let data6 = convertBytesToUInt32(data, index: _index + 4 * 6)
+        let data7 = convertBytesToUInt32(data, index: _index + 4 * 7)
+        let data8 = convertBytesToUInt32(data, index: _index + 4 * 8)
+        let data9 = convertBytesToUInt32(data, index: _index + 4 * 9)
+        let data10 = convertBytesToUInt32(data, index: _index + 4 * 10)
+        let data11 = convertBytesToUInt32(data, index: _index + 4 * 11)
+        let data12 = convertBytesToUInt32(data, index: _index + 4 * 12)
+        let data13 = convertBytesToUInt32(data, index: _index + 4 * 13)
+        let data14 = convertBytesToUInt32(data, index: _index + 4 * 14)
+        let data15 = convertBytesToUInt32(data, index: _index + 4 * 15)
         var a = state[0]
         var b = state[1]
         var c = state[2]
@@ -104,6 +105,40 @@ public class RIPEMD <: MDBase & ICryptoNotBuildIn {
         dd = rotateLeft(P1(aa, bb, cc) + dd + data13 + C1, 7)
         cc = rotateLeft(P1(dd, aa, bb) + cc + data14 + C1, 9)
         bb = rotateLeft(P1(cc, dd, aa) + bb + data15 + C1, 8)
+
+        aa = rotateLeft(P2(bb, cc, dd) + aa + data7, 7)
+        dd = rotateLeft(P2(aa, bb, cc) + dd + data4, 6)
+        cc = rotateLeft(P2(dd, aa, bb) + cc + data13, 8)
+        bb = rotateLeft(P2(cc, dd, aa) + bb + data1, 13)
+        aa = rotateLeft(P2(bb, cc, dd) + aa + data10, 11)
+        dd = rotateLeft(P2(aa, bb, cc) + dd + data6, 9)
+        cc = rotateLeft(P2(dd, aa, bb) + cc + data15, 7)
+        bb = rotateLeft(P2(cc, dd, aa) + bb + data3, 15)
+        aa = rotateLeft(P2(bb, cc, dd) + aa + data12, 7)
+        dd = rotateLeft(P2(aa, bb, cc) + dd + data0, 12)
+        cc = rotateLeft(P2(dd, aa, bb) + cc + data9, 15)
+        bb = rotateLeft(P2(cc, dd, aa) + bb + data5, 9)
+        aa = rotateLeft(P2(bb, cc, dd) + aa + data14, 7)
+        dd = rotateLeft(P2(aa, bb, cc) + dd + data2, 11)
+        cc = rotateLeft(P2(dd, aa, bb) + cc + data11, 13)
+        bb = rotateLeft(P2(cc, dd, aa) + bb + data8, 12)
+
+        aa = rotateLeft(P3(bb, cc, dd) + aa + data3 + C3, 11)
+        dd = rotateLeft(P3(aa, bb, cc) + dd + data10 + C3, 13)
+        cc = rotateLeft(P3(dd, aa, bb) + cc + data2 + C3, 14)
+        bb = rotateLeft(P3(cc, dd, aa) + bb + data4 + C3, 7)
+        aa = rotateLeft(P3(bb, cc, dd) + aa + data9 + C3, 14)
+        dd = rotateLeft(P3(aa, bb, cc) + dd + data15 + C3, 9)
+        cc = rotateLeft(P3(dd, aa, bb) + cc + data8 + C3, 13)
+        bb = rotateLeft(P3(cc, dd, aa) + bb + data1 + C3, 15)
+        aa = rotateLeft(P3(bb, cc, dd) + aa + data14 + C3, 6)
+        dd = rotateLeft(P3(aa, bb, cc) + dd + data7 + C3, 8)
+        cc = rotateLeft(P3(dd, aa, bb) + cc + data0 + C3, 13)
+        bb = rotateLeft(P3(cc, dd, aa) + bb + data6 + C3, 6)
+        aa = rotateLeft(P3(bb, cc, dd) + aa + data11 + C3, 12)
+        dd = rotateLeft(P3(aa, bb, cc) + dd + data13 + C3, 5)
+        cc = rotateLeft(P3(dd, aa, bb) + cc + data5 + C3, 7)
+        bb = rotateLeft(P3(cc, dd, aa) + bb + data12 + C3, 5)
 
         cc += state[0] + b
         state[0] = state[1] + c + dd

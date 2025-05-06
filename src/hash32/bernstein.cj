@@ -26,12 +26,5 @@ public class Bernstein <: Hash & IHash32 & IBlockHash {
         for (i in index..(index + length)) {
             bernsteinHash = (bernsteinHash * 33) + UInt32(bytes[i])
         }
-        // try {
-
-        // } catch (e: OverflowException) {
-        //     println(e.toString())
-        //     // println("bernsteinHash: ${bernsteinHash}")
-        //     // println("index: ${_index},length: ${length}")
-        // }
     }
 }

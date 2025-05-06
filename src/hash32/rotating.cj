@@ -18,10 +18,13 @@ public class Rotating <: Hash & IHash32 & IBlockHash {
         if (index < 0 || length < 0 || index + length > bytes.size) {
             throw Exception("Invalid index or length")
         }
-        for (i in index..(index + length)) {
-            //currentHash = (currentHash.shl(6) ) ^ (currentHash.shr(16)) ^ UInt32(bytes[i])
-            currentHash = (currentHash<<6) ^ (currentHash>>16) ^ UInt32(bytes[i])
+        for (i in 0..length) {
+            currentHash = (currentHash << 4) ^ (currentHash >> 28) ^ UInt32(bytes[i + index])
         }
+        // for (i in index..(index + length)) {
+        //     //currentHash = (currentHash.shl(6) ) ^ (currentHash.shr(16)) ^ UInt32(bytes[i])
+
+        // }
     }
 
     public override func transformFinal(): HashResult {

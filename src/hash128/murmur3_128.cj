@@ -31,44 +31,172 @@ public class Murmur3_128 <: BlockHash & IHashWithKey {
     protected override func finish() {
         let length = buffer.position
         let data = buffer.getBytesZeroPadded()
-        if (length > 8) {
-            var k2: UInt64 = 0u64
-            let startIndex = 8
-            
-            match (length) {
-                case 15 => k2 ^= UInt64(data[startIndex + 6]) << 48
-                case 14 => k2 ^= UInt64(data[startIndex + 5]) << 40
-                case 13 => k2 ^= UInt64(data[startIndex + 4]) << 32
-                case 12 => k2 ^= UInt64(data[startIndex + 3]) << 24
-                case 11 => k2 ^= UInt64(data[startIndex + 2]) << 16
-                case 10 => k2 ^= UInt64(data[startIndex + 1]) << 8
-                case 9  => k2 ^= UInt64(data[startIndex])
-                case _ => ()
-            }
-            
-            if (length >= 9) { k2 ^= UInt64(data[startIndex]) }
-            if (length >= 10) { k2 ^= UInt64(data[startIndex + 1]) << 8 }
-            if (length >= 11) { k2 ^= UInt64(data[startIndex + 2]) << 16 }
-            if (length >= 12) { k2 ^= UInt64(data[startIndex + 3]) << 24 }
-            if (length >= 13) { k2 ^= UInt64(data[startIndex + 4]) << 32 }
-            if (length >= 14) { k2 ^= UInt64(data[startIndex + 5]) << 40 }
-            if (length >= 15) { k2 ^= UInt64(data[startIndex + 6]) << 48 }
 
-            k2 *= C2
-            k2 = (k2 << 33) | (k2 >> 31)
-            k2 *= C1
-            h2 ^= k2
+        match (length) {
+            case 15 =>
+                var k2 = UInt64(data[14]) << 48
+                k2 ^= UInt64(data[13]) << 40
+                k2 ^= UInt64(data[12]) << 32
+                k2 ^= UInt64(data[11]) << 24
+                k2 ^= UInt64(data[10]) << 16
+                k2 ^= UInt64(data[9]) << 8
+                k2 ^= UInt64(data[8])
+                k2 *= C2
+                k2 = (k2 << 33) | (k2 >> 31)
+                k2 *= C1
+                h2 ^= k2
+
+            case 14 =>
+                var k2 = UInt64(data[13]) << 40
+                k2 ^= UInt64(data[12]) << 32
+                k2 ^= UInt64(data[11]) << 24
+                k2 ^= UInt64(data[10]) << 16
+                k2 ^= UInt64(data[9]) << 8
+                k2 ^= UInt64(data[8])
+                k2 *= C2
+                k2 = (k2 << 33) | (k2 >> 31)
+                k2 *= C1
+                h2 ^= k2
+
+            case 13 =>
+                var k2 = UInt64(data[12]) << 32
+                k2 ^= UInt64(data[11]) << 24
+                k2 ^= UInt64(data[10]) << 16
+                k2 ^= UInt64(data[9]) << 8
+                k2 ^= UInt64(data[8])
+                k2 *= C2
+                k2 = (k2 << 33) | (k2 >> 31)
+                k2 *= C1
+                h2 ^= k2
+
+            case 12 =>
+                var k2 = UInt64(data[11]) << 24
+                k2 ^= UInt64(data[10]) << 16
+                k2 ^= UInt64(data[9]) << 8
+                k2 ^= UInt64(data[8])
+                k2 *= C2
+                k2 = (k2 << 33) | (k2 >> 31)
+                k2 *= C1
+                h2 ^= k2
+
+            case 11 =>
+                var k2 = UInt64(data[10]) << 16
+                k2 ^= UInt64(data[9]) << 8
+                k2 ^= UInt64(data[8])
+                k2 *= C2
+                k2 = (k2 << 33) | (k2 >> 31)
+                k2 *= C1
+                h2 ^= k2
+
+            case 10 =>
+                var k2 = UInt64(data[9]) << 8
+                k2 ^= UInt64(data[8])
+                k2 *= C2
+                k2 = (k2 << 33) | (k2 >> 31)
+                k2 *= C1
+                h2 ^= k2
+
+            case 9 =>
+                var k2 = UInt64(data[8])
+                k2 *= C2
+                k2 = (k2 << 33) | (k2 >> 31)
+                k2 *= C1
+                h2 ^= k2
+
+            case _ => () // 其他情况无需处理
         }
 
-        if (length > 0) {
-            var k1: UInt64 = 0u64
-            for (i in 0..min(8, length)) {
-                k1 ^= UInt64(data[i]) << (i * 8)
-            }
-            k1 *= C1
-            k1 = (k1 << 31) | (k1 >> 33)
-            k1 *= C2
-            h1 ^= k1
+        var newLength = length
+        if (newLength > 8) {
+            newLength = 8
+        }
+
+        match (newLength) {
+            case 8 =>
+                var k1 = UInt64(data[7]) << 56
+                k1 ^= UInt64(data[6]) << 48
+                k1 ^= UInt64(data[5]) << 40
+                k1 ^= UInt64(data[4]) << 32
+                k1 ^= UInt64(data[3]) << 24
+                k1 ^= UInt64(data[2]) << 16
+                k1 ^= UInt64(data[1]) << 8
+                k1 ^= UInt64(data[0])
+                k1 *= C1
+                k1 = (k1 << 31) | (k1 >> 33)
+                k1 *= C2
+                h1 ^= k1
+
+            case 7 =>
+                var k1 = UInt64(data[6]) << 48
+                k1 ^= UInt64(data[5]) << 40
+                k1 ^= UInt64(data[4]) << 32
+                k1 ^= UInt64(data[3]) << 24
+                k1 ^= UInt64(data[2]) << 16
+                k1 ^= UInt64(data[1]) << 8
+                k1 ^= UInt64(data[0])
+                k1 *= C1
+                k1 = (k1 << 31) | (k1 >> 33)
+                k1 *= C2
+                h1 ^= k1
+
+            case 6 =>
+                var k1 = UInt64(data[5]) << 40
+                k1 ^= UInt64(data[4]) << 32
+                k1 ^= UInt64(data[3]) << 24
+                k1 ^= UInt64(data[2]) << 16
+                k1 ^= UInt64(data[1]) << 8
+                k1 ^= UInt64(data[0])
+                k1 *= C1
+                k1 = (k1 << 31) | (k1 >> 33)
+                k1 *= C2
+                h1 ^= k1
+
+            case 5 =>
+                var k1 = UInt64(data[4]) << 32
+                k1 ^= UInt64(data[3]) << 24
+                k1 ^= UInt64(data[2]) << 16
+                k1 ^= UInt64(data[1]) << 8
+                k1 ^= UInt64(data[0])
+                k1 *= C1
+                k1 = (k1 << 31) | (k1 >> 33)
+                k1 *= C2
+                h1 ^= k1
+
+            case 4 =>
+                var k1 = UInt64(data[3]) << 24
+                k1 ^= UInt64(data[2]) << 16
+                k1 ^= UInt64(data[1]) << 8
+                k1 ^= UInt64(data[0])
+                k1 *= C1
+                k1 = (k1 << 31) | (k1 >> 33)
+                k1 *= C2
+                h1 ^= k1
+
+            case 3 =>
+                var k1 = UInt64(data[2]) << 16
+                k1 ^= UInt64(data[1]) << 8
+                k1 ^= UInt64(data[0])
+                k1 *= C1
+                k1 = (k1 << 31) | (k1 >> 33)
+                k1 *= C2
+                h1 ^= k1
+
+            case 2 =>
+                var k1 = UInt64(data[1]) << 8
+                k1 ^= UInt64(data[0])
+                k1 *= C1
+                k1 = (k1 << 31) | (k1 >> 33)
+                k1 *= C2
+                h1 ^= k1
+
+            case 1 =>
+                var k1 = UInt64(data[0])
+                k1 *= C1
+                k1 = (k1 << 31) | (k1 >> 33)
+                k1 *= C2
+                h1 ^= k1
+
+            case _ => ()
         }
 
         h1 ^= UInt64(processedBytes)
