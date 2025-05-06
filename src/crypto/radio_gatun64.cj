@@ -10,7 +10,8 @@ public class RadioGatun64 <: BlockHash & ICryptoNotBuildIn {
     private let BLANK_ITERATIONS = 16
 
     private var mill = Array<UInt64>(MILL_SIZE, repeat: 0u64)
-    private var belt = Array<Array<UInt64>>(BELT_LENGTH, repeat: Array<UInt64>(BELT_WIDTH, repeat: 0u64))
+    private var belt = Array<Array<UInt64>>()
+    // private var belt = Array<Array<UInt64>>(BELT_LENGTH, repeat: Array<UInt64>(BELT_WIDTH, repeat: 0u64))
 
     public init() {
         super(32, 8 * BELT_WIDTH)
@@ -19,9 +20,10 @@ public class RadioGatun64 <: BlockHash & ICryptoNotBuildIn {
 
     public override func initialize() {
         mill.fill(0u64)
-        for (i in 0..BELT_LENGTH) {
-            belt[i].fill(0u64)
-        }
+        belt = Array<Array<UInt64>>(BELT_LENGTH,{a => Array<UInt64>(3, repeat: 0u64)})
+        // for (i in 0..BELT_LENGTH) {
+        //     belt[i].fill(0u64)
+        // }
         super.initialize()
     }
 

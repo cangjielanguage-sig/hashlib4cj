@@ -10,7 +10,8 @@ public class RadioGatun32 <: BlockHash & ICryptoNotBuildIn {
     private var BLANK_ITERATIONS = 16
 
     private var mill = Array<UInt32>(MILL_SIZE, repeat: 0u32)
-    private var belt = Array<Array<UInt32>>(BELT_LENGTH,repeat:Array<UInt32>(BELT_WIDTH, repeat: 0u32) )
+    private var belt = Array<Array<UInt32>>()
+    // private var belt = Array<Array<UInt32>>(BELT_LENGTH,repeat:Array<UInt32>(BELT_WIDTH, repeat: 0u32))
 
     public init() {
         super(32, 4 * BELT_WIDTH)
@@ -19,7 +20,7 @@ public class RadioGatun32 <: BlockHash & ICryptoNotBuildIn {
 
     public override func initialize() {
         mill.fill(0u32)
-        belt.fill(Array<UInt32>(BELT_WIDTH, repeat: 0u32))
+        belt = Array<Array<UInt32>>(BELT_LENGTH,{a => Array<UInt32>(3, repeat: 0u32)})
         super.initialize()
     }
 
