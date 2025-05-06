@@ -20,12 +20,12 @@
   - **加密哈希**：
     - **SHA-3系列**：
       - **核心算法**：Keccak（224/256/384/512位）、BLAKE（224/256/384/512位）、Grøstl（224/256/384/512位）、JH（224/256/384/512位）、Shabal（224/256/384/512位）、CubeHash（224/256/384/512位）
-      - **NIST决赛候选算法**：Blue Midnight Wish（256/512位）、ECHO（224/256/384/512位）、Luffa（224/256/384/512位）、SIMD（256/512位）、Hamsi（224/256/384/512位）
+      - **NIST决赛候选算法**：Blue Midnight Wish（224/256/384/512位）、ECHO（224/256/384/512位）、Luffa（224/256/384/512位）、SIMD（224/256/384/512位）、Hamsi（224/256/384/512位）
     - **RIPEMD家族**：RIPEMD-128、RIPEMD-160、RIPEMD-256、RIPEMD-320
     - **GOST系列**：GOST R 34.11-94（256位）
     - **其他经典算法**：
       - Whirlpool（512位）
-      - Tiger（128/160/192位）与Tiger2（128/160/192位），支持3轮或4轮变种
+      - Tiger（192位,支持3轮或4轮变种）与Tiger2（192位），
       - HAS-160（160位）
       - Panama（256位）
       - RadioGatun（32/64位）
@@ -45,7 +45,13 @@
 
 ### 项目计划
 
-计划于2025年5月1日发布`1.0.0`
+计划于2025年5月8日发布`1.0.0`
+
+### 特别说明
+
+本项目参考自[HashLib](https://github.com/bonesoul/HashLib)，单元测试中所使用的测试文件由参考项目生成。
+
+提醒：由于该项目中的字符串默认为UTF16编码，直接使用String相关的API计算哈希值的情况下会与本项目得到不同结果。
 
 ## 项目架构
 
@@ -53,173 +59,115 @@
 
 ```shell
 .
-├── README.md
-├── src
-│   ├── blockhash.cj
-│   ├── checksum
-│   │   ├── adler32.cj
-│   │   ├── crc_32
-│   │   │   ├── crc.cj
-│   │   │   ├── crc_32_castagnoli.cj
-│   │   │   ├── crc_32_koopman.cj
-│   │   │   ├── crc_32_polynomials.cj
-│   │   │   ├── crc_32_ieee.cj
-│   │   │   └── ctc_32_q.cj
-│   │   └── crc_64
-│   │       ├── crc_64.cj
-│   │       ├── crc_64_ecma.cj
-│   │       ├── crc_64_iso.cj
-│   │       └── crc_64_polynomials.cj
-│   ├── crypto
-│   │   ├── gost.cj
-│   │   ├── has160.cj
-│   │   ├── panama.cj
-│   │   ├── radio_gatun32.cj
-│   │   ├── radio_gatun64.cj
-│   │   ├── ripemd
-│   │   │   ├── md_base.cj
-│   │   │   ├── ripemd.cj
-│   │   │   ├── ripemd_128.cj
-│   │   │   ├── ripemd_160.cj
-│   │   │   ├── ripemd_256.cj
-│   │   │   └── ripemd_320.cj
-│   │   ├── sha3
-│   │   │   ├── blake
-│   │   │   │   ├── blake_224.cj
-│   │   │   │   ├── blake_256.cj
-│   │   │   │   ├── blake_256_base.cj
-│   │   │   │   ├── blake_384.cj
-│   │   │   │   ├── blake_512.cj
-│   │   │   │   ├── blake_512_base.cj
-│   │   │   │   └── blake_base.cj
-│   │   │   ├── blue_midnight_wish
-│   │   │   │   ├── blue_midnight_wish_224.cj
-│   │   │   │   ├── blue_midnight_wish_256.cj
-│   │   │   │   ├── blue_midnight_wish_256_base.cj
-│   │   │   │   ├── blue_midnight_wish_384.cj
-│   │   │   │   ├── blue_midnight_wish_512.cj
-│   │   │   │   ├── blue_midnight_wish_512_base.cj
-│   │   │   │   └── blue_midnight_wish_base.cj
-│   │   │   ├── cube_hash
-│   │   │   │   ├── cube_hash_224.cj
-│   │   │   │   ├── cube_hash_256.cj
-│   │   │   │   ├── cube_hash_384.cj
-│   │   │   │   ├── cube_hash_512.cj
-│   │   │   │   └── cube_hash_base.cj
-│   │   │   ├── echo
-│	│	│	│	├── echo_224.cj
-│   │   │   │   ├── echo_256.cj
-│	│	│	│	├── echo_384.cj
-│   │   │   │   ├── echo_512.cj
-│   │   │   │   └── echo_base.cj
-│   │   │   ├── groestl
-│   │   │   │   ├── groestl_224.cj
-│   │   │   │   ├── groestl_256.cj
-│   │   │   │   ├── groestl_256_base_.cj
-│   │   │   │   ├── groestl_384.cj
-│   │   │   │   ├── groestl_512.cj
-│   │   │   │   ├── groestl_512_base.cj
-│   │   │   │   └── groestl_base.cj
-│   │   │   ├── hamsi
-│   │   │   │   ├── hamsi_224.cj
-│   │   │   │   ├── hamsi_256.cj
-│   │   │   │   ├── hamsi_256base.cj
-│   │   │   │   ├── hamsi_384.cj
-│   │   │   │   ├── hamsi_512.cj
-│   │   │   │   ├── hamsi_512base.cj
-│   │   │   │   └── hamsi_base.cj
-│   │   │   ├── jh
-│   │   │   │   ├── jh_224.cj
-│   │   │   │   ├── jh_256.cj
-│   │   │   │   ├── jh_384.cj
-│   │   │   │   ├── jh_512.cj
-│   │   │   │   └── jh_base.cj
-│   │   │   ├── keccak
-│   │   │   │   ├── keccak_224.cj
-│   │   │   │   ├── keccak_256.cj
-│   │   │   │   ├── keccak_384.cj
-│   │   │   │   ├── keccak_512.cj
-│   │   │   │   └── keccak_base.cj
-│   │   │   ├── luffa
-│   │   │   │   ├── luffa_224.cj
-│   │   │   │   ├── luffa_256.cj
-│   │   │   │   ├── luffa_384.cj
-│   │   │   │   ├── luffa_512.cj
-│   │   │   │   └── luffa_base.cj
-│   │   │   ├── package.cj
-│   │   │   ├── shabal
-│   │   │   │   ├── shabalBase.cj
-│   │   │   │   ├── shabal_224.cj
-│   │   │   │   ├── shabal_256.cj
-│   │   │   │   ├── shabal_384.cj
-│   │   │   │   └── shabal_512.cj
-│   │   │   └── simd
-│   │   │       ├── simd_224.cj
-│   │   │       ├── simd_256.cj
-│   │   │       ├── simd_256_base.cj
-│   │   │       ├── simd_384.cj
-│   │   │       ├── simd_512.cj
-│   │   │       ├── simd_512_base.cj
-│   │   │       └── simd_base.cj
-│   │   ├── snefru
-│   │   │   ├── snefru.cj
-│   │   │   ├── snefru_rounds4_size128.cj
-│   │   │   ├── snefru_rounds4_size256.cj
-│   │   │   ├── snefru_rounds8_size128.cj
-│   │   │   └── snefru_rounds8_size256.cj
-│   │   ├── tiger
-│   │   │   ├── tiger.cj
-│   │   │   ├── tiger2.cj
-│   │   │   ├── tiger_rounds3.cj
-│   │   │   └── tiger_rounds4.cj
-│   │   └── whirlpool.cj
-│   ├── extensions
-│   │   ├── array_extensions.cj
-│   │   ├── random_extensions.cj
-│   │   └── wrappingop_short.cj
-│   ├── hash.cj
-│   ├── hash128
-│   │   └── murmur3_128.cj
-│   ├── hash32
-│   │   ├── ap.cj
-│   │   ├── bernstein.cj
-│   │   ├── bkdr.cj
-│   │   ├── dek.cj
-│   │   ├── djb.cj
-│   │   ├── elf.cj
-│   │   ├── fnv.cj
-│   │   ├── murmur2.cj
-│   │   ├── pjw.cj
-│   │   ├── rotating.cj
-│   │   ├── rs.cj
-│   │   ├── sdbm.cj
-│   │   ├── shift_and_xor.cj
-│   │   └── superfast.cj
-│   ├── hash64
-│   │   ├── fnv1a64.cj
-│   │   ├── fnv64.cj
-│   │   ├── murmur2_64.cj
-│   │   └── siphash.cj
-│   ├── hash_rounds.cj
-│   ├── hash_size.cj
-│   ├── hashbuffer.cj
-│   ├── hashresult.cj
-│   ├── ihash.cj
-│   ├── ihash_info.cj
-│   ├── multiple_transform_nonblock.cj
-│   ├── test
-│   │   ├── HLT
-│   │   ├── LLT
-│   │   │   └── toolkit_test
-│   ├── test_helper
-│   │   ├── assert.cj
-│   │   └── test_data_provider.cj
-└   └── toolkit
+src
+├── blockhash.cj
+├── checksum
+│   ├── adler32.cj
+│   ├── crc_32
+│   │   ├── crc.cj
+│   │   ├── crc_32_castagnoli.cj
+│   │   ├── crc_32_ieee.cj
+│   │   ├── crc_32_koopman.cj
+│   │   ├── crc_32_polynomials.cj
+│   │   └── ctc_32_q.cj
+│   └── crc_64
+│       ├── crc_64.cj
+│       ├── crc_64_ecma.cj
+│       ├── crc_64_iso.cj
+│       └── crc_64_polynomials.cj
+├── crypto
+│   ├── gost.cj
+│   ├── has160.cj
+│   ├── panama.cj
+│   ├── radio_gatun32.cj
+│   ├── radio_gatun64.cj
+│   ├── ripemd
+│   │   ├── md_base.cj
+│   │   ├── ripemd.cj
+│   │   ├── ripemd_128.cj
+│   │   ├── ripemd_160.cj
+│   │   ├── ripemd_256.cj
+│   │   └── ripemd_320.cj
+│   ├── sha3
+│   │   ├── blake
+│   │   ├── blue_midnight_wish
+│   │   ├── cube_hash
+│   │   ├── echo
+│   │   ├── fugue
+│   │   ├── groestl
+│   │   ├── hamsi
+│   │   ├── jh
+│   │   ├── keccak
+│   │   ├── luffa
+│   │   ├── package.cj
+│   │   ├── shabal
+│   │   └── simd
+│   ├── snefru
+│   │   ├── snefru.cj
+│   │   ├── snefru_rounds4_size128.cj
+│   │   ├── snefru_rounds4_size256.cj
+│   │   ├── snefru_rounds8_size128.cj
+│   │   └── snefru_rounds8_size256.cj
+│   ├── tiger
+│   │   ├── tiger.cj
+│   │   ├── tiger2.cj
+│   │   ├── tiger_rounds3.cj
+│   │   └── tiger_rounds4.cj
+│   └── whirlpool.cj
+├── extensions
+│   ├── array_extensions.cj
+│   ├── random_extensions.cj
+│   └── wrappingop_short.cj
+├── hash.cj
+├── hash128
+│   └── murmur3_128.cj
+├── hash32
+│   ├── ap.cj
+│   ├── bernstein.cj
+│   ├── bkdr.cj
+│   ├── dek.cj
+│   ├── djb.cj
+│   ├── elf.cj
+│   ├── fnv.cj
+│   ├── murmur2.cj
+│   ├── pjw.cj
+│   ├── rotating.cj
+│   ├── rs.cj
+│   ├── sdbm.cj
+│   ├── shift_and_xor.cj
+│   └── superfast.cj
+├── hash64
+│   ├── fnv1a64.cj
+│   ├── fnv64.cj
+│   ├── murmur2_64.cj
+│   └── siphash.cj
+├── hash_rounds.cj
+├── hash_size.cj
+├── hashbuffer.cj
+├── hashresult.cj
+├── ihash.cj
+├── ihash_info.cj
+├── multiple_transform_nonblock.cj
+├── test
+│   ├── HLT
+│   ├── LLT
+│   └── package.cj
+├── test_helper
+│   ├── assert.cj
+│   └── test_data_provider.cj
+├── toolkit
+│   ├── array_segment.cj
+│   ├── bit_converter.cj
+│   ├── bit_rotations.cj
+│   ├── block_copy.cj
+│   ├── bytemask.cj
+│   ├── file_reader.cj
+│   └── value_restorer.cj
 ```
 
 ### 接口说明
 
-主要是核心类和成员函数说明,详情见 [API](./doc/feature_api.md)
+主要是核心类和成员函数说明,详情见 [API](https://gitcode.com/FriskKA/hashlib4cj/blob/main/doc/feature_api.md)
 
 
 ## 使用说明
@@ -266,7 +214,7 @@ main(): Unit {
 执行结果如下：
 
 ```shell
-DE460C8BD178BFD595155E37F5DFFB149C8AD6CFA2019C68FCECC4A6A728C559
+40484FF47B824758E508AB20C478008738569B2BC6DF3C5745285B31A58A36F3
 ```
 
 #### 多样化类型支持示例
@@ -286,7 +234,7 @@ main(): Unit {
 执行结果如下：
 
 ```
--2468955340102554258
+-3174266761618810304
 ```
 
 #### 增量哈希计算示例
@@ -310,7 +258,7 @@ main(): Unit {
 执行结果如下：
 
 ```shell
-86EFD80615BEACABE1CE4314BB9214D81CCEF902B150C290B7C51BBF726676FC
+2DC3ED61D86DEB390588C495A33A01C0859745F64E725E0CBBEE72F0E6D04A44
 ```
 
 ## 约束与限制
