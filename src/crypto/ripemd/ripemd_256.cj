@@ -17,23 +17,23 @@ public class RIPEMD256 <: MDBase & ICryptoNotBuildIn {
     }
 
     @OverflowWrapping
-    protected override func transformBlock(data: Array<Byte>, index: Int) {
-        let data0 = convertBytesToUInt32SwapOrder(data, index + 4 * 0)
-        let data1 = convertBytesToUInt32SwapOrder(data, index + 4 * 1)
-        let data2 = convertBytesToUInt32SwapOrder(data, index + 4 * 2)
-        let data3 = convertBytesToUInt32SwapOrder(data, index + 4 * 3)
-        let data4 = convertBytesToUInt32SwapOrder(data, index + 4 * 4)
-        let data5 = convertBytesToUInt32SwapOrder(data, index + 4 * 5)
-        let data6 = convertBytesToUInt32SwapOrder(data, index + 4 * 6)
-        let data7 = convertBytesToUInt32SwapOrder(data, index + 4 * 7)
-        let data8 = convertBytesToUInt32SwapOrder(data, index + 4 * 8)
-        let data9 = convertBytesToUInt32SwapOrder(data, index + 4 * 9)
-        let data10 = convertBytesToUInt32SwapOrder(data, index + 4 * 10)
-        let data11 = convertBytesToUInt32SwapOrder(data, index + 4 * 11)
-        let data12 = convertBytesToUInt32SwapOrder(data, index + 4 * 12)
-        let data13 = convertBytesToUInt32SwapOrder(data, index + 4 * 13)
-        let data14 = convertBytesToUInt32SwapOrder(data, index + 4 * 14)
-        let data15 = convertBytesToUInt32SwapOrder(data, index + 4 * 15)
+    protected override func transformBlock(data: Array<Byte>, _index: Int) {
+        let data0 = convertBytesToUInt32(data, index: _index + 4 * 0)
+        let data1 = convertBytesToUInt32(data, index: _index + 4 * 1)
+        let data2 = convertBytesToUInt32(data, index: _index + 4 * 2)
+        let data3 = convertBytesToUInt32(data, index: _index + 4 * 3)
+        let data4 = convertBytesToUInt32(data, index: _index + 4 * 4)
+        let data5 = convertBytesToUInt32(data, index: _index + 4 * 5)
+        let data6 = convertBytesToUInt32(data, index: _index + 4 * 6)
+        let data7 = convertBytesToUInt32(data, index: _index + 4 * 7)
+        let data8 = convertBytesToUInt32(data, index: _index + 4 * 8)
+        let data9 = convertBytesToUInt32(data, index: _index + 4 * 9)
+        let data10 = convertBytesToUInt32(data, index: _index + 4 * 10)
+        let data11 = convertBytesToUInt32(data, index: _index + 4 * 11)
+        let data12 = convertBytesToUInt32(data, index: _index + 4 * 12)
+        let data13 = convertBytesToUInt32(data, index: _index + 4 * 13)
+        let data14 = convertBytesToUInt32(data, index: _index + 4 * 14)
+        let data15 = convertBytesToUInt32(data, index: _index + 4 * 15)
 
         var a = state[0]
         var b = state[1]
