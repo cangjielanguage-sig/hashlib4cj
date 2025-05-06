@@ -196,6 +196,7 @@ class CryptoTest <: HashesHLTBaseTest {
     func test_crypto_sha3_echo512(): Unit {
         testHLT(Echo512())
     }
+    
     @TestCase
     func test_crypto_gost(): Unit {
         testHLT(Gost())
@@ -321,16 +322,3 @@ class CryptoTest <: HashesHLTBaseTest {
         testHLT(RIPEMD320())
     }
 }
-// class CryptoTest <: HashesHLTBaseTest {
-//     @TestCase
-//     func test_crypto_sha3_blake384(): Unit {
-//         // testHLT(Blake384())
-//         // testHLT(Blake512())
-//         // testHLT(BlueMidnightWish224())
-//         // testHLT(BlueMidnightWish256())
-//         testHLT(Echo224())
-//         // testHLT(Groestl256())
-//         // testHLT(Groestl384())
-//         // testHLT(Groestl512())
-//     }
-// }

@@ -44,12 +44,12 @@ public abstract class HashesLLTBaseTest {
     }
 
     public func testLLT(hash: IHash): Unit {
-        // testHashSize(hash)
-        // testInitialization(hash)
-        // testComputeforms(hash)
-        // testHashResult(hash)
-        // testFastHash32(hash)
-        // testKey(hash)
+        testHashSize(hash)
+        testInitialization(hash)
+        testComputeforms(hash)
+        testHashResult(hash)
+        testFastHash32(hash)
+        testKey(hash)
     }
 
     protected func testHashSize(hash: IHash): Unit {

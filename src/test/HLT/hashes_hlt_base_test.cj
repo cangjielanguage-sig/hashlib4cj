@@ -45,12 +45,12 @@ public abstract class HashesHLTBaseTest {
     }
 
     public func testHLT(hash: IHash): Unit {
-        // testMultipleTransformsWithRandomData(hash)
-        // testHashStream(hash, 26)
-        // testHashStream(hash, Hash.BUFFER_SIZE)
+        testMultipleTransformsWithRandomData(hash)
+        testHashStream(hash, 26)
+        testHashStream(hash, Hash.BUFFER_SIZE)
         testAgainstTestFile(hash)
-        // testHashFile(hash, 26)
-        // testHashFile(hash, Hash.BUFFER_SIZE)
+        testHashFile(hash, 26)
+        testHashFile(hash, Hash.BUFFER_SIZE)
     }
 
     private func createDataList(): (ArrayList<Any>, Array<Byte>) {
