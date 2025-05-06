@@ -178,24 +178,24 @@ class CryptoTest <: HashesHLTBaseTest {
         testHLT(SIMD512())
     }
 
-    // @TestCase
-    // func test_crypto_sha3_echo224(): Unit {
-    //     testHLT(Echo224())
-    // }
-    // @TestCase
-    // func test_crypto_sha3_echo256(): Unit {
-    //     testHLT(Echo256())
-    // }
+    @TestCase
+    func test_crypto_sha3_echo224(): Unit {
+        testHLT(Echo224())
+    }
+    @TestCase
+    func test_crypto_sha3_echo256(): Unit {
+        testHLT(Echo256())
+    }
 
-    // @TestCase
-    // func test_crypto_sha3_echo384(): Unit {
-    //     testHLT(Echo384())
-    // }
+    @TestCase
+    func test_crypto_sha3_echo384(): Unit {
+        testHLT(Echo384())
+    }
 
-    // @TestCase
-    // func test_crypto_sha3_echo512(): Unit {
-    //     testHLT(Echo512())
-    // }
+    @TestCase
+    func test_crypto_sha3_echo512(): Unit {
+        testHLT(Echo512())
+    }
     @TestCase
     func test_crypto_gost(): Unit {
         testHLT(Gost())

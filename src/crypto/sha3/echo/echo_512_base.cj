@@ -15,10 +15,10 @@ internal abstract class Echo512Base <: EchoBase {
         }
         convertBytesToUInt64s(data, index, blockSize, state, 16)
 
-        var wa: UInt32 = 0
-        var wb: UInt32 = 0
-        var wc: UInt32 = 0
-        var wd: UInt32 = 0
+        var WA: UInt32 = 0
+        var WB: UInt32 = 0
+        var WC: UInt32 = 0
+        var WD: UInt32 = 0
 
         var cv: Array<UInt64> = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
@@ -39,350 +39,228 @@ internal abstract class Echo512Base <: EchoBase {
         cv[14] = state[14] ^ state[30]
         cv[15] = state[15] ^ state[31]
 
-        var WL0: UInt64 = state[0]
-        var WH0: UInt64 = state[1]
-        var WL1: UInt64 = state[2]
-        var WH1: UInt64 = state[3]
-        var WL2: UInt64 = state[4]
-        var WH2: UInt64 = state[5]
-        var WL3: UInt64 = state[6]
-        var WH3: UInt64 = state[7]
-        var WL4: UInt64 = state[8]
-        var WH4: UInt64 = state[9]
-        var WL5: UInt64 = state[10]
-        var WH5: UInt64 = state[11]
-        var WL6: UInt64 = state[12]
-        var WH6: UInt64 = state[13]
-        var WL7: UInt64 = state[14]
-        var WH7: UInt64 = state[15]
-        var WL8: UInt64 = state[16]
-        var WH8: UInt64 = state[17]
-        var WL9: UInt64 = state[18]
-        var WH9: UInt64 = state[19]
-        var WL10: UInt64 = state[20]
-        var WH10: UInt64 = state[21]
-        var WL11: UInt64 = state[22]
-        var WH11: UInt64 = state[23]
-        var WL12: UInt64 = state[24]
-        var WH12: UInt64 = state[25]
-        var WL13: UInt64 = state[26]
-        var WH13: UInt64 = state[27]
-        var WL14: UInt64 = state[28]
-        var WH14: UInt64 = state[29]
-        var WL15: UInt64 = state[30]
-        var WH15: UInt64 = state[31]
+        var WL0 = state[0];
+        var WH0 = state[1];
+        var WL1 = state[2];
+        var WH1 = state[3];
+        var WL2 = state[4];
+        var WH2 = state[5];
+        var WL3 = state[6];
+        var WH3 = state[7];
+        var WL4 = state[8];
+        var WH4 = state[9];
+        var WL5 = state[10];
+        var WH5 = state[11];
+        var WL6 = state[12];
+        var WH6 = state[13];
+        var WL7 = state[14];
+        var WH7 = state[15];
+        var WL8 = state[16];
+        var WH8 = state[17];
+        var WL9 = state[18];
+        var WH9 = state[19];
+        var WL10 = state[20];
+        var WH10 = state[21];
+        var WL11 = state[22];
+        var WH11 = state[23];
+        var WL12 = state[24];
+        var WH12 = state[25];
+        var WL13 = state[26];
+        var WH13 = state[27];
+        var WL14 = state[28];
+        var WH14 = state[29];
+        var WL15 = state[30];
+        var WH15 = state[31];
 
-        var r: Int = 10
+        var r = 10;
 
-        var cnt: UInt64 = 0
+        var cnt = 0u64;
         if (!lastBlock) {
-            cnt = processedBytes * 8
+            cnt = processedBytes * 8u64
         }
 
         do {
-            // 第一轮计算
-            wa = UInt32(T0[Int64(UInt8(WL0))] ^ T1[Int64(UInt8(WL0 >> 40))] ^ T2[Int64(UInt8(WH0 >> 16))] ^ T3[Int64(UInt8(WH0 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL0 >> 32))] ^ T1[Int64(UInt8(WH0 >> 8))] ^ T2[Int64(UInt8(WH0 >> 48))] ^ T3[Int64(UInt8(WL0 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH0))] ^ T1[Int64(UInt8(WH0 >> 40))] ^ T2[Int64(UInt8(WL0 >> 16))] ^ T3[Int64(UInt8(WL0 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH0 >> 32))] ^ T1[Int64(UInt8(WL0 >> 8))] ^ T2[Int64(UInt8(WL0 >> 48))] ^ T3[Int64(UInt8(WH0 >>
-                    24))])
-            cnt += 1
-            WL0 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL0 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH0 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH0 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL0)] ^ T1[toIndex(WL0 >> 40)] ^ T2[toIndex(WH0 >> 16)] ^ T3[toIndex(WH0 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL0 >> 32)] ^ T1[toIndex(WH0 >> 8)] ^ T2[toIndex(WH0 >> 48)] ^ T3[toIndex(WL0 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH0)] ^ T1[toIndex(WH0 >> 40)] ^ T2[toIndex(WL0 >> 16)] ^ T3[toIndex(WL0 >> 56)]
+            WD = T0[toIndex(WH0 >> 32)] ^ T1[toIndex(WL0 >> 8)] ^ T2[toIndex(WL0 >> 48)] ^ T3[toIndex(WH0 >> 24)]
+            cnt++;
+            WL0 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL0 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH0 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH0 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第二轮计算
-            wa = UInt32(T0[Int64(UInt8(WL1))] ^ T1[Int64(UInt8(WL1 >> 40))] ^ T2[Int64(UInt8(WH1 >> 16))] ^ T3[Int64(UInt8(WH1 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL1 >> 32))] ^ T1[Int64(UInt8(WH1 >> 8))] ^ T2[Int64(UInt8(WH1 >> 48))] ^ T3[Int64(UInt8(WL1 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH1))] ^ T1[Int64(UInt8(WH1 >> 40))] ^ T2[Int64(UInt8(WL1 >> 16))] ^ T3[Int64(UInt8(WL1 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH1 >> 32))] ^ T1[Int64(UInt8(WL1 >> 8))] ^ T2[Int64(UInt8(WL1 >> 48))] ^ T3[Int64(UInt8(WH1 >>
-                    24))])
-            cnt += 1
-            WL1 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL1 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH1 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH1 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL1)] ^ T1[toIndex(WL1 >> 40)] ^ T2[toIndex(WH1 >> 16)] ^ T3[toIndex(WH1 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL1 >> 32)] ^ T1[toIndex(WH1 >> 8)] ^ T2[toIndex(WH1 >> 48)] ^ T3[toIndex(WL1 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH1)] ^ T1[toIndex(WH1 >> 40)] ^ T2[toIndex(WL1 >> 16)] ^ T3[toIndex(WL1 >> 56)]
+            WD = T0[toIndex(WH1 >> 32)] ^ T1[toIndex(WL1 >> 8)] ^ T2[toIndex(WL1 >> 48)] ^ T3[toIndex(WH1 >> 24)]
+            cnt++;
+            WL1 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL1 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH1 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH1 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第三轮计算
-            wa = UInt32(T0[Int64(UInt8(WL2))] ^ T1[Int64(UInt8(WL2 >> 40))] ^ T2[Int64(UInt8(WH2 >> 16))] ^ T3[Int64(UInt8(WH2 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL2 >> 32))] ^ T1[Int64(UInt8(WH2 >> 8))] ^ T2[Int64(UInt8(WH2 >> 48))] ^ T3[Int64(UInt8(WL2 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH2))] ^ T1[Int64(UInt8(WH2 >> 40))] ^ T2[Int64(UInt8(WL2 >> 16))] ^ T3[Int64(UInt8(WL2 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH2 >> 32))] ^ T1[Int64(UInt8(WL2 >> 8))] ^ T2[Int64(UInt8(WL2 >> 48))] ^ T3[Int64(UInt8(WH2 >>
-                    24))])
-            cnt += 1
-            WL2 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL2 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH2 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH2 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL2)] ^ T1[toIndex(WL2 >> 40)] ^ T2[toIndex(WH2 >> 16)] ^ T3[toIndex(WH2 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL2 >> 32)] ^ T1[toIndex(WH2 >> 8)] ^ T2[toIndex(WH2 >> 48)] ^ T3[toIndex(WL2 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH2)] ^ T1[toIndex(WH2 >> 40)] ^ T2[toIndex(WL2 >> 16)] ^ T3[toIndex(WL2 >> 56)]
+            WD = T0[toIndex(WH2 >> 32)] ^ T1[toIndex(WL2 >> 8)] ^ T2[toIndex(WL2 >> 48)] ^ T3[toIndex(WH2 >> 24)]
+            cnt++;
+            WL2 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL2 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH2 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH2 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第四轮计算
-            wa = UInt32(T0[Int64(UInt8(WL3))] ^ T1[Int64(UInt8(WL3 >> 40))] ^ T2[Int64(UInt8(WH3 >> 16))] ^ T3[Int64(UInt8(WH3 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL3 >> 32))] ^ T1[Int64(UInt8(WH3 >> 8))] ^ T2[Int64(UInt8(WH3 >> 48))] ^ T3[Int64(UInt8(WL3 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH3))] ^ T1[Int64(UInt8(WH3 >> 40))] ^ T2[Int64(UInt8(WL3 >> 16))] ^ T3[Int64(UInt8(WL3 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH3 >> 32))] ^ T1[Int64(UInt8(WL3 >> 8))] ^ T2[Int64(UInt8(WL3 >> 48))] ^ T3[Int64(UInt8(WH3 >>
-                    24))])
-            cnt += 1
-            WL3 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL3 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH3 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH3 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL3)] ^ T1[toIndex(WL3 >> 40)] ^ T2[toIndex(WH3 >> 16)] ^ T3[toIndex(WH3 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL3 >> 32)] ^ T1[toIndex(WH3 >> 8)] ^ T2[toIndex(WH3 >> 48)] ^ T3[toIndex(WL3 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH3)] ^ T1[toIndex(WH3 >> 40)] ^ T2[toIndex(WL3 >> 16)] ^ T3[toIndex(WL3 >> 56)]
+            WD = T0[toIndex(WH3 >> 32)] ^ T1[toIndex(WL3 >> 8)] ^ T2[toIndex(WL3 >> 48)] ^ T3[toIndex(WH3 >> 24)]
+            cnt++;
+            WL3 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL3 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH3 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH3 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第五轮计算
-            wa = UInt32(T0[Int64(UInt8(WL4))] ^ T1[Int64(UInt8(WL4 >> 40))] ^ T2[Int64(UInt8(WH4 >> 16))] ^ T3[Int64(UInt8(WH4 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL4 >> 32))] ^ T1[Int64(UInt8(WH4 >> 8))] ^ T2[Int64(UInt8(WH4 >> 48))] ^ T3[Int64(UInt8(WL4 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH4))] ^ T1[Int64(UInt8(WH4 >> 40))] ^ T2[Int64(UInt8(WL4 >> 16))] ^ T3[Int64(UInt8(WL4 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH4 >> 32))] ^ T1[Int64(UInt8(WL4 >> 8))] ^ T2[Int64(UInt8(WL4 >> 48))] ^ T3[Int64(UInt8(WH4 >>
-                    24))])
-            cnt += 1
-            WL4 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL4 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH4 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH4 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL4)] ^ T1[toIndex(WL4 >> 40)] ^ T2[toIndex(WH4 >> 16)] ^ T3[toIndex(WH4 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL4 >> 32)] ^ T1[toIndex(WH4 >> 8)] ^ T2[toIndex(WH4 >> 48)] ^ T3[toIndex(WL4 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH4)] ^ T1[toIndex(WH4 >> 40)] ^ T2[toIndex(WL4 >> 16)] ^ T3[toIndex(WL4 >> 56)]
+            WD = T0[toIndex(WH4 >> 32)] ^ T1[toIndex(WL4 >> 8)] ^ T2[toIndex(WL4 >> 48)] ^ T3[toIndex(WH4 >> 24)]
+            cnt++;
+            WL4 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL4 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH4 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH4 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第六轮计算
-            wa = UInt32(T0[Int64(UInt8(WL5))] ^ T1[Int64(UInt8(WL5 >> 40))] ^ T2[Int64(UInt8(WH5 >> 16))] ^ T3[Int64(UInt8(WH5 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL5 >> 32))] ^ T1[Int64(UInt8(WH5 >> 8))] ^ T2[Int64(UInt8(WH5 >> 48))] ^ T3[Int64(UInt8(WL5 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH5))] ^ T1[Int64(UInt8(WH5 >> 40))] ^ T2[Int64(UInt8(WL5 >> 16))] ^ T3[Int64(UInt8(WL5 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH5 >> 32))] ^ T1[Int64(UInt8(WL5 >> 8))] ^ T2[Int64(UInt8(WL5 >> 48))] ^ T3[Int64(UInt8(WH5 >>
-                    24))])
-            cnt += 1
-            WL5 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL5 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH5 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH5 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL5)] ^ T1[toIndex(WL5 >> 40)] ^ T2[toIndex(WH5 >> 16)] ^ T3[toIndex(WH5 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL5 >> 32)] ^ T1[toIndex(WH5 >> 8)] ^ T2[toIndex(WH5 >> 48)] ^ T3[toIndex(WL5 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH5)] ^ T1[toIndex(WH5 >> 40)] ^ T2[toIndex(WL5 >> 16)] ^ T3[toIndex(WL5 >> 56)]
+            WD = T0[toIndex(WH5 >> 32)] ^ T1[toIndex(WL5 >> 8)] ^ T2[toIndex(WL5 >> 48)] ^ T3[toIndex(WH5 >> 24)]
+            cnt++;
+            WL5 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL5 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH5 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH5 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第七轮计算
-            wa = UInt32(T0[Int64(UInt8(WL6))] ^ T1[Int64(UInt8(WL6 >> 40))] ^ T2[Int64(UInt8(WH6 >> 16))] ^ T3[Int64(UInt8(WH6 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL6 >> 32))] ^ T1[Int64(UInt8(WH6 >> 8))] ^ T2[Int64(UInt8(WH6 >> 48))] ^ T3[Int64(UInt8(WL6 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH6))] ^ T1[Int64(UInt8(WH6 >> 40))] ^ T2[Int64(UInt8(WL6 >> 16))] ^ T3[Int64(UInt8(WL6 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH6 >> 32))] ^ T1[Int64(UInt8(WL6 >> 8))] ^ T2[Int64(UInt8(WL6 >> 48))] ^ T3[Int64(UInt8(WH6 >>
-                    24))])
-            cnt += 1
-            WL6 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL6 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH6 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH6 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL6)] ^ T1[toIndex(WL6 >> 40)] ^ T2[toIndex(WH6 >> 16)] ^ T3[toIndex(WH6 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL6 >> 32)] ^ T1[toIndex(WH6 >> 8)] ^ T2[toIndex(WH6 >> 48)] ^ T3[toIndex(WL6 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH6)] ^ T1[toIndex(WH6 >> 40)] ^ T2[toIndex(WL6 >> 16)] ^ T3[toIndex(WL6 >> 56)]
+            WD = T0[toIndex(WH6 >> 32)] ^ T1[toIndex(WL6 >> 8)] ^ T2[toIndex(WL6 >> 48)] ^ T3[toIndex(WH6 >> 24)]
+            cnt++;
+            WL6 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL6 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH6 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH6 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第八轮计算
-            wa = UInt32(T0[Int64(UInt8(WL7))] ^ T1[Int64(UInt8(WL7 >> 40))] ^ T2[Int64(UInt8(WH7 >> 16))] ^ T3[Int64(UInt8(WH7 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL7 >> 32))] ^ T1[Int64(UInt8(WH7 >> 8))] ^ T2[Int64(UInt8(WH7 >> 48))] ^ T3[Int64(UInt8(WL7 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH7))] ^ T1[Int64(UInt8(WH7 >> 40))] ^ T2[Int64(UInt8(WL7 >> 16))] ^ T3[Int64(UInt8(WL7 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH7 >> 32))] ^ T1[Int64(UInt8(WL7 >> 8))] ^ T2[Int64(UInt8(WL7 >> 48))] ^ T3[Int64(UInt8(WH7 >>
-                    24))])
-            cnt += 1
-            WL7 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL7 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH7 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH7 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL7)] ^ T1[toIndex(WL7 >> 40)] ^ T2[toIndex(WH7 >> 16)] ^ T3[toIndex(WH7 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL7 >> 32)] ^ T1[toIndex(WH7 >> 8)] ^ T2[toIndex(WH7 >> 48)] ^ T3[toIndex(WL7 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH7)] ^ T1[toIndex(WH7 >> 40)] ^ T2[toIndex(WL7 >> 16)] ^ T3[toIndex(WL7 >> 56)]
+            WD = T0[toIndex(WH7 >> 32)] ^ T1[toIndex(WL7 >> 8)] ^ T2[toIndex(WL7 >> 48)] ^ T3[toIndex(WH7 >> 24)]
+            cnt++;
+            WL7 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL7 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH7 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH7 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第九轮计算
-            wa = UInt32(T0[Int64(UInt8(WL8))] ^ T1[Int64(UInt8(WL8 >> 40))] ^ T2[Int64(UInt8(WH8 >> 16))] ^ T3[Int64(UInt8(WH8 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL8 >> 32))] ^ T1[Int64(UInt8(WH8 >> 8))] ^ T2[Int64(UInt8(WH8 >> 48))] ^ T3[Int64(UInt8(WL8 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH8))] ^ T1[Int64(UInt8(WH8 >> 40))] ^ T2[Int64(UInt8(WL8 >> 16))] ^ T3[Int64(UInt8(WL8 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH8 >> 32))] ^ T1[Int64(UInt8(WL8 >> 8))] ^ T2[Int64(UInt8(WL8 >> 48))] ^ T3[Int64(UInt8(WH8 >>
-                    24))])
-            cnt += 1
-            WL8 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL8 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH8 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH8 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL8)] ^ T1[toIndex(WL8 >> 40)] ^ T2[toIndex(WH8 >> 16)] ^ T3[toIndex(WH8 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL8 >> 32)] ^ T1[toIndex(WH8 >> 8)] ^ T2[toIndex(WH8 >> 48)] ^ T3[toIndex(WL8 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH8)] ^ T1[toIndex(WH8 >> 40)] ^ T2[toIndex(WL8 >> 16)] ^ T3[toIndex(WL8 >> 56)]
+            WD = T0[toIndex(WH8 >> 32)] ^ T1[toIndex(WL8 >> 8)] ^ T2[toIndex(WL8 >> 48)] ^ T3[toIndex(WH8 >> 24)]
+            cnt++;
+            WL8 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL8 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH8 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH8 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第十轮计算
-            wa = UInt32(T0[Int64(UInt8(WL9))] ^ T1[Int64(UInt8(WL9 >> 40))] ^ T2[Int64(UInt8(WH9 >> 16))] ^ T3[Int64(UInt8(WH9 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL9 >> 32))] ^ T1[Int64(UInt8(WH9 >> 8))] ^ T2[Int64(UInt8(WH9 >> 48))] ^ T3[Int64(UInt8(WL9 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH9))] ^ T1[Int64(UInt8(WH9 >> 40))] ^ T2[Int64(UInt8(WL9 >> 16))] ^ T3[Int64(UInt8(WL9 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH9 >> 32))] ^ T1[Int64(UInt8(WL9 >> 8))] ^ T2[Int64(UInt8(WL9 >> 48))] ^ T3[Int64(UInt8(WH9 >>
-                    24))])
-            cnt += 1
-            WL9 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL9 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH9 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH9 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL9)] ^ T1[toIndex(WL9 >> 40)] ^ T2[toIndex(WH9 >> 16)] ^ T3[toIndex(WH9 >> 56)] ^ UInt32(cnt)
+            WB = T0[toIndex(WL9 >> 32)] ^ T1[toIndex(WH9 >> 8)] ^ T2[toIndex(WH9 >> 48)] ^ T3[toIndex(WL9 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH9)] ^ T1[toIndex(WH9 >> 40)] ^ T2[toIndex(WL9 >> 16)] ^ T3[toIndex(WL9 >> 56)]
+            WD = T0[toIndex(WH9 >> 32)] ^ T1[toIndex(WL9 >> 8)] ^ T2[toIndex(WL9 >> 48)] ^ T3[toIndex(WH9 >> 24)]
+            cnt++;
+            WL9 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL9 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH9 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH9 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第十一轮计算
-            wa = UInt32(T0[Int64(UInt8(WL10))] ^ T1[Int64(UInt8(WL10 >> 40))] ^ T2[Int64(UInt8(WH10 >> 16))] ^ T3[Int64(UInt8(WH10 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL10 >> 32))] ^ T1[Int64(UInt8(WH10 >> 8))] ^ T2[Int64(UInt8(WH10 >> 48))] ^ T3[Int64(UInt8(WL10 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH10))] ^ T1[Int64(UInt8(WH10 >> 40))] ^ T2[Int64(UInt8(WL10 >> 16))] ^ T3[Int64(UInt8(WL10 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH10 >> 32))] ^ T1[Int64(UInt8(WL10 >> 8))] ^ T2[Int64(UInt8(WL10 >> 48))] ^ T3[Int64(UInt8(WH10 >>
-                    24))])
-            cnt += 1
-            WL10 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL10 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH10 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH10 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL10)] ^ T1[toIndex(WL10 >> 40)] ^ T2[toIndex(WH10 >> 16)] ^ T3[toIndex(WH10 >> 56)] ^
+                UInt32(cnt)
+            WB = T0[toIndex(WL10 >> 32)] ^ T1[toIndex(WH10 >> 8)] ^ T2[toIndex(WH10 >> 48)] ^ T3[toIndex(WL10 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH10)] ^ T1[toIndex(WH10 >> 40)] ^ T2[toIndex(WL10 >> 16)] ^ T3[toIndex(WL10 >> 56)]
+            WD = T0[toIndex(WH10 >> 32)] ^ T1[toIndex(WL10 >> 8)] ^ T2[toIndex(WL10 >> 48)] ^ T3[toIndex(WH10 >> 24)]
+            cnt++;
+            WL10 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL10 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH10 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH10 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第十二轮计算
-            wa = UInt32(T0[Int64(UInt8(WL11))] ^ T1[Int64(UInt8(WL11 >> 40))] ^ T2[Int64(UInt8(WH11 >> 16))] ^ T3[Int64(UInt8(WH11 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL11 >> 32))] ^ T1[Int64(UInt8(WH11 >> 8))] ^ T2[Int64(UInt8(WH11 >> 48))] ^ T3[Int64(UInt8(WL11 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH11))] ^ T1[Int64(UInt8(WH11 >> 40))] ^ T2[Int64(UInt8(WL11 >> 16))] ^ T3[Int64(UInt8(WL11 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH11 >> 32))] ^ T1[Int64(UInt8(WL11 >> 8))] ^ T2[Int64(UInt8(WL11 >> 48))] ^ T3[Int64(UInt8(WH11 >>
-                    24))])
-            cnt += 1
-            WL11 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL11 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH11 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH11 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL11)] ^ T1[toIndex(WL11 >> 40)] ^ T2[toIndex(WH11 >> 16)] ^ T3[toIndex(WH11 >> 56)] ^
+                UInt32(cnt)
+            WB = T0[toIndex(WL11 >> 32)] ^ T1[toIndex(WH11 >> 8)] ^ T2[toIndex(WH11 >> 48)] ^ T3[toIndex(WL11 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH11)] ^ T1[toIndex(WH11 >> 40)] ^ T2[toIndex(WL11 >> 16)] ^ T3[toIndex(WL11 >> 56)]
+            WD = T0[toIndex(WH11 >> 32)] ^ T1[toIndex(WL11 >> 8)] ^ T2[toIndex(WL11 >> 48)] ^ T3[toIndex(WH11 >> 24)]
+            cnt++;
+            WL11 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL11 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH11 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH11 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第十三轮计算
-            wa = UInt32(T0[Int64(UInt8(WL12))] ^ T1[Int64(UInt8(WL12 >> 40))] ^ T2[Int64(UInt8(WH12 >> 16))] ^ T3[Int64(UInt8(WH12 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL12 >> 32))] ^ T1[Int64(UInt8(WH12 >> 8))] ^ T2[Int64(UInt8(WH12 >> 48))] ^ T3[Int64(UInt8(WL12 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH12))] ^ T1[Int64(UInt8(WH12 >> 40))] ^ T2[Int64(UInt8(WL12 >> 16))] ^ T3[Int64(UInt8(WL12 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH12 >> 32))] ^ T1[Int64(UInt8(WL12 >> 8))] ^ T2[Int64(UInt8(WL12 >> 48))] ^ T3[Int64(UInt8(WH12 >>
-                    24))])
-            cnt += 1
-            WL12 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL12 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH12 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH12 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL12)] ^ T1[toIndex(WL12 >> 40)] ^ T2[toIndex(WH12 >> 16)] ^ T3[toIndex(WH12 >> 56)] ^
+                UInt32(cnt)
+            WB = T0[toIndex(WL12 >> 32)] ^ T1[toIndex(WH12 >> 8)] ^ T2[toIndex(WH12 >> 48)] ^ T3[toIndex(WL12 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH12)] ^ T1[toIndex(WH12 >> 40)] ^ T2[toIndex(WL12 >> 16)] ^ T3[toIndex(WL12 >> 56)]
+            WD = T0[toIndex(WH12 >> 32)] ^ T1[toIndex(WL12 >> 8)] ^ T2[toIndex(WL12 >> 48)] ^ T3[toIndex(WH12 >> 24)]
+            cnt++;
+            WL12 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL12 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH12 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH12 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第十四轮计算
-            wa = UInt32(T0[Int64(UInt8(WL13))] ^ T1[Int64(UInt8(WL13 >> 40))] ^ T2[Int64(UInt8(WH13 >> 16))] ^ T3[Int64(UInt8(WH13 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL13 >> 32))] ^ T1[Int64(UInt8(WH13 >> 8))] ^ T2[Int64(UInt8(WH13 >> 48))] ^ T3[Int64(UInt8(WL13 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH13))] ^ T1[Int64(UInt8(WH13 >> 40))] ^ T2[Int64(UInt8(WL13 >> 16))] ^ T3[Int64(UInt8(WL13 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH13 >> 32))] ^ T1[Int64(UInt8(WL13 >> 8))] ^ T2[Int64(UInt8(WL13 >> 48))] ^ T3[Int64(UInt8(WH13 >>
-                    24))])
-            cnt += 1
-            WL13 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL13 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH13 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH13 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL13)] ^ T1[toIndex(WL13 >> 40)] ^ T2[toIndex(WH13 >> 16)] ^ T3[toIndex(WH13 >> 56)] ^
+                UInt32(cnt)
+            WB = T0[toIndex(WL13 >> 32)] ^ T1[toIndex(WH13 >> 8)] ^ T2[toIndex(WH13 >> 48)] ^ T3[toIndex(WL13 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH13)] ^ T1[toIndex(WH13 >> 40)] ^ T2[toIndex(WL13 >> 16)] ^ T3[toIndex(WL13 >> 56)]
+            WD = T0[toIndex(WH13 >> 32)] ^ T1[toIndex(WL13 >> 8)] ^ T2[toIndex(WL13 >> 48)] ^ T3[toIndex(WH13 >> 24)]
+            cnt++;
+            WL13 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL13 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH13 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH13 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第十五轮计算
-            wa = UInt32(T0[Int64(UInt8(WL14))] ^ T1[Int64(UInt8(WL14 >> 40))] ^ T2[Int64(UInt8(WH14 >> 16))] ^ T3[Int64(UInt8(WH14 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL14 >> 32))] ^ T1[Int64(UInt8(WH14 >> 8))] ^ T2[Int64(UInt8(WH14 >> 48))] ^ T3[Int64(UInt8(WL14 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH14))] ^ T1[Int64(UInt8(WH14 >> 40))] ^ T2[Int64(UInt8(WL14 >> 16))] ^ T3[Int64(UInt8(WL14 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH14 >> 32))] ^ T1[Int64(UInt8(WL14 >> 8))] ^ T2[Int64(UInt8(WL14 >> 48))] ^ T3[Int64(UInt8(WH14 >>
-                    24))])
-            cnt += 1
-            WL14 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL14 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH14 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH14 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL14)] ^ T1[toIndex(WL14 >> 40)] ^ T2[toIndex(WH14 >> 16)] ^ T3[toIndex(WH14 >> 56)] ^
+                UInt32(cnt)
+            WB = T0[toIndex(WL14 >> 32)] ^ T1[toIndex(WH14 >> 8)] ^ T2[toIndex(WH14 >> 48)] ^ T3[toIndex(WL14 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH14)] ^ T1[toIndex(WH14 >> 40)] ^ T2[toIndex(WL14 >> 16)] ^ T3[toIndex(WL14 >> 56)]
+            WD = T0[toIndex(WH14 >> 32)] ^ T1[toIndex(WL14 >> 8)] ^ T2[toIndex(WL14 >> 48)] ^ T3[toIndex(WH14 >> 24)]
+            cnt++;
+            WL14 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL14 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH14 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH14 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
-            // 第十六轮计算
-            wa = UInt32(T0[Int64(UInt8(WL15))] ^ T1[Int64(UInt8(WL15 >> 40))] ^ T2[Int64(UInt8(WH15 >> 16))] ^ T3[Int64(UInt8(WH15 >>
-                    56))] ^ UInt32(cnt))
-            wb = UInt32(T0[Int64(UInt8(WL15 >> 32))] ^ T1[Int64(UInt8(WH15 >> 8))] ^ T2[Int64(UInt8(WH15 >> 48))] ^ T3[Int64(UInt8(WL15 >>
-                    24))] ^ UInt32(cnt >> 32))
-            wc = UInt32(T0[Int64(UInt8(WH15))] ^ T1[Int64(UInt8(WH15 >> 40))] ^ T2[Int64(UInt8(WL15 >> 16))] ^ T3[Int64(UInt8(WL15 >>
-                    56))])
-            wd = UInt32(T0[Int64(UInt8(WH15 >> 32))] ^ T1[Int64(UInt8(WL15 >> 8))] ^ T2[Int64(UInt8(WL15 >> 48))] ^ T3[Int64(UInt8(WH15 >>
-                    24))])
-            cnt += 1
-            WL15 = UInt64(T0[Int64(UInt8(wa))] ^ T1[Int64(UInt8(wb >> 8))] ^ T2[Int64(UInt8(wc >> 16))] ^ T3[Int64(UInt8(wd >>
-                    24))])
-            WL15 ^= UInt64(T0[Int64(UInt8(wb))] ^ T1[Int64(UInt8(wc >> 8))] ^ T2[Int64(UInt8(wd >> 16))] ^ T3[Int64(UInt8(wa >>
-                    24))]) << 32
-            WH15 = UInt64(T0[Int64(UInt8(wc))] ^ T1[Int64(UInt8(wd >> 8))] ^ T2[Int64(UInt8(wa >> 16))] ^ T3[Int64(UInt8(wb >>
-                    24))])
-            WH15 ^= UInt64(T0[Int64(UInt8(wd))] ^ T1[Int64(UInt8(wa >> 8))] ^ T2[Int64(UInt8(wb >> 16))] ^ T3[Int64(UInt8(wc >>
-                    24))]) << 32
+            WA = T0[toIndex(WL15)] ^ T1[toIndex(WL15 >> 40)] ^ T2[toIndex(WH15 >> 16)] ^ T3[toIndex(WH15 >> 56)] ^
+                UInt32(cnt)
+            WB = T0[toIndex(WL15 >> 32)] ^ T1[toIndex(WH15 >> 8)] ^ T2[toIndex(WH15 >> 48)] ^ T3[toIndex(WL15 >> 24)] ^
+                UInt32(cnt >> 32)
+            WC = T0[toIndex(WH15)] ^ T1[toIndex(WH15 >> 40)] ^ T2[toIndex(WL15 >> 16)] ^ T3[toIndex(WL15 >> 56)]
+            WD = T0[toIndex(WH15 >> 32)] ^ T1[toIndex(WL15 >> 8)] ^ T2[toIndex(WL15 >> 48)] ^ T3[toIndex(WH15 >> 24)]
+            cnt++;
+            WL15 = UInt64(T0[toIndex(WA)] ^ T1[toIndex(WB >> 8)] ^ T2[toIndex(WC >> 16)] ^ T3[toIndex(WD >> 24)])
+            WL15 ^= UInt64(T0[toIndex(WB)] ^ T1[toIndex(WC >> 8)] ^ T2[toIndex(WD >> 16)] ^ T3[toIndex(WA >> 24)]) << 32
+            WH15 = UInt64(T0[toIndex(WC)] ^ T1[toIndex(WD >> 8)] ^ T2[toIndex(WA >> 16)] ^ T3[toIndex(WB >> 24)])
+            WH15 ^= UInt64(T0[toIndex(WD)] ^ T1[toIndex(WA >> 8)] ^ T2[toIndex(WB >> 16)] ^ T3[toIndex(WC >> 24)]) << 32
 
             var WT0 = WL2;
             WL2 = WL10
@@ -553,7 +431,7 @@ internal abstract class Echo512Base <: EchoBase {
             WH15 ^= WT0 ^ WT4 ^ WT3
 
             r--;
-        } while (r > 0)
+        } while (r > 0);
 
         state[0] = cv[0] ^ WL0 ^ WL8
         state[1] = cv[1] ^ WH0 ^ WH8
