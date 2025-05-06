@@ -6,6 +6,7 @@ import hashlib4cj.toolkit.*
 public class RIPEMD128 <: MDBase & ICryptoNotBuildIn {
     public init() {
         super(4, 16)
+        initialize()
     }
 
     @OverflowWrapping

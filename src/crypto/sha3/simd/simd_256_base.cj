@@ -152,7 +152,6 @@ internal abstract class SIMD256Base <: SIMDBase {
         for (i in 0..8) {
             fft8(y, index + 8 * i, 1)
         }
-        println("fft64: " + state[0].toString())
     }
 
     @OverflowWrapping
@@ -180,10 +179,8 @@ internal abstract class SIMD256Base <: SIMDBase {
 
         fft64(y, 0)
         fft64(y, 64)
-        println("transformBlock 1: state[0]" + state[0].toString())
         var tempState = Array<UInt32>(16, repeat: 0)
         state.copyTo(tempState, 0, 0, tempState.size)
-        println("transformBlock 1: tempstate[0]" + tempState[0].toString())
         let message = convertBytesToUInt32s(data, index: index, length: 64)
 
         for (i in 0..16) {

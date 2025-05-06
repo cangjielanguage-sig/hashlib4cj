@@ -23,7 +23,6 @@ public class Luffa512 <: LuffaBase {
 
         var tmp = 0u32
         let data = convertBytesToUInt32sSwapOrder(inputData, index, blockSize)
-        println("data: ${data}")
         var t = Array<UInt32>(40, repeat: 0)
 
         for (i in 0..8) {

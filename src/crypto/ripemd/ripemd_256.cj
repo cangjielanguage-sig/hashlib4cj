@@ -6,6 +6,7 @@ import hashlib4cj.toolkit.*
 public class RIPEMD256 <: MDBase & ICryptoNotBuildIn {
     public init() {
         super(8, 32)
+        initialize()
     }
 
     public override func initialize() {

@@ -224,9 +224,6 @@ public class Tiger2 <: BlockHash & ICryptoNotBuildIn {
     }
 
     protected override func getResult(): Array<UInt8> {
-        println()
-        println("RESULT :" + hash.toString())
-        println()
         return convertUInt64sToBytes(hash)
     }
 
@@ -261,14 +258,6 @@ public class Tiger2 <: BlockHash & ICryptoNotBuildIn {
         var data5 = convertBytesToUInt64(data, index + 8 * 5)
         var data6 = convertBytesToUInt64(data, index + 8 * 6)
         var data7 = convertBytesToUInt64(data, index + 8 * 7)
-        println("data0:" + data0.toString())
-        println("data1:" + data1.toString())
-        println("data2:" + data2.toString())
-        println("data3:" + data3.toString())
-        println("data4:" + data4.toString())
-        println("data5:" + data5.toString())
-        println("data6:" + data6.toString())
-        println("data7:" + data7.toString())
         var a = hash[0]
         var b = hash[1]
         var c = hash[2]
@@ -433,6 +422,5 @@ public class Tiger2 <: BlockHash & ICryptoNotBuildIn {
         hash[0] ^= a
         hash[1] = b - hash[1]
         hash[2] += c
-        println("hash: " + hash.toString())
     }
 }

@@ -13,8 +13,6 @@ public class RIPEMD <: MDBase & ICryptoNotBuildIn {
 
     @OverflowWrapping
     protected override func transformBlock(data: Array<Byte>, _index: Int) {
-        println("data:" + data.toString())
-        println("state:" + state.toString())
         let data0 = convertBytesToUInt32(data, index: _index + 4 * 0)
         let data1 = convertBytesToUInt32(data, index: _index + 4 * 1)
         let data2 = convertBytesToUInt32(data, index: _index + 4 * 2)
@@ -31,23 +29,6 @@ public class RIPEMD <: MDBase & ICryptoNotBuildIn {
         let data13 = convertBytesToUInt32(data, index: _index + 4 * 13)
         let data14 = convertBytesToUInt32(data, index: _index + 4 * 14)
         let data15 = convertBytesToUInt32(data, index: _index + 4 * 15)
-        println("data0:" + data0.toString())
-        println("data1:" + data1.toString())
-        println("data2:" + data2.toString())
-        println("data3:" + data3.toString())
-        println("data4:" + data4.toString())
-        println("data5:" + data5.toString())
-        println("data6:" + data6.toString())
-        println("data7:" + data7.toString())
-        println("data8:" + data8.toString())
-        println("data9:" + data9.toString())
-        println("data10:" + data10.toString())
-        println("data11:" + data11.toString())
-        println("data12:" + data12.toString())
-        println("data13:" + data13.toString())
-        println("data14:" + data14.toString())
-        println("data15:" + data15.toString())
-
         var a = state[0]
         var b = state[1]
         var c = state[2]
@@ -164,7 +145,6 @@ public class RIPEMD <: MDBase & ICryptoNotBuildIn {
         state[1] = state[2] + d + aa
         state[2] = state[3] + a + bb
         state[3] = cc
-        println("state:" + state.toString())
     }
 
     private static func P1(a: UInt32, b: UInt32, c: UInt32): UInt32 {

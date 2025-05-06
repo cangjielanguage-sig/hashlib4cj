@@ -376,7 +376,6 @@ internal abstract class SIMD512Base <: SIMDBase {
         round8(y, 1, 28, 19, 22, 7)
         round8(y, 2, 29, 9, 15, 5)
         round8(y, 3, 4, 13, 10, 25)
-        println("BR state: ${state}")
 
         var R = Array<UInt32>(8, repeat: 0)
 
@@ -422,7 +421,6 @@ internal abstract class SIMD512Base <: SIMDBase {
             state[0 + j] = ((state[0 + j] << 4) | (state[0 + j] >> (32 - 4))) + R[Int64(Int32(j) ^ p8_xor[(35) % 7])]
             state[8 + j] = R[j]
         }
-        println("End state: ${state}")
     }
 
     public override func initialize() {

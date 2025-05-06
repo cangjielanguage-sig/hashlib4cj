@@ -56,16 +56,4 @@ public abstract class LuffaBase <: BlockHash & ICryptoNotBuildIn {
         IV.copyTo(state, 0, 0, ivLength)
         super.initialize()
     }
-    // public override func computeBytes(data: Array<Byte>): HashResult {
-    //     initialize()
-    //     for (i in 0..ivLength) {
-    //         if(state[i]!=IV[i]){
-    //             println("error in "+i.toString())
-    //         }
-    //     }
-    //     transformBytes(data)
-    //     let result = transformFinal()
-    //     initialize()
-    //     result
-    // }
 }

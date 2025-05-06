@@ -283,7 +283,6 @@ public abstract class Echo256Base <: EchoBase {
             WT3 ^= ((WL3 << 1) & 0xFEFEFEFEFEFEFEFE)
             var WT4 = WL0 ^ WL1 ^ WL2 ^ WL3
             WL0 ^= WT0 ^ WT1 ^ WT4
-        // println("WL0: ${WL0} WT0: ${WT0}")
 
             WL1 ^= WT1 ^ WT2 ^ WT4
             WL2 ^= WT2 ^ WT3 ^ WT4
@@ -409,7 +408,6 @@ public abstract class Echo256Base <: EchoBase {
             WL15 ^= WT0 ^ WT4 ^ WT3
 
             WT0 = ((WH12 >> 7) & 0x0101010101010101) * 27
-        //     println("R${r} WT0: ${WT0}")
             WT0 ^= ((WH12 << 1) & 0xFEFEFEFEFEFEFEFE)
             WT1 = ((WH13 >> 7) & 0x0101010101010101) * 27
             WT1 ^= ((WH13 << 1) & 0xFEFEFEFEFEFEFEFE)
