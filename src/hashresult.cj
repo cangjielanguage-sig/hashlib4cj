@@ -7,7 +7,7 @@ import encoding.hex.*
 import encoding.base64.*
 
 public class HashResult <: ToString & Equatable<HashResult> {
-    private var hash: Array<Byte>
+    private let hash: Array<Byte>
 
     public init(data: UInt32) {
         hash = convertToBytes(data)

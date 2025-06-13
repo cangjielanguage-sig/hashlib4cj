@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "HashLib",
+        "License": "CDDL",
+        "License File": "license.json",
+        "Version Number": "2.1",
+        "Owner" : "not available",
+        "Upstream URL": "https://codeplexarchive.org/project/HashLib",
+        "Description": "Here you can find implementations of many hashing algorithms (including all sha3 round 2 and 3 candidates). You can hash files, streams, common types of data"
+    }
+]

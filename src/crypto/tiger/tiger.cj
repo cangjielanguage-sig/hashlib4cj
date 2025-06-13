@@ -445,7 +445,7 @@ internal abstract class Tiger <: BlockHash & ICryptoNotBuildIn {
                 56))]
         a *= 9
 
-        for (rounds in 3..rounds) {
+        for (_ in 3..rounds) {
             data0 -= data7 ^ C1
             data1 ^= data0
             data2 += data1
