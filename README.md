@@ -49,7 +49,7 @@
 
 ### 特别说明
 
-本项目参考自[HashLib](https://github.com/bonesoul/HashLib)，单元测试中所使用的测试文件由参考项目生成。
+本项目参考自[HashLib](https://codeplexarchive.org/project/HashLib)，单元测试中所使用的测试文件由参考项目生成。
 
 提醒：由于参考项目中的字符串默认为UTF16编码，直接使用String相关的API计算哈希值的情况下会与本项目得到不同结果。
 
